@@ -1,1 +1,1 @@
-Welcome to the purefun wiki!
+[Go to Source-files](Source-files)
