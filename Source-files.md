@@ -1,5 +1,3 @@
-# Source Files
-
 ## 1. File extension
 
 Source files in Purefun must use the *.fun extension.
