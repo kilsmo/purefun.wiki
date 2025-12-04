@@ -51,7 +51,7 @@ type Point
   y num
 ```
 
-pure means the function has no side effects.
+`pure` means the function has no side effects.
 
 Definitions are optional, but if the file has no definitions section, only the definitions provided by the imports may be used.
 
