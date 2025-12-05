@@ -5,3 +5,4 @@
 * [Expressions](Expressions)
 * [Contitional-expressions](Conditional-expressions)
 * [Top-level-bindings](Top-level-bindings)
+* [Closures-and-scoping](Closures-and-scoping)
