@@ -1,80 +1,106 @@
-## 1. File extension
-
-Source files in Purefun must use the *.fun extension.
-
-## 2. Structure of a source file
-
-A `.fun` file may contain up to three optional sections, in this order:
+Purefun source files use the *.fun extension and are organized into three optional sections, in this order:
 
 * Imports
 
-* Definitions (functions and types)
+* Declarations (functions, types, and top-level bindings)
 
-* Top-level expressions
+* Top-level expressions (executed when the file runs)
 
-Each section is optional, but if present, they must appear in this order.
+All sections are optional, but when present, they must appear in the order above. Sections are not indented.
 
-## 3. Imports
+## 1. Imports
 
-Imports use no keywords. Example:
+Imports make external functions and types available. All imports must be explicitly listed.
 
 ```
-// Imports the functions printLine and readLine from the standard library fun/io.
-// (.fun is not required when importing standard libraries)
+// Import functions from standard library
 'fun/io'
   printLine
   readLine
 
-// Imports double and triple from a local file ./pures.fun
+// Import from a local file
 './pures.fun'
   double
   triple
 ```
 
-All imported functions and types must be explicitly listed.
-There is no wildcard import and no way to import everything from a library.
+If there is no Imports section, only built-in functions can be used.
 
-If no import section is present, no external functions or types can be used.
+## 2. Declarations
 
-## 4. Definitions
+The Declarations section contains:
 
-The definitions section declares functions and types:
+* Type definitions
+
+* Function definitions
+
+* Top-level bindings (immutable values available to functions and types)
+
+### 2.1 Top-Level Bindings
 
 ```
-pure double(n num) : num
-  n * 2 // No return needed; the last expression becomes the result.
+pi = 3.14159
+maxItems = 100
+```
 
+* Must be pure (no side effects)
+
+* Immutable
+
+* Available to functions declared after them
+
+### 2.2 Type Definitions
+
+```
 type Point
   x num
   y num
+
+type Person
+  name string
+  age int
+  address
+    street string
+    city string
 ```
 
-`pure` means the function has no side effects.
+### 2.3 Function Definitions
 
-Definitions are optional, but if the file has no definitions section, only the definitions provided by the imports may be used.
+```
+pure double(n num) : num
+  n * 2
+```
 
-## 5. Top-level expressions
+```
+tail factorial(n num) : num
+  n <= 1 -> 1
+  _ -> n * self(n - 1)
+```
 
-The top-level expressions section is the entry point of the program.
+Functions can use top-level bindings from Section 2.
 
-It is not indented.
+## 3. Top-Level Expressions
 
-It runs only when the file is executed directly via:
+The Top-Level Expressions section contains code that runs when the file is executed using:
 
 `purefun run ./myfile.fun`
 
-A file without top-level expressions behaves like a library and will do nothing when run:
+* Can use functions, types, and bindings from Section 2
 
-`purefun run ./notoplevelexpression.fun // does nothing`
+* Cannot declare bindings for functions in Section 2 (only Section 2 bindings are usable)
 
 Example:
 
 ```
 printLine('Hello world')
+seven = 7
+printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
 ```
 
-## 6. Complete example (all three sections)
+The Top-Level Expressions section does not return a value; it is only for program execution.
+
+## 4. Complete Example File
 
 ```
 'fun/io'
@@ -83,12 +109,23 @@ exit(0)
 'fun/process'
   exit
 
-pure double(n num) : num
-  n * 2 // No return needed; last expression returns the value
-
-printLine('Hello world')
+// Declarations
+pi = 3.14159
 seven = 7
-printLine('double ' + seven + ' is ' + double(seven)) // Prints 14
 
-exit(0) // Ends the program with success.
+type Point
+  x num
+  y num
+
+pure double(n num) : num
+  n * 2
+
+tail factorial(n num) : num
+  n <= 1 -> 1
+  _ -> n * self(n - 1)
+
+// Top-Level Expressions
+printLine('Hello world')
+printLine('double ' + seven + ' is ' + double(seven))
+exit(0)
 ```
