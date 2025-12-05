@@ -104,10 +104,82 @@ Use `type` when:
 
 * The structure is part of your program’s domain model
 
-Example converting a tuple to a type:
+Example: Converting a Tuple to a Type
+
+Given the type:
 
 ```
 type Point
   x num
   y num
 ```
+
+Let’s say you have a tuple representing a point:
+
+```
+t = (10, 20)
+```
+
+To convert (or “destructure into”) a `Point`, you use a constructor function with destructuring on the left-hand side.
+
+**Constructor Function**
+
+Every ADT record type automatically gets a constructor with one parameter per field:
+
+```
+Point(x, y) = { x = x, y = y }
+```
+
+**Converting a Tuple to a Point**
+
+You can destructure the tuple and pass its parts into the constructor:
+
+```
+t = (10, 20)
+p = Point(a, b) <- t
+```
+
+This means:
+
+1. Destructure t into a and b.
+
+2. Call Point(a, b) producing:
+
+```
+{ x = 10, y = 20 }
+```
+
+Equivalent more explicitly:
+
+```
+t = (10, 20)
+(a, b) = t
+p = Point(a, b)
+```
+
+**One-liner Conversion**
+
+Purefun also allows direct destructuring in constructor position:
+
+```
+p = Point(x, y) <- (10, 20)
+```
+
+What `p` becomes
+
+```
+p = {
+  x = 10
+  y = 20
+}
+```
+
+🔍 Why This Is Consistent
+
+* Tuples destructure positionally.
+
+* Records are constructed by calling their constructor.
+
+* `<-` always means “destructure right-hand side into the pattern on the left”.
+
+* This keeps Purefun’s pattern matching uniform across let-bindings, assignments, and conversions.
