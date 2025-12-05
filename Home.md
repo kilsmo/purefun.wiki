@@ -9,3 +9,5 @@
 * [Higher-order-functions](Higher-order-functions)
 * [Loops-and-recursion](Loops-and-recursion)
 * [Lists](Lists)
+* [Strings](Strings)
+
