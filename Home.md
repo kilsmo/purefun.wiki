@@ -11,4 +11,5 @@
 * [Lists](Lists)
 * [Strings](Strings)
 * [Algebraic-data-types](Algebraic-data-types)
+* [Maybe-and-result-types](Maybe-and-result-types)
 
