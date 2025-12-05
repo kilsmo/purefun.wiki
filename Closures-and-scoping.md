@@ -69,3 +69,33 @@ doublePlusX(5) // -> 12
 ```
 
 The closure captures `x` from the outer scope.
+
+## 4. Recursive Anonymous Closures (Using self())
+
+Because anonymous functions can call self(), closures can be:
+
+* recursive
+
+* environment-capturing
+
+Example — recursive closure:
+
+```
+counter =
+  pure(n num) : num
+    n <= 0 -> 0
+    _ -> 1 + self(n - 1)
+```
+
+Now with a captured variable:
+
+```
+bonus = 3
+
+counterWithBonus =
+  pure(n num) : num
+    n <= 0 -> bonus
+    _ -> 1 + self(n - 1)
+```
+
+The recursive anonymous function now **captures** `bonus`.
