@@ -10,4 +10,5 @@
 * [Loops-and-recursion](Loops-and-recursion)
 * [Lists](Lists)
 * [Strings](Strings)
+* [Algebraic-data-types](Algebraic-data-types)
 
