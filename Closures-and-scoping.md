@@ -49,3 +49,23 @@ add10(5) // -> 15
 ```
 
 The returned anonymous function **captures** `x`.
+
+## 3. Closures With Anonymous Functions
+
+Anonymous functions fully support closures:
+
+```
+x = 2
+
+doublePlusX =
+  pure(n num) : num
+    n * 2 + x
+```
+
+Calling:
+
+```
+doublePlusX(5) // -> 12
+```
+
+The closure captures `x` from the outer scope.
