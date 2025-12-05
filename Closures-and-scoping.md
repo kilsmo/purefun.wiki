@@ -99,3 +99,30 @@ counterWithBonus =
 ```
 
 The recursive anonymous function now **captures** `bonus`.
+
+## 5. Closures Returning Stateful Functions
+
+Purefun has immutable values, but closures let you create functions that carry private data.
+
+Example — function factory:
+
+```
+pure rangeChecker(min num, max num) : func
+  pure(n num) : bool
+    n < min -> false
+    n > max -> false
+    true
+```
+
+Usage:
+
+```
+checkAge = rangeChecker(0, 120)
+
+checkAge(25)  // -> true
+checkAge(500) // -> false
+```
+
+`checkAge` holds on to `min` and `max`.
+
+Closures always follow lexical scoping only — no dynamic scoping.
