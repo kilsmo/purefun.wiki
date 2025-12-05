@@ -13,3 +13,4 @@
 * [Algebraic-data-types](Algebraic-data-types)
 * [Maybe-and-result-types](Maybe-and-result-types)
 * [Pattern-matching](Pattern-matching)
+* [Tuples-and-destructuring](Tuples-and-destructuring)
