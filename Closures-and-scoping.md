@@ -70,7 +70,7 @@ doublePlusX(5) // -> 12
 
 The closure captures `x` from the outer scope.
 
-## 4. Recursive Anonymous Closures (Using self())
+## 4. Recursive Anonymous Closures (Using `self()`)
 
 Because anonymous functions can call self(), closures can be:
 
