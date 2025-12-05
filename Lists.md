@@ -57,35 +57,39 @@ len = length(numbers)  // 5
 second = numbers[1]  // 2
 ```
 
-4. Iterating / Mapping
+## 4. Iterating / Mapping
 
-map applies a function to each element:
+* `map` applies a function to each element:
 
+```
 numbers = List<int>(1, 2, 3)
 doubles = map(double, numbers)  // List<int>(2, 4, 6)
+```
 
+`filter` keeps elements matching a condition:
 
-filter keeps elements matching a condition:
-
+```
 evens = filter(lambda x: x % 2 == 0, numbers)  // List<int>(2)
+```
 
-5. Recursion with Lists
+## 5. Recursion with Lists
 
-Lists work naturally with recursive functions:
+Lists work naturally with **recursive functions**:
 
+```
 pure sumList(lst List<int>) : int
   lst == List<int>() -> 0
   _ -> head(lst) + sumList(tail(lst))
+```
 
+* `sumList(numbers) → 15`
 
-sumList(numbers) → 15
+* Recursive operations on lists are **pure and immutable**
 
-Recursive operations on lists are pure and immutable
+## 6. Notes
 
-6. Notes
+* Lists are **immutable**: operations like `prepend` or `concat` create **new lists**
 
-Lists are immutable: operations like prepend or concat create new lists
+* `head` and `tail` are safe only on **non-empty lists**
 
-head and tail are safe only on non-empty lists
-
-Lists can be nested: List<List<int>> is valid
+* Lists can be nested: `List<List<int>>` is valid
