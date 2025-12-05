@@ -62,6 +62,11 @@ pure addPair((x, y) (num, num)) : num
 
 ### 2.3 Directly in pattern matching
 
+```
+point
+  (x, y) -> 'Point: ' + x + ', ' + y
+```
+
 ## 4. Using _ for Ignoring Values
 
 You can ignore parts of a tuple:
