@@ -113,3 +113,17 @@ Anonymous function usage:
 ```
 applyNTimes((x) x + 2, 0, 3) // returns 6
 ```
+
+## 6. Summary
+
+* Purefun supports first-class functions.
+
+* Higher-order functions take or return functions.
+
+* Anonymous functions provide inline logic.
+
+* Anonymous functions **fully support recursion** via `self()`.
+
+* Tail recursion works with both named and anonymous functions.
+
+* Recursive and higher-order patterns compose cleanly.
