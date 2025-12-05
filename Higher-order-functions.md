@@ -20,3 +20,28 @@ pure inc(n num) : num
 
 applyTwice(inc, 5) // returns 7
 ```
+
+## 2. Anonymous Functions
+
+Anonymous functions allow inline function expressions without naming them.
+
+**Syntax**
+`(params) expr`
+
+or with explicit return type:
+
+`(params) : type expr`
+
+Examples:
+
+```
+(x) x + 1
+(a, b) a * b
+(n) : num n * 2
+```
+
+Usage with applyTwice:
+
+```
+applyTwice((x) x + 1, 10) // returns 12
+```
