@@ -1,57 +1,98 @@
-In Purefun, the first line of a function definition serves as the function declaration.  
-It specifies the function's **behavior**, **name**, **parameters**, and **types**.
+In Purefun, functions are declared in the Declarations section (Section 2). Functions can be pure, side, or tail, depending on their behavior.
 
-## Function behavior
+## 1. Syntax
 
-Each function starts with one of the following keywords:
+```
+pure functionName(params...) : returnType
+  // body
+```
 
-- `pure` — function has **no side effects**  
-- `side` — function may perform **side effects**  
-- `tail` — function is **tail-recursive** or optimized for tail calls (the existense of the tail keyword is a discussion point)
+```
+side functionName(params...) : returnType
+  // body with side effects
+```
 
-## Syntax
+```
+tail functionName(params...) : returnType
+  // optimized for recursion
+```
 
-```behavior functionName(paramName paramType, ...) : returnType```
+`pure` → no side effects
 
-- `behavior` — one of `pure`, `side`, or `tail`  
-- `functionName` — name of the function  
-- `paramName paramType` — each parameter with its type  
-- `: returnType` — type of the returned value
+`side` → may perform I/O or other side effects
 
-## Examples
+`tail` → optimized for recursion; can call itself via self()
 
-### Pure function
+## 2. Parameters and Return Types
 
 ```
 pure double(n num) : num
   n * 2
 ```
 
-- `double` is pure  
-- Takes one parameter `n` of type `num`  
-- Returns a `num`
+* Parameters have the form `name type`
 
-### Side function
+* Return type follows the :
+
+* Last expression in the body is returned automatically
+
+## 3. Using Top-Level Bindings
+
+Functions can capture top-level bindings declared in Section 2:
 
 ```
-// prints a message to the console
-side printLine(msg string)
+pi = 3.14159
+factor = 2
+
+pure circleArea(r num) : num
+  pi * r * r
+
+pure doubleValue(n num) : num
+  n * factor
 ```
-- `printLine` may perform side effects  
-- Takes `msg` as a string  
-- Returns nothing (`void`)
+* `circleArea` captures `pi`
 
-### Tail function
+* doubleValue captures factor
 
-Tail functions are marked with the `tail` keyword and are optimized for tail calls.
+* Bindings must be declared before the function to be captured.
+
+* Order matters for closures and pure evaluation.
+
+## 4. Tail-Recursive Functions
+
+* `tail` functions can call themselves using `self()`
 
 ```
 tail factorial(n num) : num
   n <= 1 -> 1
-  _ -> n * self(n -1)
+  _ -> n * self(n - 1)
 ```
 
-- `factorial` is a tail function.  
-- The keyword `self` is used to refer to the function itself when making recursive calls.  
-  - This is especially useful for anonymous functions (if/when they are added).  
-- `n <= 1 -> 1` and `_ -> n * self(n - 1)` demonstrate concise conditional expressions.
+* `self()` replaces the function name
+
+* Useful for anonymous or recursive functions
+
+## 5. Example: Combined with Bindings
+
+```
+bonus = 5
+
+pure addBonus(n num) : num
+  n + bonus
+
+seven = 7
+printLine('7 + bonus = ' + addBonus(seven))
+```
+
+`addBonus` captures bonus from the Declarations section
+
+Functions declared after bindings have full access to them
+
+## 6. Notes
+
+
+* Functions declared in Section 2 are available in Section 3 (top-level expressions)
+
+* Functions can capture bindings, types, and other functions from Section 2
+
+* All functions are immutable and evaluated lazily unless explicitly called
