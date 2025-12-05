@@ -4,3 +4,4 @@
 * [Data-types](Data-types)
 * [Expressions](Expressions)
 * [Contitional-expressions](Conditional-expressions)
+* [Top-level-bindings](Top-level-bindings)
