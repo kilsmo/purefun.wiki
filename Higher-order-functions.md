@@ -97,3 +97,19 @@ double(10) // 20
 ```
 
 Anonymous functions automatically close over values in scope.
+
+## 5. Higher-Order Functions with Recursion
+
+Recursive higher-order functions work as expected:
+
+```
+pure applyNTimes(f (num) : num, x num, n num) : num
+  n <= 0 -> x
+  _ -> self(f, f(x), n - 1)
+```
+
+Anonymous function usage:
+
+```
+applyNTimes((x) x + 2, 0, 3) // returns 6
+```
