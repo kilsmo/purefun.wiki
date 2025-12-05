@@ -1,6 +1,6 @@
 Top-level bindings introduce immutable names at the module level. In Purefun, they live in the Declarations section (Section 2) alongside function and type definitions.
 
-1. Syntax
+## 1. Syntax
 
 `name = expression`
 
@@ -30,9 +30,8 @@ Available to:
 // Simple constant
 pi = 3.14159
 maxItems = 100
-```
-```
-Used in functions
+
+// Used in functions
 
 pi = 3.14159
 
@@ -42,14 +41,16 @@ pure circleArea(r num) : num
 
 Here, circleArea captures `pi` from the Declarations section.
 
-Closures with bindings
+* Closures with bindings
+
+```
 bonus = 5
 
 pure addBonus(n num) : num
   n + bonus
 
-
 addBonus(10) → 15
+```
 
 ## 4. Notes
 
@@ -57,21 +58,22 @@ Bindings in Section 2 are immutable; reassignment is not allowed.
 
 Using bindings from Section 2 in Section 3 (top-level expressions) is allowed:
 
+```
 pi = 3.14
 
 printLine('Pi is ' + pi)
-
+```
 
 This keeps Sections 2 and 3 clearly separated:
 
-Section 2 → declarations (types, functions, bindings)
+* Section 2 → declarations (types, functions, bindings)
 
-Section 3 → executable top-level expressions
+* Section 3 → executable top-level expressions
 
 ✅ Best Practices
 
-Keep all top-level constants and reusable values in Section 2.
+* Keep all top-level constants and reusable values in Section 2.
 
-Declare functions after the bindings they rely on.
+* Declare functions after the bindings they rely on.
 
-Use Section 3 only for execution, I/O, or side-effecting actions.
+* Use Section 3 only for execution, I/O, or side-effecting actions.
