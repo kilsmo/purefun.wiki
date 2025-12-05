@@ -8,3 +8,4 @@
 * [Closures-and-scoping](Closures-and-scoping)
 * [Higher-order-functions](Higher-order-functions)
 * [Loops-and-recursion](Loops-and-recursion)
+* [Lists](Lists)
