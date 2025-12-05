@@ -41,7 +41,7 @@ pure circleArea(r num) : num
 
 Here, circleArea captures `pi` from the Declarations section.
 
-* Closures with bindings
+Closures with bindings:
 
 ```
 bonus = 5
