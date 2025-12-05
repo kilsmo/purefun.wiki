@@ -109,11 +109,11 @@ type Op
   Mul(func(a, b) : num)
 ```
 
-7. Immutability
+## 7. Immutability
 
 All ADT values are immutable, just like records.
 
-8. Use Cases
+## 8. Use Cases
 
 ADTs are ideal for:
 
