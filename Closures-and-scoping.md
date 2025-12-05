@@ -18,3 +18,34 @@ pure addX(n num) : num
 ```
 
 Here, `addX(5)` always returns `15`, because it captures `x` from the surrounding scope.
+
+## 2. What Is a Closure?
+
+A **closure** is what you get when a function “remembers” variables from its environment.
+
+In Purefun:
+
+* **Named functions** can form closures.
+
+* **Anonymous** functions can form closures.
+
+* Functions returned from functions carry their captured state with them.
+
+* Anonymous functions may use `self()` to be recursive even when closed over variables.
+
+Example — a simple closure:
+
+```
+pure makeAdder(x num) : func
+  pure(y num) : num
+    x + y
+```
+
+Usage:
+
+```
+add10 = makeAdder(10)
+add10(5) // -> 15
+```
+
+The returned anonymous function **captures** `x`.
