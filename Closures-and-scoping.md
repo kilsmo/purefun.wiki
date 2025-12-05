@@ -72,7 +72,7 @@ The closure captures `x` from the outer scope.
 
 ## 4. Recursive Anonymous Closures (Using `self()`)
 
-Because anonymous functions can call self(), closures can be:
+Because anonymous functions can call `self()`, closures can be:
 
 * recursive
 
