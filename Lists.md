@@ -34,24 +34,28 @@ rest  = tail(numbers)   // List<int>(2, 3, 4, 5)
 
 ## 3. List Operations
 
-Prepend an element
+* **Prepend** an element
 
+```
 newList = prepend(0, numbers)  // List<int>(0, 1, 2, 3, 4, 5)
+```
 
+* **Concatenate** lists
 
-Concatenate lists
-
+```
 combined = concat(numbers, List<int>(6, 7))  // List<int>(1,2,3,4,5,6,7)
+```
 
+* **Length**
 
-Length
-
+```
 len = length(numbers)  // 5
+```
+* **Indexing**
 
-
-Indexing
-
+```
 second = numbers[1]  // 2
+```
 
 4. Iterating / Mapping
 
