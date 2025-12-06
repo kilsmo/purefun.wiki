@@ -1,4 +1,4 @@
-Purefun source files use the *.fun extension and are organized into three optional sections, in this order:
+Purefun source files use the `*.fun` extension and are organized into three optional sections, in this order:
 
 * Imports
 
