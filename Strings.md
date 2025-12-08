@@ -64,7 +64,7 @@ Strings can be converted to lists of characters:
 
 ```
 chars = toList('abc')  // List<char>('a','b','c')
-``
+```
 
 And back:
 
