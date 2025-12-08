@@ -33,9 +33,12 @@ tail factorial(n num, acc num = 1) : num
 Example — summing numbers from `1` to `n`:
 
 ```
-tail sumUpTo(n num, acc num = 0) : num
-  n <= 0 -> acc
-  _ -> self(n - 1, acc + n)
+pure sumUpTo(n num) : num
+  tail inner(i num, acc num) : num
+    i <= 0 -> acc
+    _ -> self(i - 1, acc + i)
+
+  inner(n, 0)
 ```
 
 * `acc` accumulates the total sum.
