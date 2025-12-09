@@ -78,3 +78,25 @@ Rules:
 * `pure/tail` functions **cannot call impure code**—this is enforced by the compiler.
 
 * No special syntax is required to distinguish local vs ppm modules.
+
+## 6. Purity Enforcement
+
+* Compiler ensures:
+
+  * `pure/tail` functions do not call impure functions
+
+  * All ppm-published functions are `pure/tail`
+
+* This allows **any ppm module** to be fully trusted without inspecting internal code.
+
+## 7. ppm Module File Structure
+
+A `.fun` file published as a ppm module can include:
+
+* **Pure/tail functions** → exported
+
+* **Impure helpers** → internal only
+
+* **Top-level expressions** → internal only
+
+This structure simplifies publishing, reduces friction, and maintains trust in the module ecosystem.
