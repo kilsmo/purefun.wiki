@@ -118,3 +118,17 @@ Example:
 ```
 x = 1 + 2 * 3   // x = 7
 ```
+
+## 4. Associativity
+
+Arithmetic, comparison, and logical operators: left-associative
+
+Binding operator (`=`): non-associative
+
+Examples:
+
+```
+a = b = 3   // Error: binding is not associative
+
+1 - 2 - 3   // (1 - 2) - 3
+```
