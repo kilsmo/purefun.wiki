@@ -145,15 +145,15 @@ where `<type>` is:
 
 **The Purefun Package Manager (ppm)** is more than a tool—it is a **core part of Purefun’s design philosophy**:
 
-**1. Purity as a gatekeeper**
+1. **Purity as a gatekeeper**
 
 Only `pure` and `tail` functions are exported; side-effectful code is internal. This ensures all modules are safe to use without inspecting internals.
 
-** 2.Implicit exports, explicit safety**
+2. **Implicit exports, explicit safety**
 
 No export lists are needed. ppm automatically exposes only safe functions, reducing friction and avoiding errors.
 
-** 3.Version bump enforcement**
+3. **Version bump enforcement**
 
 Patch, minor, and major bumps are strictly enforced:
 
@@ -165,15 +165,15 @@ Patch, minor, and major bumps are strictly enforced:
 
 Guarantees **deterministic and predictable versioning**.
 
-** 4. Deterministic builds
+4. **Deterministic builds**
 
 `source.ppm` + `frozen.ppm` ensure every build uses **exactly the same versions**, including transitive dependencies.
 
-**5. Readable, minimal configuration**
+5. **Readable, minimal configuration**
 
 ppm uses Purefun’s style: indentation, string literals, and structure, making configuration files **clear and human-readable**.
 
-**6. Safe forward compatibility**
+6. **Safe forward compatibility**
 
 Since all exported functions are guaranteed pure, minor or patch updates are safe and will not break dependent modules.
 
