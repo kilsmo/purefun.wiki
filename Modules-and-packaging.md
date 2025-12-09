@@ -50,3 +50,31 @@ Rules:
   * Change signature of a pure/tail function (major)
 
   * Changes to side-effect functions or top-level expressions (Patch)
+
+## 4. Versioning & Compatibility
+
+* Module versions follow **semantic versioning**: `major.minor.patch`
+
+* Consumers may specify:
+
+'1'       → any 1.x.x version
+'1.3'     → any 1.3.x version
+'1.3.7'   → exact version
+
+* Deep dependencies are resolved automatically:
+
+  * Minor/patch updates are safe due to purity guarantees
+
+  * Major updates require explicit attention
+
+* **All ppm modules are guaranteed pure**, ensuring safe forward compatibility.
+
+# 5. Local vs ppm Modules
+
+* **Local `.fun` files** can contain side effects, top-level expressions, or impure helpers.
+
+* Local modules can freely use pure functions from ppm modules.
+
+* `pure/tail` functions **cannot call impure code**—this is enforced by the compiler.
+
+* No special syntax is required to distinguish local vs ppm modules.
