@@ -26,8 +26,10 @@ Resolution: relative to the importing file’s directory.
 
 Examples:
 
+```
 './mathTools.fun'
 '../utils/list.fun'
+```
 
 ### 2.2 Standard Library Modules
 
