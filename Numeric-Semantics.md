@@ -151,4 +151,149 @@ intDiv(a int, b int) : int
 
 Valid only for integers:
 
+```
 5 % 2  // 1
+```
+
+## 4. Comparison Operators
+
+All comparison operators are pure and work for both numeric types, but never mixed:
+
+* <
+
+* <=
+
+* >
+
+* >=
+
+* ==
+
+* !=
+
+Valid:
+
+```
+1 < 2        // true
+1.5 == 1.5   // true
+```
+
+Invalid:
+
+```
+1 == 1.0     // Error (mixed int/num)
+```
+
+## 5. Overflow & Precision Rules
+
+Purefun refuses to hide numeric traps.
+
+### 5.1 Integers Never Overflow
+
+All integer operations use arbitrary precision:
+
+```
+big = 999999999999999999 * 999999999999999999
+```
+
+This always works and is always exact.
+
+### 5.2 Reals (num) Use Deterministic Precision
+
+* Purefun defines a fixed precision model (implementation-defined but guaranteed stable across platforms).
+
+* A `num` computation always yields exactly the same result:
+
+  * on all operating systems
+
+  * in all runtimes
+
+  * across compiler versions
+
+This removes the usual floating-point “platform differences” entirely.
+
+### 5.3 No Silent Narrowing
+
+These are errors:
+
+```
+pure f(x num) : int
+  x * 2        // Error: num → int implicit conversion not allowed
+```
+
+## 6. Division by Zero
+
+Purefun chooses **mathematical predictability** over silent failure.
+
+`int` **remainder or division by zero**
+
+```
+5 % 0   // runtime error
+intDiv(5, 0)  // runtime error
+
+num division by zero
+1.0 / 0.0
+```
+
+→ Errors at runtime
+(no NaN, no ±Infinity)
+
+Purefun does not allow undefined numeric states.
+
+Purity ensures errors can only occur in side functions unless explicitly handled via `Result`.
+
+## 7. Numeric Functions in the Standard Library
+
+Pure, total functions:
+
+```
+abs(x int) : int
+abs(x num) : num
+
+min(a, b) : T
+max(a, b) : T
+```
+
+Type parameter `T` is either `int` or `num`, but not mixed.
+
+More may be added, but all MUST:
+
+* be pure
+
+* be stable
+
+* have no undefined results
+
+## 8. Numeric Semantics & Purity
+
+All numeric operations are pure:
+
+* They cannot fail except for mathematically invalid operations
+
+* They cannot produce nondeterministic results
+
+* They cannot depend on machine architecture
+
+Numbers form a `sound sub-language` inside Purefun:
+
+* Stable across versions
+
+* Immune to optimization differences
+
+* Safe to use inside any pure function
+
+Purefun’s numeric model should never change in a way that breaks existing numeric behavior.
+
+## 9. Summary — The Guarantees
+
+Purefun numeric behavior is designed to be impossible to regret later.
+
+✔ **No overflows**
+✔ **No silent casts
+✔ **Deterministic real-number calculations**
+✔ **Pure, stable arithmetic**
+✔ **Errors only for mathematically invalid operations**
+✔ **Type inference works without requiring annotations**
+✔ **Mixed arithmetic is only possible with explicit intent**
+
+Purefun delivers numeric semantics that are predictable, explicit, and entirely free from the deep historical mistakes of many languages.
