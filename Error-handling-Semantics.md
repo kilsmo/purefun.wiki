@@ -60,7 +60,7 @@ match parseNumber("42")
 
 * **Safe chaining:* You can compose functions that return `Maybe` or `Result` safely.
 
-* **Example: Chaining Maybe**
+**Example: Chaining Maybe**
 
 ```
 pure safeIncrement(m Maybe<num>) : Maybe<num>
