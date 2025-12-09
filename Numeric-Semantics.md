@@ -289,11 +289,17 @@ Purefun’s numeric model should never change in a way that breaks existing nume
 Purefun numeric behavior is designed to be impossible to regret later.
 
 ✔ **No overflows**
+
 ✔ **No silent casts
+
 ✔ **Deterministic real-number calculations**
+
 ✔ **Pure, stable arithmetic**
+
 ✔ **Errors only for mathematically invalid operations**
+
 ✔ **Type inference works without requiring annotations**
+
 ✔ **Mixed arithmetic is only possible with explicit intent**
 
 Purefun delivers numeric semantics that are predictable, explicit, and entirely free from the deep historical mistakes of many languages.
