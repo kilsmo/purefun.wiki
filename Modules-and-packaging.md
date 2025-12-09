@@ -100,3 +100,27 @@ A `.fun` file published as a ppm module can include:
 * **Top-level expressions** → internal only
 
 This structure simplifies publishing, reduces friction, and maintains trust in the module ecosystem.
+
+## 8. Publishing Modules to ppm
+
+1. Use the purefun publish command:
+
+`purefun publish ./module.fun --bump <type>`
+
+where `<type>` is:
+
+* `patch` → refactoring, performance improvements, internal changes
+
+* `minor` → new exported functions, backward-compatible
+
+* `major` → breaking changes to exported functions
+
+2. Steps performed during publishing:
+
+* Compiler verifies purity of all exported functions.
+
+* Access to side-effect helpers and top-level expressions is removed.
+
+* Module is uploaded to the ppm registry with the new version.
+
+* Version bump rules are enforced automatically—patches cannot contain minor/major changes, minors cannot include major changes.
