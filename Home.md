@@ -17,3 +17,5 @@
 * [Bindings-and-immutability](Bindings-and-immutability)
 * [Operators](Operators)
 * [Imports-and-naming-rules](Imports-and-naming-rules)
+* [Purity-Semantics](Purity-Semantics)
+
