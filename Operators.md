@@ -1,0 +1,55 @@
+Purefun uses a familiar set of C-style operators, but with one major difference:
+
+All operators are pure and immutable.
+No operator in Purefun mutates data.
+
+There is no assignment operator.
+`=` is the binding operator, used only to give a name to a value.
+
+Example:
+
+```
+x = 10   // binding, not mutation
+```
+
+## 1. Categories of Operators
+
+### 1.1 Comparison Operators
+
+All return a bool:
+
+* `<` (less than)
+
+* `>` (greater than)
+
+* `<=` (less or equal)
+
+* `>=` (greater or equal)
+
+* `==` (equal)
+
+* `!=` (not equal)
+
+Comparison is **structural** for built-in types.
+
+### 1.2 Arithmetic Operators
+
+* `+` (addition)
+
+* `-` (subtraction)
+
+* `*` (multiplication)
+
+* `/` (division)
+
+* `%` (modulo)
+
+All arithmetic produces new values—no in-place mutation.
+
+### 1.3 Logical Operators
+
+* `!` (logical NOT) (`!true`)
+
+* `&&` (logical AND) (`true && false`)
+
+* `||` (local OR) (`true || false`)
