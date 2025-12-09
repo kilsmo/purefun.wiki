@@ -290,7 +290,7 @@ Purefun numeric behavior is designed to be impossible to regret later.
 
 ✔ **No overflows**
 
-✔ **No silent casts
+✔ **No silent casts**
 
 ✔ **Deterministic real-number calculations**
 
