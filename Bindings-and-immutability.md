@@ -109,7 +109,7 @@ This means Purefun can offer:
 This is entirely invisible to Purefun code.
 Program semantics remain pure and referentially transparent.
 
-** 6. Why Pure Immutability?
+## 6. Why Pure Immutability?
 
 Purefun’s immutability provides:
 
