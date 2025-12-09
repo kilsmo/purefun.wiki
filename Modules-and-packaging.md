@@ -124,3 +124,19 @@ where `<type>` is:
 * Module is uploaded to the ppm registry with the new version.
 
 * Version bump rules are enforced automatically—patches cannot contain minor/major changes, minors cannot include major changes.
+
+## 9. Dependency Resolution
+
+* Developer writes `source.ppm` with version ranges.
+
+* Running `purefun build` or `purefun run` triggers resolution.
+
+* For each dependency:
+
+  * Find the highest compatible version satisfying the range.
+
+  * Ensure **consistency across all transitive dependencies**.
+
+* Resolved versions are written to `frozen.ppm`.
+
+* Build and execution use **only pinned versions**, guaranteeing **deterministic builds**.
