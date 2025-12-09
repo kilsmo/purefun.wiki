@@ -57,9 +57,11 @@ Rules:
 
 * Consumers may specify:
 
+```
 '1'       → any 1.x.x version
 '1.3'     → any 1.3.x version
 '1.3.7'   → exact version
+```
 
 * Deep dependencies are resolved automatically:
 
