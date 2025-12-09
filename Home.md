@@ -18,4 +18,4 @@
 * [Operators](Operators)
 * [Imports-and-naming-rules](Imports-and-naming-rules)
 * [Purity-Semantics](Purity-Semantics)
-
+* [Error-handling-Semantics](Error-handling-Semantics)
