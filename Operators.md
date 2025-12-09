@@ -53,3 +53,5 @@ All arithmetic produces new values—no in-place mutation.
 * `&&` (logical AND) (`true && false`)
 
 * `||` (local OR) (`true || false`)
+
+Logical operators use **short-circuit evaluation**.
