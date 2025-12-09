@@ -140,3 +140,53 @@ where `<type>` is:
 * Resolved versions are written to `frozen.ppm`.
 
 * Build and execution use **only pinned versions**, guaranteeing **deterministic builds**.
+
+## 10. ppm Philosophy
+
+**The Purefun Package Manager (ppm)** is more than a tool—it is a **core part of Purefun’s design philosophy**:
+
+**1. Purity as a gatekeeper**
+
+Only `pure` and `tail` functions are exported; side-effectful code is internal. This ensures all modules are safe to use without inspecting internals.
+
+** 2.Implicit exports, explicit safety**
+
+No export lists are needed. ppm automatically exposes only safe functions, reducing friction and avoiding errors.
+
+** 3.Version bump enforcement**
+
+Patch, minor, and major bumps are strictly enforced:
+
+* Patches cannot introduce breaking changes
+
+* Minors cannot include major changes
+
+* Majors reflect breaking changes
+
+Guarantees **deterministic and predictable versioning**.
+
+** 4. Deterministic builds
+
+`source.ppm` + `frozen.ppm` ensure every build uses **exactly the same versions**, including transitive dependencies.
+
+**5. Readable, minimal configuration**
+
+ppm uses Purefun’s style: indentation, string literals, and structure, making configuration files **clear and human-readable**.
+
+**6. Safe forward compatibility**
+
+Since all exported functions are guaranteed pure, minor or patch updates are safe and will not break dependent modules.
+
+**In short:** ppm is not just a package manager—it is a **natural extension of Purefun’s purity-driven design**, providing **safe, deterministic, and minimal module management**.
+
+## 11. Summary
+
+* Purefun modules are .fun files with **pure/tail functions automatically exported**.
+
+* Side-effectful code stays **internal**.
+
+* **ppm enforces purity, deterministic builds, and semantic versioning.**
+
+* Local files can contain side effects; ppm modules cannot.
+
+* Version bump rules guarantee **safe, predictable evolution** of modules.
