@@ -69,7 +69,7 @@ Rules:
 
 * **All ppm modules are guaranteed pure**, ensuring safe forward compatibility.
 
-# 5. Local vs ppm Modules
+## 5. Local vs ppm Modules
 
 * **Local `.fun` files** can contain side effects, top-level expressions, or impure helpers.
 
