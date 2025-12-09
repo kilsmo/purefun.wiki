@@ -274,7 +274,7 @@ All numeric operations are pure:
 
 * They cannot depend on machine architecture
 
-Numbers form a `sound sub-language` inside Purefun:
+Numbers form a **sound sub-language** inside Purefun:
 
 * Stable across versions
 
