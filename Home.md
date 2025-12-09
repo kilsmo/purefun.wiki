@@ -15,3 +15,4 @@
 * [Pattern-matching](Pattern-matching)
 * [Tuples-and-destructuring](Tuples-and-destructuring)
 * [Bindings-and-immutability](Bindings-and-immutability)
+* [Operators](Operators)
