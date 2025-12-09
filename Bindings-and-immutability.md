@@ -133,7 +133,7 @@ Combined with smart compiler optimizations, immutability becomes both **safe** a
 
 * There is **no mutability** in the language
 
-* Changes to data produce *new values*
+* Changes to data produce **new values**
 
 * Compiler may optimize using mutation, but only internally
 
