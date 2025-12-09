@@ -50,6 +50,7 @@ pure parseNumber(s string) : Result<num, string>
 match parseNumber("42")
   Ok(n)  -> printLine("Parsed: " + n)
   Err(e) -> printLin
+```
 
 ## 4. Benefits
 
