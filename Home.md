@@ -22,3 +22,4 @@
 * [Purity-Semantics](Purity-Semantics)
 * [Error-handling-Semantics](Error-handling-Semantics)
 * [Modules-and-packaging](Modules-and-packaging)
+* [Type-inference-and-type-system-semantics](Type-inference-and-type-system-semantics)
