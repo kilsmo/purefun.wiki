@@ -108,6 +108,7 @@ Logical AND
 `&&`
 
 Logical OR
+
 `||`
 
 Binding
@@ -132,3 +133,9 @@ a = b = 3   // Error: binding is not associative
 
 1 - 2 - 3   // (1 - 2) - 3
 ```
+
+## 5. User-Defined Operators
+
+Purefun currently **does not support user-defined** operators, to maintain clarity and simplicity.
+
+(If added later, they would remain immutable and pure.)
