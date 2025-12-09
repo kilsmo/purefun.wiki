@@ -55,3 +55,28 @@ All arithmetic produces new values—no in-place mutation.
 * `||` (local OR) (`true || false`)
 
 Logical operators use **short-circuit evaluation**.
+
+## 2. Binding Operator
+
+`=` Binding Operator
+
+`=` binds a name to an immutable value.
+
+```
+x = 3 + 2
+y = x * 10
+```
+
+Once bound, the name cannot be re-bound within the same scope.
+
+There is **no**:
+
+* variable assignment
+
+* mutation
+
+* `+=`, `-=`, `*=`, `/=`
+
+* `++` or `--`
+
+
