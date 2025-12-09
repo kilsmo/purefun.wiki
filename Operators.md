@@ -79,4 +79,42 @@ There is **no**:
 
 * `++` or `--`
 
+## 3. Operator Precedence (Highest → Lowest)
 
+Parentheses
+
+Unary
+
+`!` `-` (negation)
+
+Multiplicative
+
+`*` `/` `%`
+
+Additive
+
+`+` `-`
+
+Comparison
+
+`<` `>` `<=` `>=`
+
+Equality
+
+`==` `!=`
+
+Logical AND
+
+`&&`
+
+Logical OR
+`||`
+
+Binding
+`=` (lowest precedence)
+
+Example:
+
+```
+x = 1 + 2 * 3   // x = 7
+```
