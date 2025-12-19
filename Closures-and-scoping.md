@@ -111,7 +111,7 @@ pure rangeChecker(min num, max num) : func
   pure(n num) : bool
     n < min -> false
     n > max -> false
-    true
+    _ -> true
 ```
 
 Usage:
