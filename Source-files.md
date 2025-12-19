@@ -72,7 +72,7 @@ pure double(n num) : num
 ```
 
 ```
-tail factorial(n num) : num
+pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
 ```
@@ -120,7 +120,7 @@ type Point
 pure double(n num) : num
   n * 2
 
-tail factorial(n num) : num
+pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
 
