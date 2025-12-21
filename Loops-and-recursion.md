@@ -53,7 +53,7 @@ pure sumUpTo(n num) : num
 
 ## 4. Summary
 
-* Purefun favors pure recursion over loops
+* Purefun favors **pure recursion** over loops
 
 * Recursive calls use `self()` for clarity and consistency
 
