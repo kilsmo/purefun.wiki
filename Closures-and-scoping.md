@@ -82,7 +82,7 @@ Example — recursive closure:
 
 ```
 counter =
-  pure(n num) : num
+  (n num) : num
     n <= 0 -> 0
     _ -> 1 + self(n - 1)
 ```
@@ -93,7 +93,7 @@ Now with a captured variable:
 bonus = 3
 
 counterWithBonus =
-  pure(n num) : num
+  (n num) : num
     n <= 0 -> bonus
     _ -> 1 + self(n - 1)
 ```
@@ -108,7 +108,7 @@ Example — function factory:
 
 ```
 pure rangeChecker(min num, max num) : func
-  pure(n num) : bool
+  (n num) : bool
     n < min -> false
     n > max -> false
     _ -> true
