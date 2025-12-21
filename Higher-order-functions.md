@@ -23,24 +23,48 @@ applyTwice(inc, 5) // returns 7
 
 ## 2. Anonymous Functions
 
+Anonymous functions require explicit parameter types and an explicit return type.
+Purity (`pure` / `side`) is inferred for anonymous functions.
+
+Anonymous functions must declare explicit parameter types and an explicit return type.
+The function’s purity (`pure` or `side`) is inferred from its implementation.
 Anonymous functions allow inline function expressions without naming them.
 
 **Syntax**
-`(params) expr`
 
-or with explicit return type:
-
-`(params) : type expr`
+(paramName type, ...) : returnType
+  expression
 
 Examples:
 
 ```
-(x) x + 1
-(a, b) a * b
-(n) : num n * 2
+(x num) : num
+  x + 1
+```
+
+```
+(a num, b num) : num
+  a * b
+```
+
+```
+(n num) : num
+  n * 2
 ```
 
 Usage with applyTwice:
+
+** Usage with higher-order functions **
+
+```
+applyTwice(
+  (x num) : num
+    x + 1,
+  10
+)
+```
+
+This returns 12.
 
 ```
 applyTwice((x) x + 1, 10) // returns 12
@@ -54,9 +78,9 @@ Example: anonymous factorial
 
 ```
 pure factorial =
-  (n)
-    n <= 1 -> 1
-    _ -> n * self(n - 1)
+  (i int) : int
+    i <= 1 -> 1
+    _ -> i * self(i - 1)
 ```
 
 Usage:
@@ -65,28 +89,14 @@ Usage:
 factorial(5) // 120
 ```
 
-**Tail-recursive anonymous function**
-
-```
-tail sumTo =
-  (n, acc = 0)
-    n <= 0 -> acc
-    _ -> self(n - 1, acc + n)
-```
-
-Usage:
-
-```
-sumTo(100) // 5050
-```
-
 ## 4. Returning Functions
 
 Functions can return other functions, including anonymous ones.
 
 ```
 pure makeMultiplier(k num) : (num) : num
-  (n) n * k
+  (n num) : num
+    n * k
 ```
 
 Usage:
@@ -100,7 +110,7 @@ Anonymous functions automatically close over values in scope.
 
 ## 5. Higher-Order Functions with Recursion
 
-Recursive higher-order functions work as expected:
+Recursive higher-order functions work as expected.
 
 ```
 pure applyNTimes(f (num) : num, x num, n num) : num
@@ -111,19 +121,25 @@ pure applyNTimes(f (num) : num, x num, n num) : num
 Anonymous function usage:
 
 ```
-applyNTimes((x) x + 2, 0, 3) // returns 6
+applyNTimes(
+  (x num) : num
+    x + 2,
+  0,
+  3
+) // returns 6
 ```
 
 ## 6. Summary
 
 * Purefun supports first-class functions.
 
-* Higher-order functions take or return functions.
+* Higher-order functions can take and return functions.
 
-* Anonymous functions provide inline logic.
+* Anonymous functions provide inline logic with explicit parameter and return types.
 
-* Anonymous functions **fully support recursion** via `self()`.
+* Anonymous functions support recursion via self().
 
 * Tail recursion works with both named and anonymous functions.
 
 * Recursive and higher-order patterns compose cleanly.
+
