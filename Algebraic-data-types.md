@@ -104,8 +104,8 @@ Variants can contain functions:
 
 ```
 type Op
-  Add(func(a, b) : num)
-  Mul(func(a, b) : num)
+  Add(func(a num, b num) : num)
+  Mul(func(a num, b num) : num)
 ```
 
 ## 7. Immutability
@@ -116,9 +116,9 @@ All ADT values are immutable, just like records.
 
 ADTs are ideal for:
 
-* Error handling (Result)
+* Error handling (`Result`)
 
-* Optional values (Maybe)
+* Optional values (`Maybe`)
 
 * Trees and linked structures
 
