@@ -66,7 +66,7 @@ pure double(n num) : num
   n * 2   // returns n * 2
 ```
 
-* No return keyword is needed.
+* There is no return keyword in Purefun.
 
 ### Notes
 
