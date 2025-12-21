@@ -104,8 +104,8 @@ Variants can contain functions:
 
 ```
 type Op
-  Add(func(a num, b num) : num)
-  Mul(func(a num, b num) : num)
+  Add((a num, b num) : num)
+  Mul((a num, b num) : num)
 ```
 
 ## 7. Immutability
