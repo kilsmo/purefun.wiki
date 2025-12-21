@@ -1,4 +1,4 @@
-Purefun includes two essential algebraic data types for representing optional values and error-aware computations:
+Paurefun includes two essential algebraic data types for representing optional values and error-aware computations:
 
 * **Maybe** — for values that may or may not exist
 
@@ -66,9 +66,9 @@ failure = Error('Invalid input')
 ### 2.2 Handling results
 
 ```
-format(result)
-  Ok(v) -> 'Result: ' + v
-  Error(msg) -> 'Error: ' + msg
+format(result: Result<int>)
+  Ok(v int) -> 'Result: ' + v
+  Error(msg string) -> 'Error: ' + msg
 ```
 
 ## 3. Why Use Maybe and Result?
