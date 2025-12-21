@@ -37,7 +37,7 @@ Example — a simple closure:
 
 ```
 pure makeAdder(x num) : func
-  pure(y num) : num
+  (y num) : num
     x + y
 ```
 
@@ -58,7 +58,7 @@ Anonymous functions fully support closures:
 x = 2
 
 doublePlusX =
-  pure(n num) : num
+  (n num) : num
     n * 2 + x
 ```
 
