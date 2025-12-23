@@ -165,13 +165,13 @@ All comparison operators are pure and work for both numeric types, but never mix
 
 * \<=
 
-* >
+* \>
 
-* >=
+* \>=
 
-* ==
+* \==
 
-* !=
+* \!=
 
 Valid:
 
