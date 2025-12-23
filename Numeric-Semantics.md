@@ -231,7 +231,7 @@ Purefun chooses **mathematical predictability** over silent failure.
 
 ```
 5 % 0   # runtime error
-5 // 0) # runtime error
+5 // 0 # runtime error
 
 # num division by zero
 1.0 / 0.0
