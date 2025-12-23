@@ -111,11 +111,11 @@ All arithmetic operators are pure:
 
 * `*` (multiplication)
 
-* `/` (division) (num only)
+* `/` (division) (returns `num`)
 
-* `//` (integer division) (int only)
+* `//` (integer division) (`int` only)
 
-* `%` (remainder) (int only)
+* `%` (remainder) (`int` only)
 
 **Operator rules**
 
@@ -135,7 +135,7 @@ Purefun uses pure mathematical division:
 
 * `/` always returns a `num`
 
-* dividing two ints produces a `num`, but only if both operands are explicitly `int` and the programmer intended division
+* If both operands are int, `/` produces a `num`.
 
 Example:
 
