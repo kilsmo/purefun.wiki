@@ -33,3 +33,57 @@ Purefun error handling follows these rules:
 5. **Undefined states are forbidden**
 
 A function that can fail must say so in its return type.
+
+## 2 The Maybe<T> Type
+
+### 2.1 Definition
+
+`Maybe<T>` represents an optional value.
+
+```
+type Maybe<T>
+  Some(value T)
+  None
+```
+
+A value of type `Maybe<T>` is either:
+
+`Some(value)` — the value exists
+
+`None` — the value is missing
+
+### 2.2 When to Use `Maybe`
+
+Use Maybe when:
+
+* the absence of a value is expected
+
+* failure does not require explanation
+
+* there is no exceptional condition
+
+Typical use cases:
+
+lookups
+
+optional fields
+
+boundary conditions
+
+### 2.3 Example
+
+```
+pure findUser(id num) : Maybe<User>
+  id == 42 -> Some(User(name: 'Alice', age: 30))
+  _ -> None
+```
+
+### 2.4 Handling `Maybe` Values
+
+Values are extracted via pattern matching:
+
+```
+describeUser(m Maybe<User>) : string
+  Some(user) -> user.name
+  None -> 'User not found'
+```
