@@ -252,8 +252,8 @@ Pure, total functions:
 abs(x int) : int
 abs(x num) : num
 
-min(a, b) : T
-max(a, b) : T
+min(a T, b T) : T
+max(a T, b T) : T
 ```
 
 Type parameter `T` is either `int` or `num`, but not mixed.
