@@ -1,81 +1,35 @@
-## 1. Overview
+Purefun enforces **explicit, type-driven error handling**.
 
-Purefun encourages **explicit error handling** using types rather than exceptions. The two main types are:
+Errors are represented as values, never as exceptions.
 
-* `Maybe<T>` – represents an optional value
+This design ensures that:
 
-* `Result<T, E>` – represents success or failure with an error
+* all failure cases are visible in function signatures
 
-These types enable **safe, predictable handling of errors** in pure functions.
+* pure functions remain pure
 
-2. Maybe Type
+* control flow is predictable and analyzable
 
-* **Definition:** Encapsulates an optional value: either `Just(value)` or `Nothing`.
+* no undefined or hidden error states exist
 
-* **Usage:** Ideal when a function **may or may not return a value**.
+Purefun provides two core algebraic data types for error handling:
 
-**Example:**
+* `Maybe<T>` — represents the absence of a value
 
-```
-pure findUser(id num) : Maybe<User>
-  id == 42 -> Just(User(name: "Alice", age: 30))
-  _ -> Nothing
-```
+* `Result<T, E>` — represents success or failure with an explicit error
 
-**Pattern Matching:**
+## 1. Design Principles
 
-```
-match findUser(42)
-  Just(user) -> printLine(user.name)
-  Nothing   -> printLine("User not found")
-```
+Purefun error handling follows these rules:
 
-## 3. Result Type
+1. **No exceptions**
 
-**Definition:** Represents success or failure. Two variants: `Ok(value)` and `Err(error)`.
+2. **Errors are values**
 
-**Usage:** Ideal for functions that **may fail with a reason**.
+3. **Failure must be explicit**
 
-**Example:**
+4. **Purity is never compromised**
 
-```
-pure parseNumber(s string) : Result<num, string>
-  s == "42" -> Ok(42)
-  _        -> Err("Invalid number")
-```
+5. **Undefined states are forbidden**
 
-**Pattern Matching:**
-
-```
-match parseNumber("42")
-  Ok(n)  -> printLine("Parsed: " + n)
-  Err(e) -> printLin
-```
-
-## 4. Benefits
-
-* **No exceptions:** Errors are explicit in function signatures.
-
-* **Pure functions remain pure:** Error handling does not introduce side effects.
-
-* **Safe chaining:* You can compose functions that return `Maybe` or `Result` safely.
-
-**Example: Chaining Maybe**
-
-```
-pure safeIncrement(m Maybe<num>) : Maybe<num>
-  match m
-    Just(n) -> Just(n + 1)
-    Nothing -> Nothing
-```
-
-## 5. Summary of Rules
-
-* Use `Maybe` when a value **may be missing**.
-
-* Use `Result` when a function **may fail with an error**.
-
-* Pattern matching is the primary way to extract values.
-
-* Functions returning `Maybe` or `Result` are still `pure` by default.
-
+A function that can fail must say so in its return type.
