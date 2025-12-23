@@ -176,3 +176,49 @@ Composition is explicit and predictable.
 * All outcomes are statically visible
 
 A pure function **may fail**, but it may never throw.
+
+## 6. Error Handling and FFI
+
+### 6.1 FFI Boundary Rules
+
+Foreign Function Interface (FFI) calls introduce impurity by definition.
+
+Purefun enforces the following rules:
+
+* **All FFI-bound functions are** `side`
+
+* **FFI failures must be surfaced as** `Result`
+
+* **No foreign exceptions may escape into Purefun**
+
+* **Undefined behavior is forbidden at the language boundary**
+
+### 6.2 Example FFI Binding
+
+```
+side ffi_readFile(path string) : Result<string, IOError>
+```
+
+At the Purefun boundary:
+
+* crashes are caught
+
+* exceptions are converted
+
+* errors are represented explicitly
+
+### 6.3 Re-entering Pure Code
+
+```
+pure parseConfig(r Result<string, IOError>) : Result<Config, ConfigError>
+  Ok(text) -> validateConfig(text)
+  Err(e) -> Err(ConfigError.IO(e))
+```
+
+This preserves:
+
+* purity
+
+* determinism
+
+* safety
