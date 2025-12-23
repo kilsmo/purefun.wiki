@@ -110,11 +110,11 @@ A value of type `Result<T, E>` is either:
 
 Use Result when:
 
-failure is meaningful
+* failure is meaningful
 
-an error reason must be preserved
+* an error reason must be preserved
 
-the caller is expected to react differently to different failures
+* the caller is expected to react differently to different failures
 
 Typical use cases:
 
@@ -158,30 +158,34 @@ Err(error) — failure with an error value
 
 Use Result when:
 
-failure is meaningful
+* failure is meaningful
 
-an error reason must be preserved
+* an error reason must be preserved
 
-the caller is expected to react differently to different failures
+* the caller is expected to react differently to different failures
 
 Typical use cases:
 
-parsing
+* parsing
 
-validation
+* validation
 
-I/O
+* I/O
 
-FFI calls
+* FFI calls
 
-business rules
+* business rules
 
-3.3 Example
+### 3.3 Example
+```
 pure parseNumber(text string) : Result<num, string>
   text == '42' -> Ok(42)
   _ -> Err('Invalid number')
+```
 
-3.4 Handling Result Values
+### 3.4 Handling Result Values
+```
 formatResult(r Result<num, string>) : string
   Ok(n) -> 'Parsed: ' + n
   Err(e) -> 'Error: ' + e
+```
