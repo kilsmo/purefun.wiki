@@ -87,3 +87,53 @@ describeUser(m Maybe<User>) : string
   Some(user) -> user.name
   None -> 'User not found'
 ```
+
+## 3. The `Result<T, E>` Type
+
+### 3.1 Definition
+
+`Result<T, E>` represents a computation that may fail with an explicit error.
+
+```
+type Result<T, E>
+  Ok(value T)
+  Err(error E)
+```
+
+A value of type `Result<T, E>` is either:
+
+`Ok (value)` — successful computation
+
+`Err(error)` — failure with an error value
+
+### 3.2 When to Use Result
+
+Use Result when:
+
+failure is meaningful
+
+an error reason must be preserved
+
+the caller is expected to react differently to different failures
+
+Typical use cases:
+
+* parsing
+
+* validation
+
+* I/O
+
+* FFI calls
+
+* business rules
+
+### 3.3 Example
+pure parseNumber(text string) : Result<num, string>
+  text == '42' -> Ok(42)
+  _ -> Err('Invalid number')
+
+### 3.4 Handling Result Values
+formatResult(r Result<num, string>) : string
+  Ok(n) -> 'Parsed: ' + n
+  Err(e) -> 'Error: ' + e
