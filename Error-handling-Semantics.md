@@ -222,3 +222,34 @@ This preserves:
 * determinism
 
 * safety
+
+## 7. Summary of Rules
+
+* Use `Maybe<T>` when a value may be missing
+
+* Use `Result<T, E>` when a computation may fail
+
+* Pattern matching is the only way to extract values
+
+* No exceptions exist in Purefun
+
+* All failures are explicit and typed
+
+* FFI errors must be contained as Result
+
+* Pure functions never observe hidden failures
+
+## Final Guarantee
+
+Purefun’s error model guarantees that:
+
+* **no failure is invisible**
+
+* **no error is accidental**
+
+* **no pure function is dishonest**
+
+* **no undefined state can exist**
+
+Error handling in Purefun is not a workaround —
+it is a **first-class, principled part of the language design**.
