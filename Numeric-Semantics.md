@@ -105,7 +105,7 @@ Real literals → `num`
 
 All arithmetic operators are pure:
 
-* \+ (addition)
+* `+` (addition)
 
 * \- (subtraction)
 
