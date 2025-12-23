@@ -67,7 +67,7 @@ Invalid:
 
 ```
 pure f(x int) : num
-  x + 1.0   // Error: int + num requires explicit intent
+  x + 1.0   # Error: int + num requires explicit intent
 ```
 
 If programmers want mixed arithmetic, they must convert explicitly:
