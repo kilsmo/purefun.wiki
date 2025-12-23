@@ -107,9 +107,9 @@ All arithmetic operators are pure:
 
 * \+ (addition)
 
-* - (subtraction)
+* \- (subtraction)
 
-* * (multiplication)
+* \* (multiplication)
 
 * / (division) (num only)
 
