@@ -240,7 +240,7 @@ Purefun chooses **mathematical predictability** over silent failure.
 → Errors at runtime
 (no NaN, no ±Infinity)
 
-Purefun does not allow undefined numeric states.
+**Purefun does not allow undefined numeric states.**
 
 Purity ensures errors can only occur in side functions unless explicitly handled via `Result`.
 
