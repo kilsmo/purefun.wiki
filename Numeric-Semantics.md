@@ -30,13 +30,13 @@ Literal examples:
 
 **num — Deterministic Real Number**
 
-* Represents real numbers (floating-point) with:
+Represents real numbers (floating-point) with:
 
   * fixed, deterministic precision
 
   * no implementation-dependent rounding differences
 
-* Used for:
+Used for:
 
   * division
 
@@ -113,6 +113,8 @@ All arithmetic operators are pure:
 
 * / (division) (num only)
 
+* // integer division (int only)
+
 * % (remainder) (int only)
 
 **Operator rules**
@@ -138,13 +140,7 @@ Purefun uses pure mathematical division:
 Example:
 
 ```
-1 / 2   // num = 0.5
-```
-
-If the programmer wants integer division, an explicit function is required:
-
-```
-intDiv(a int, b int) : int
+1 / 2   # num = 0.5
 ```
 
 3.3 Remainder `%`
@@ -152,7 +148,13 @@ intDiv(a int, b int) : int
 Valid only for integers:
 
 ```
-5 % 2  // 1
+5 % 2  # 1
+```
+
+3.4 int division '//'
+
+```
+5 // 2  # 2
 ```
 
 ## 4. Comparison Operators
@@ -174,14 +176,14 @@ All comparison operators are pure and work for both numeric types, but never mix
 Valid:
 
 ```
-1 < 2        // true
-1.5 == 1.5   // true
+1 < 2        # true
+1.5 == 1.5   # true
 ```
 
 Invalid:
 
 ```
-1 == 1.0     // Error (mixed int/num)
+1 == 1.0     # Error (mixed int/num)
 ```
 
 ## 5. Overflow & Precision Rules
@@ -218,7 +220,7 @@ These are errors:
 
 ```
 pure f(x num) : int
-  x * 2        // Error: num → int implicit conversion not allowed
+  x * 2        # Error: num → int implicit conversion not allowed
 ```
 
 ## 6. Division by Zero
@@ -228,10 +230,10 @@ Purefun chooses **mathematical predictability** over silent failure.
 `int` **remainder or division by zero**
 
 ```
-5 % 0   // runtime error
-intDiv(5, 0)  // runtime error
+5 % 0   # runtime error
+5 // 0) # runtime error
 
-num division by zero
+# num division by zero
 1.0 / 0.0
 ```
 
