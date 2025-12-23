@@ -143,3 +143,36 @@ formatResult(r Result<num, string>) : string
   Err(e) -> 'Error: ' + e
 ```
 
+## 4. Composition and Chaining
+
+Both `Maybe` and `Result` compose naturally using `pure` functions.
+
+### 4.1 Chaining Maybe
+
+```
+pure increment(m Maybe<num>) : Maybe<num>
+  Some(n) -> Some(n + 1)
+  None -> None
+```
+
+### 4.2 Chaining Result
+```
+pure incrementResult(r Result<num, string>) : Result<num, string>
+  Ok(n) -> Ok(n + 1)
+  Err(e) -> Err(e)
+```
+
+No special syntax is required.
+Composition is explicit and predictable.
+
+## 5. Purity and Error Handling
+
+* Functions returning `Maybe` or `Result` are still pure
+
+* Errors do not introduce side effects
+
+* No hidden control flow exists
+
+* All outcomes are statically visible
+
+A pure function **may fail**, but it may never throw.
