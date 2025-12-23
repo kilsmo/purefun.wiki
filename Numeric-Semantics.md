@@ -111,7 +111,7 @@ All arithmetic operators are pure:
 
 * \* (multiplication)
 
-* / (division) (num only)
+* \/ (division) (num only)
 
 * // integer division (int only)
 
