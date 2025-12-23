@@ -4,13 +4,13 @@ Purefun provides a **minimal, predictable, and safe module system**, fully integ
 
 * A **Purefun module** is any `.fun` file intended for sharing via ppm.
 
-* **All `pure` and `tail` functions are automatically exported**.
+* **All `pure` functions are automatically exported**.
 
 * **Side-effectful helpers and top-level expressions remain internal** — they are present in the file but not accessible to consumers.
 
 This ensures a **clear separation**:
 
-`pure/tail` functions → reusable, safe
+`pure` functions → reusable, safe
 
 Side-effectful helpers or top-level expressions → local/internal only
 
@@ -33,21 +33,21 @@ Rules:
 
 * No differentiation for “side-effect” modules—purity is enforced at call sites.
 
-* The compiler rejects calls from pure/tail functions to impure functions.
+* The compiler rejects calls from pure functions to impure functions.
 
 ## 3. Implicit Export Rule
 
-* All pure and tail functions are exported automatically.
+* All pure functions are exported automatically.
 
 * No explicit exports list is needed.
 
 * Version bump rules are tied to exported functions:
   
-  * Add a new pure/tail function (minor)
+  * Add a new pure function (minor)
 
-  * Remove a pure/tail function (major)
+  * Remove a pure function (major)
 
-  * Change signature of a pure/tail function (major)
+  * Change signature of a pure function (major)
 
   * Changes to side-effect functions or top-level expressions (Patch)
 
@@ -77,7 +77,7 @@ Rules:
 
 * Local modules can freely use pure functions from ppm modules.
 
-* `pure/tail` functions **cannot call impure code**—this is enforced by the compiler.
+* `pure` functions **cannot call impure code**—this is enforced by the compiler.
 
 * No special syntax is required to distinguish local vs ppm modules.
 
@@ -85,9 +85,9 @@ Rules:
 
 * Compiler ensures:
 
-  * `pure/tail` functions do not call impure functions
+  * `pure` functions do not call impure functions
 
-  * All ppm-published functions are `pure/tail`
+  * All ppm-published functions are `pure`
 
 * This allows **any ppm module** to be fully trusted without inspecting internal code.
 
@@ -95,7 +95,7 @@ Rules:
 
 A `.fun` file published as a ppm module can include:
 
-* **Pure/tail functions** → exported
+* **Pure functions** → exported
 
 * **Impure helpers** → internal only
 
@@ -149,7 +149,7 @@ where `<type>` is:
 
 1. **Purity as a gatekeeper**
 
-Only `pure` and `tail` functions are exported; side-effectful code is internal. This ensures all modules are safe to use without inspecting internals.
+Only `pure` functions are exported; side-effectful code is internal. This ensures all modules are safe to use without inspecting internals.
 
 2. **Implicit exports, explicit safety**
 
@@ -183,7 +183,7 @@ Since all exported functions are guaranteed pure, minor or patch updates are saf
 
 ## 11. Summary
 
-* Purefun modules are .fun files with **pure/tail functions automatically exported**.
+* Purefun modules are .fun files with **pure functions automatically exported**.
 
 * Side-effectful code stays **internal**.
 
