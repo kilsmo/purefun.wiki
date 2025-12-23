@@ -143,7 +143,7 @@ Example:
 1 / 2   # num = 0.5
 ```
 
-3.3 Remainder `%`
+### 3.3 Remainder `%`
 
 Valid only for integers:
 
@@ -151,7 +151,7 @@ Valid only for integers:
 5 % 2  # 1
 ```
 
-3.4 int division '//'
+### 3.4 int division '//'
 
 ```
 5 // 2  # 2
@@ -202,7 +202,7 @@ This always works and is always exact.
 
 ### 5.2 Reals (num) Use Deterministic Precision
 
-* Purefun defines a fixed precision model (implementation-defined but guaranteed stable across platforms).
+* Purefun defines a fixed precision model (defined by the Purefun specification and guaranteed stable across platforms).
 
 * A `num` computation always yields exactly the same result:
 
