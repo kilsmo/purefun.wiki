@@ -107,15 +107,15 @@ All arithmetic operators are pure:
 
 * `+` (addition)
 
-* \- (subtraction)
+* `-` (subtraction)
 
-* \* (multiplication)
+* `*` (multiplication)
 
-* \/ (division) (num only)
+* `/` (division) (num only)
 
-* // integer division (int only)
+* `//` (integer division) (int only)
 
-* % (remainder) (int only)
+* `%` (remainder) (int only)
 
 **Operator rules**
 
@@ -161,17 +161,17 @@ Valid only for integers:
 
 All comparison operators are pure and work for both numeric types, but never mixed:
 
-* <
+* `<`
 
-* \<=
+* `<=`
 
-* \>
+* `>`
 
-* \>=
+* `>=`
 
-* \==
+* `==`
 
-* \!=
+* `!=`
 
 Valid:
 
