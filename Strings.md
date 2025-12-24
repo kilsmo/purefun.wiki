@@ -138,19 +138,20 @@ Strings support standard comparison operators:
 
 Comparison is `lexicographical`, based on character ordering.
 
-9. Interpolation (Future Feature)
+## 9. Interpolation (Future Feature)
 
 Purefun does not currently support string interpolation.
 
 If added later, it may look like:
 
+```
 name = 'Alice'
 greeting = 'Hello ${name}'
-
+```
 
 Until then, strings are constructed using concatenation.
 
-10. Design Notes
+## 10. Design Notes
 
 Strings are values, not objects
 
