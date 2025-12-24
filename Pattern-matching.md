@@ -1,18 +1,41 @@
-Pattern matching is one of Purefun’s most powerful features.
-It allows expressions to be inspected and deconstructed by comparing them against structured patterns.
-Each pattern is checked **top-to-bottom**, and the first matching branch is executed.
+Pattern matching is one of Purefun’s core features.
+It allows values to be inspected, decomposed, and transformed using a uniform pattern syntax.
 
-Pattern matching in Purefun appears in two places:
+In Purefun, pattern matching is expression-based and value-driven:
 
-1. Conditional expressions (value -> expr)
+A value is matched against a sequence of patterns
 
-2. Function bodies (same syntax, but often multiline)
+Patterns are checked top to bottom
 
-This page describes all supported patterns.
+The first matching pattern is selected
 
-## 1. Literal Patterns
+The result of its expression becomes the value of the whole construct
 
-Match against simple literal values:
+There is no special match keyword.
+Pattern matching is simply applied directly to a value.
+
+## 1. Pattern Expressions
+
+The general form of a pattern expression is:
+
+```
+value
+  pattern1 -> expr1
+  pattern2 -> expr2
+  ...
+```
+
+This form can be used ***anywhere an expression is allowed***, including:
+
+* At the top level
+
+* Inside function bodies
+
+* Nested inside other expressions
+
+## 2. Literal Patterns
+
+Literal patterns match exact values.
 
 ```
 x
@@ -21,11 +44,19 @@ x
   _ -> 'other'
 ```
 
-Works with numbers, strings, booleans, and characters.
+Supported literal types include:
 
-## 2. Wildcard Pattern
+* Numbers
 
-_ matches anything and does not bind a name.
+* Strings
+
+* Booleans
+
+* Characters
+
+## 3. Wildcard Pattern (_)
+
+The wildcard pattern `_` matches any value and binds nothing.
 
 ```
 status
@@ -33,106 +64,23 @@ status
   _ -> 'Unknown'
 ```
 
-Always put _ last.
+Because `_` always matches, it should normally appear last.
 
-## 3. Variable Binding Patterns
+4. Variable Binding Patterns
 
-A pattern can bind a name, capturing part of a value:
+A bare identifier pattern matches any value and binds it to a name.
 
 ```
 x
   v -> 'Value: ' + v
 ```
 
-This is useful when you don’t care about the structure, only the value.
+This pattern:
 
-## 4. Constructor Patterns (for ADTs)
+* Always matches
 
-ADTs defined using the type system can be destructured directly.
+* Captures the value in `v`
 
-Example with `Maybe<T>`:
+* Shadows any following patterns
 
-```
-m
-  Some(v) -> 'Got: ' + v
-  None -> 'Missing'
-```
-
-Example with tuples:
-
-```
-point
-  (x, y) -> 'Coordinates: ' + x + ', ' + y
-```
-
-## 5. List Patterns
-
-If you want these, we can later extend the list syntax, but for now Purefun supports:
-
-**Head/Tail pattern**
-
-```
-list
-  [] -> 0
-  [h | t] -> h + self(t)
-```
-
-or equivalent ADT-style lists:
-
-list
-  Empty -> 0
-  Node(head, tail) -> head + self(tail)
-
-(Depending on how lists are fully defined in the standard library.)
-
-## 6. Match Blocks
-
-A match block can be used directly on any expression:
-
-```
-color
-  'red' -> 'Stop'
-  'green' -> 'Go'
-  _ -> 'Unknown'
-```
-
-## 7. Multi-line Pattern Bodies
-
-A pattern may return a multi-line expression:
-
-```
-p
-  Some(v) ->
-    squared = v * v
-    'Squared: ' + squared
-
-  None ->
-    'No value'
-```
-
-The value of the **last expression** becomes the result.
-
-## 8. Exhaustiveness
-
-Purefun does **not yet** enforce exhaustiveness,
-but adding `_` as a final pattern is strongly encouraged.
-
-## 9. Best Practices
-
-Put specific patterns first, `_` last.
-
-Use constructor patterns to avoid manual data unpacking.
-
-Prefer match expressions over chained conditionals.
-
-Example transforming nested matches into a single clean structure:
-
-```
-result
-  Ok(v) ->
-    v > 0 -> 'Positive'
-    _ -> 'Zero or negative'
-
-  Error(msg) ->
-    'Error: ' + msg
-```
+Variable binding patterns are useful when you care about the value but not its structure.
