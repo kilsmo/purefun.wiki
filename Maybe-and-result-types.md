@@ -1,4 +1,4 @@
-Paurefun includes two essential algebraic data types for representing optional values and error-aware computations:
+Purefun includes two essential algebraic data types for representing optional values and error-aware computations:
 
 * **Maybe** — for values that may or may not exist
 
