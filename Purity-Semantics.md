@@ -27,6 +27,7 @@ pure double(n num) : num
   n * 2
 ```
 
+```
 pure factorial(n num, acc num = 1) : num
   n <= 1 -> acc
   _ -> self(n - 1, acc * n)
