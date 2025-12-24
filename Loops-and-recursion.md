@@ -1,6 +1,6 @@
 Loops and Recursion
 
-Purefun is a **purely functional language**. It does not include traditional imperative loops such as for, while, or do…while.
+Purefun is a **purely functional language**. It does **not** include traditional imperative loops such as for, while, or do…while.
 
 Iteration and repeated computation are expressed using:
 
