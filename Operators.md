@@ -83,8 +83,13 @@ Binding operator (`=`): **non-associative**
 
 Examples:
 
+```
 a = b = 3   # Error: binding is not associative
+```
+
+```
 1 - 2 - 3   # (1 - 2) - 3
+```
 
 ## 8. User-Defined Operators
 
