@@ -1,54 +1,58 @@
-Strings in Purefun are immutable sequences of characters, optimized for text operations.
+Strings in Purefun are **immutable sequences of characters**, optimized for text operations.
 
-They are values, not objects, and follow the same rules as all Purefun data: once created, they cannot be changed.
+They are **values**, not objects, and follow the same rules as all Purefun data: once created, they cannot be changed.
 
-1. String Literals
+## 1. String Literals
 
-Strings are written using single quotes:
+Strings are written using **single quotes**:
 
+```
 greeting = 'Hello'
 name = 'Alice'
-
+```
 
 The empty string is written as:
 
+```
 empty = ''
-
+```
 
 A string literal always evaluates to a string value.
 
-2. Immutability
+## 2. Immutability
 
-Strings are immutable:
+Strings are **immutable**:
 
-Individual characters cannot be modified
+* Individual characters cannot be modified
 
-Any operation that transforms a string produces a new string
+* Any operation that transforms a string produces a **new string**
 
 Existing strings remain unchanged
 
 Example:
 
+```
 text = 'Hi'
 text[0] = 'X'   # Error
-
+```
 
 Immutability makes string operations safe, predictable, and easy to reason about.
 
-3. String Concatenation
+## 3. String Concatenation
 
-Strings are combined using the + operator:
+Strings are combined using the `+` operator:
 
+```
 full = 'Hello ' + 'world'
-
+```
 
 Concatenation:
 
-Produces a new string
+* Produces a **new string**
 
-Does not modify either operand
+* Does not modify either operand
 
-All string operations are pure.
+All string operations are **pure**.
 
 4. Indexing
 
