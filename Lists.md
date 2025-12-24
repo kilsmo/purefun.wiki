@@ -1,23 +1,26 @@
-Lists are **immutable, ordered collections** of elements of the same type.
-Purefun uses a generic list type `List<T>`, where `T` is the element type.
+Lists in Purefun are **immutable, ordered collections** of elements of the same type.
+
+They use a generic type `List<T>`, where `T` is the element type.
 
 All operations on lists produce **new lists**; existing lists are never modified.
 
 ## 1. Creating Lists
 
-**Empty list**
+**Empty List**
 
 ```
-emptyList = List<int>()  // Empty list of integers
+emptyList = List<int>()   # Empty list of integers
 ```
 
-**Non-empty list**
+**Non-Empty List**
 
 ```
 numbers = List<int>(1, 2, 3, 4, 5)
 names   = List<string>('Alice', 'Bob', 'Charlie')
-nested  = List<List<int>>(List<int>(1,2), List<int>(3,4))
+nested  = List<List<int>>(List<int>(1, 2), List<int>(3, 4))
 ```
+
+Notes:
 
 * Lists can be **nested**, e.g., `List<List<int>>`
 
@@ -28,47 +31,38 @@ nested  = List<List<int>>(List<int>(1,2), List<int>(3,4))
 ```
 numbers = List<int>(1, 2, 3, 4, 5)
 
-first = head(numbers)   // 1
-rest  = tail(numbers)   // List<int>(2, 3, 4, 5)
+first = head(numbers)   # 1
+rest  = tail(numbers)   # List<int>(2, 3, 4, 5)
 ```
 
-* `head` returns the first element
+`head` returns the first element
 
-* `tail` returns a list of all elements **except the first**
+`tail` returns a list of all elements **except the first**
 
-* Both `head` and `tail` are **pure functions**
+Both are **pure functions**
 
-**Safety**: Accessing `head` or `tail` of an empty list will raise a runtime error.
+**Safety**: Accessing `head` or `tail` of an empty list is a **runtime error**.
 
 ## 3. List Operations
 
-**Prepend an element**
+**Prepend an Element**
 
-```
-newList = prepend(0, numbers)  // List<int>(0, 1, 2, 3, 4, 5)
-````
+newList = prepend(0, numbers)   # List<int>(0, 1, 2, 3, 4, 5)
 
-**Concatenate lists**
+**Concatenate Lists**
 
-```
-combined = concat(numbers, List<int>(6, 7))  // List<int>(1,2,3,4,5,6,7)***
-```
+combined = concat(numbers, List<int>(6, 7))   # List<int>(1, 2, 3, 4, 5, 6, 7)
 
 **Length**
+len = length(numbers)   # 5
 
-```
-len = length(numbers)  // 5
-```
+Indexing
+second = numbers[1]   # 2 (zero-based indexing)
 
-**Indexing**
 
-```
-second = numbers[1]  // 2 (zero-based indexing)
-```
+**Safety**: Indexing outside the bounds of a list is a runtime error.
 
-**Safety**: Indexing outside bounds raises a runtime error.
-
-All operations create **new lists**. The original list remains unchanged.
+All operations produce **new lists**; the original list is never modified.
 
 ## 4. Iterating / Mapping
 
@@ -81,10 +75,10 @@ pure double(x int) : int
   x * 2
 
 numbers = List<int>(1, 2, 3)
-doubles = map(double, numbers)  // List<int>(2, 4, 6)
+doubles = map(double, numbers)   # List<int>(2, 4, 6)
 ```
 
-**Filter**
+**Map**
 
 Keeps elements matching a condition:
 
@@ -93,30 +87,34 @@ evens = filter(
   (x int) : bool
     x % 2 == 0,
   numbers
-)  // List<int>(2)
+)   # List<int>(2)
 ```
 
-Anonymous functions used in `map`/`filter` must declare parameter types and return types. Purity is inferred automatically.
+Notes:
+
+* Anonymous functions in `map` / `filter` must declare **parameter types** and **return types**
+
+* Purity is **inferred automatically**
 
 ## 5. Recursion with Lists
 
-Lists work naturally with recursive functions:
+Lists integrate naturally with recursive functions:
 
 ```
 pure sumList(lst List<int>) : int
   lst == List<int>() -> 0
   _ -> head(lst) + sumList(tail(lst))
 
-sumList(numbers)  // 15
+sumList(numbers)   # 15
 ```
 
-* Recursive operations do not modify the original list
+Recursive calls **do not modify the original list**
 
-* Recursive calls use `self()` for clarity
+`self()` can be used to refer to the function recursively
 
-* Works naturally with expressions and guards
+Works naturally with **expressions and guards**
 
-**Example with nested lists**
+**Example with Nested Lists**
 
 ```
 pure sumNested(lst List<List<int>>) : int
@@ -124,18 +122,22 @@ pure sumNested(lst List<List<int>>) : int
   _ -> sumList(head(lst)) + sumNested(tail(lst))
 ```
 
+Notes:
+
 * Nested lists can be processed recursively
 
 * Type safety ensures `head(lst)` has the expected inner list type
 
-## 6. Notes
+## 6. Notes and Best Practices
 
-* **Immutability**: All list operations (`prepend`, `concat`, `map`, `filter`) return new lists
+* **Immutability**: All list operations (prepend, concat, map, filter) return new lists
 
-* **Safety**: head, tail, and indexing require non-empty lists / valid indices
+* **Safety**: `head`, `tail`, and indexing require non-empty lists / valid indices
 
-* **Nesting**: Lists can be nested to any depth (`List<List<T>>`)
+Nesting: Lists can be nested to any depth (List<List<T>>)
 
-* **Anonymous functions**: Must have explicit parameter types and return types; purity is inferred
+Anonymous functions: Must have explicit parameter and return types; purity is inferred
 
-* **Zero-based indexing**: Lists use zero-based indices for access
+Zero-Based Indexing: List indices start at 0
+
+Lists in Purefun are **first-class values**, fully immutable, and integrate with pattern matching, recursion, and higher-order functions.
