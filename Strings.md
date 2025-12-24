@@ -153,11 +153,11 @@ Until then, strings are constructed using concatenation.
 
 ## 10. Design Notes
 
-Strings are values, not objects
+* Strings are **values**, not objects
 
-All string operations are pure and immutable
+* All string operations are **pure and immutable**
 
-Standard library provides length, take, drop, toList, fromList
+* Standard library provides `length`, `take`, `drop`, `toList`, `fromList`
 
 Strings integrate naturally with pattern expressions and ADTs
 
