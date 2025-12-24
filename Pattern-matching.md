@@ -84,3 +84,108 @@ This pattern:
 * Shadows any following patterns
 
 Variable binding patterns are useful when you care about the value but not its structure.
+
+5. Constructor Patterns (ADTs)
+
+Algebraic data types can be destructured directly using constructor patterns.
+
+Example with a `Maybe<T>` type:
+
+```
+m
+  Some(v) -> 'Got: ' + v
+  None -> 'Missing'
+```
+
+Constructor patterns:
+
+Match on the constructor name
+
+Destructure contained values positionally
+
+Fail if the constructor does not match
+
+## 6. Tuple Patterns
+
+Tuples are matched positionally using parentheses.
+
+point
+  (x, y) -> 'Coordinates: ' + x + ', ' + y
+
+
+Nested tuple patterns are allowed:
+
+value
+  (a, (b, c)) -> a + b + c
+
+
+Tuple patterns are commonly used for lightweight data grouping and multiple return values.
+
+## 7. List Patterns
+
+Purefun does not require special list syntax for pattern matching.
+
+Lists are typically defined as ADTs and matched using constructor patterns.
+
+Example ADT-style list:
+
+list
+  Empty -> 0
+  Node(head, tail) -> head + self(tail)
+
+
+Any additional list syntax (such as [] or [h | t]) is considered optional sugar and does not change the underlying pattern model.
+
+8. Multi-line Pattern Bodies
+
+A pattern branch may contain multiple expressions.
+
+p
+  Some(v) ->
+    squared = v * v
+    'Squared: ' + squared
+
+  None ->
+    'No value'
+
+
+The value of the last expression in the branch is the result.
+
+## 9. Exhaustiveness
+
+Purefun does ***not currently enforce exhaustiveness checking***.
+
+If no pattern matches at runtime, the result is undefined.
+
+To avoid this, it is strongly recommended to include a final wildcard pattern:
+
+value
+  pattern -> expr
+  _ -> defaultValue
+
+## 10. Nested Pattern Expressions
+
+Because pattern matching is expression-based, pattern expressions can be nested naturally.
+
+result
+  Ok(v) ->
+    v > 0 -> 'Positive'
+    _ -> 'Zero or negative'
+
+  Error(msg) ->
+    'Error: ' + msg
+
+
+This eliminates the need for separate conditional or match constructs and keeps control flow explicit and local.
+
+## 11. Best Practices
+
+* Put `specific patterns first`, general ones later
+
+* Use `_` as a safe fallback
+
+* Prefer constructor and tuple patterns over manual unpacking
+
+* Keep related branching logic in a single pattern expression
+
+* Treat pattern matching as a primary control-flow tool
