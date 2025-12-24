@@ -83,25 +83,26 @@ len = length('hello')   # 5
 
 `length` always returns a number.
 
-6. Substrings
+## 6. Substrings
 
 Purefun does not currently provide slicing syntax.
 
 Substring operations are performed using standard library functions:
 
-take(n, str) — returns the first n characters
+* `take(n, str)` — returns the first n characters
 
-drop(n, str) — removes the first n characters
+* `drop(n, str)` — removes the first n characters
 
 Example:
 
+```
 start = take(2, 'hello')   # 'he'
 rest  = drop(2, 'hello')   # 'llo'
+```
 
+All substring functions are **pure** and produce new strings.
 
-All substring functions are pure and produce new strings.
-
-(Future slicing syntax such as str[1:3] may be added as syntactic sugar.)
+(Future slicing syntax such as `str[1:3]` may be added as syntactic sugar.)
 
 7. Conversion to and from Lists
 
