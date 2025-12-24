@@ -27,11 +27,11 @@ Traditional assignments do not exist in Purefun
 
 This applies equally to:
 
-Top-level bindings
+* Top-level bindings
 
-Function parameters
+* Function parameters
 
-Pattern bindings
+* Pattern bindings
 
 ## 2. Immutability Everywhere
 
@@ -47,91 +47,96 @@ All data in Purefun is **immutable**:
 
 To “modify” data, you construct new values:
 
+```
 xs = [1, 2, 3]
 ys = xs ++ [4]
+```
 
-3. Bindings Inside Functions
+## 3. Bindings Inside Functions
 
 Function parameters are immutable:
 
+```
 pure square(x num) : num
   x * x
-
+```
 
 Bindings created inside a function are also immutable:
 
+```
 pure distance(x num, y num) : num
   dx = x - 0
   dy = y - 0
   sqrt(dx * dx + dy * dy)
-
+```
 
 There is no concept of a “variable” in the traditional sense—only names bound to values.
 
-4. Shadowing
+## 4. Shadowing
 
 Purefun allows shadowing of names, common in functional languages:
 
+```
 x = 10
 
 pure f() : num
   x = 20     # shadows outer x
   x + 1
-
+```
 
 This does not mutate the original binding.
 
-Within the function, x simply refers to a different value.
+Within the function, `x` simply refers to a different value.
 
 Shadowing is optional; excessive use is discouraged for clarity.
 
-5. Internal Compiler Optimization (Optional)
+## 5. Internal Compiler Optimization (Optional)
 
 Purefun guarantees semantic immutability, but the compiler may internally use:
 
-Destructive updates
+* Destructive updates
 
-In-place list operations
+* In-place list operations
 
-Reference counting tricks
+* Reference counting tricks
 
-Single-writer optimizations
+* Single-writer optimizations
 
 These optimizations are provably safe and do not affect observable behavior.
 This allows Purefun to combine:
 
-Simplicity of immutability
+* Simplicity of immutability
 
-Performance of mutation
+* Performance of mutation
 
-Program semantics remain pure and referentially transparent.
+* Program semantics remain pure and referentially transparent.
 
 6. Why Pure Immutability?
 
 Purefun’s immutability provides:
 
-Easier reasoning about code
+* Easier reasoning about code
 
-Elimination of aliasing bugs
+* Elimination of aliasing bugs
 
-Safe parallel execution
+* Safe parallel execution
 
-Simpler debugging
+* Simpler debugging
 
-Predictable behavior
+* Predictable behavior
 
-Combined with smart compiler optimizations, immutability is both safe and fast.
+* Combined with smart compiler optimizations, immutability is both safe and fast.
 
-7. Summary
+## 7. Summary
 
-= is the binding operator
+* `=` is the binding operator
 
-Bindings are immutable
+* Bindings are immutable
 
-There is no mutability in the language
+* There is no mutability in the language
 
-Changes to data produce new values
+* Changes to data produce new values
 
-Compiler may optimize internally using mutation
+* Compiler may optimize internally using mutation
 
-Immutability ensures simplicity, safety, and predictable behavior
+* Immutability ensures simplicity, safety, and predictable behavior
