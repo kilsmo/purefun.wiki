@@ -1,18 +1,14 @@
 Purefun includes two essential algebraic data types for representing optional values and error-aware computations:
 
-* **Maybe** — for values that may or may not exist
+* Maybe — for values that may or may not exist
 
-* **Result** — for values that may succeed or fail
+* Result — for computations that may succeed or fail
 
-Both types encourage explicit handling of failure conditions, making code safer and more predictable.
+Both types encourage **explicit handling of absence and failure**, making programs safer, more predictable, and easier to reason about.
 
 ## 1. The `Maybe<T>` Type
 
-`Maybe<T>` represents a value that is either:
-
-* **Some(value)** — the value exists
-
-* **None** — the value is missing
+`Maybe<T>` represents a value that is either present or absent.
 
 ```
 type Maybe<T>
@@ -22,89 +18,128 @@ type Maybe<T>
 
 ### 1.1 Construction
 
-```
 x = Some(42)
 y = None
-```
 
-### 1.2 Safe access with pattern matching
+### 1.2 Accessing values with pattern expressions
+
+The only way to safely access a `Maybe` value is through pattern matching.
 
 ```
-describe(m)
+pure describe(m Maybe<T>) : string
   Some(v) -> 'Value: ' + v
   None -> 'No value'
 ```
 
+There is no implicit unwrapping and no default success path.
+
 ### 1.3 Typical usage
 
-Returning optional results:
+Returning an optional result from a function:
 
-```
 pure findIndex(list List<T>, target T) : Maybe<num>
-  list == Empty -> None
-  Node(head, tail) ->
-    head == target -> Some(0)
-    Some(i) -> Some(i + 1)
-    None -> self(tail)
-```
+  list
+    Empty -> None
+    Node(head, tail) ->
+      head == target ->
+        Some(0)
+      _ ->
+        self(tail)
+          Some(i) -> Some(i + 1)
+          None -> None
 
-## 2. The Result<T> Type
 
-`Result<T>` represents a computation that may succeed or fail.
+This example demonstrates:
+
+Structural matching on ADTs
+
+Nested pattern expressions
+
+Explicit handling of all cases
+
+2. The Result<T> Type
+
+Result<T> represents a computation that may succeed or fail with an error value.
 
 type Result<T>
   Ok(value T)
   Error(message string)
 
-### 2.1 Construction
-
-```
+2.1 Construction
 success = Ok(10)
 failure = Error('Invalid input')
-```
 
-### 2.2 Handling results
+2.2 Handling results
 
-```
-format(result: Result<int>)
-  Ok(v int) -> 'Result: ' + v
-  Error(msg string) -> 'Error: ' + msg
-```
+Results are handled using the same pattern-expression syntax.
 
-## 3. Why Use Maybe and Result?
+pure format(result Result<num>) : string
+  Ok(v) -> 'Result: ' + v
+  Error(msg) -> 'Error: ' + msg
 
-They offer **predictable control flow** and eliminate **hidden exceptions**, making Purefun programs easier to reason about, optimize, and validate.
 
-## 4. Interaction with Higher-Order Functions
+There is no implicit success path and no exception mechanism.
 
-Both ADTs work seamlessly with Purefun’s higher-order features.
+3. Why Use Maybe and Result?
 
-Example using anonymous functions:
+These types:
 
-```
-mapMaybe(m, fn)
+Eliminate hidden control flow
+
+Make failure states explicit
+
+Enable local reasoning about behavior
+
+Improve predictability and composability
+
+In Purefun, absence and failure are modeled as data, not control flow.
+
+4. Interaction with Higher-Order Functions
+
+Because Maybe and Result are ordinary ADTs, they work naturally with higher-order functions.
+
+4.1 Mapping over Maybe
+pure mapMaybe(m Maybe<T>, fn (T -> U)) : Maybe<U>
   Some(v) -> Some(fn(v))
   None -> None
 
-mapResult(r, fn)
+4.2 Mapping over Result
+pure mapResult(r Result<T>, fn (T -> U)) : Result<U>
   Ok(v) -> Ok(fn(v))
   Error(msg) -> Error(msg)
-```
 
-## 5. Common Patterns
 
-### 5.1 Defaulting
+These functions preserve failure while transforming successful values.
 
-```
-fromMaybe(m, default)
+5. Common Patterns
+5.1 Providing a default value
+pure fromMaybe(m Maybe<T>, default T) : T
   Some(v) -> v
   None -> default
-```
 
-### 5.2 Chaining Result operations
-
-```
+5.2 Producing a Result
 pure parseInt(text string) : Result<num>
   text == '' -> Error('Empty string')
   _ -> Ok(text.toNum()) // example future stdlib feature
-```
+
+
+This example illustrates:
+
+Using pattern expressions for validation
+
+Returning structured errors instead of throwing exceptions
+
+🔍 Design Principles Recap
+
+Absence and failure are represented explicitly
+
+There is no implicit unwrapping
+
+Pattern matching is the only way to access values
+
+Maybe and Result compose naturally with higher-order functions
+
+Error handling is part of normal control flow
+
+In Purefun, failure is not exceptional —
+it is modeled, matched, and transformed like any other value.
