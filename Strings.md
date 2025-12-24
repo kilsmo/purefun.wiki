@@ -54,32 +54,34 @@ Concatenation:
 
 All string operations are **pure**.
 
-4. Indexing
+## 4. Indexing
 
 Strings support zero-based indexing:
 
+```
 first = greeting[0]   # 'H'
 last  = greeting[4]   # 'o'
-
+```
 
 Rules:
 
-Index must be a non-negative number
+* Index must be a non-negative number
 
-Accessing an index outside the valid range is a runtime error
+* Accessing an index outside the valid range is a **runtime error**
 
-Returns a value of type char
+Returns a value of type `char`
 
-Negative indices are not supported.
+Negative indices are **not supported**.
 
-5. Length
+## 5. Length
 
-The length of a string is obtained using the standard length function:
+The length of a string is obtained using the standard `length` function:
 
+```
 len = length('hello')   # 5
+```
 
-
-length always returns a number.
+`length` always returns a number.
 
 6. Substrings
 
