@@ -10,7 +10,7 @@ These annotations define the function’s **semantic guarantees** and are enforc
 
 There is no default purity.
 
-##2. Pure Functions
+## 2. Pure Functions
 
 **Definition**
 
