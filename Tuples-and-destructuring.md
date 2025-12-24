@@ -181,9 +181,9 @@ p = Point(a, b) <- t
 
 This means:
 
-Destructure `t` into `a` and `b`
+* Destructure `t` into `a` and `b`
 
-Call `Point(a, b)`
+* Call `Point(a, b)`
 
 Equivalent, written explicitly:
 
