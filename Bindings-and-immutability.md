@@ -11,15 +11,17 @@ This page explains how names are bound to values, how immutability shapes the la
 
 Purefun uses the **binding operator** `=` to associate a name with a value.
 
-```purefun
+```
 x = 10
 message = "Hello"
 numbers = [1, 2, 3]
-A binding is a one-time association:
+```
 
-The name x refers to the value 10
+* A binding is a one-time association:
 
-Rebinding (x = 20) is not allowed
+* The name `x` refers to the value 10
+
+* Rebinding (`x = 20`) is **not allowed**
 
 Traditional assignments do not exist in Purefun
 
@@ -31,17 +33,17 @@ Function parameters
 
 Pattern bindings
 
-2. Immutability Everywhere
+## 2. Immutability Everywhere
 
-All data in Purefun is immutable:
+All data in Purefun is **immutable**:
 
-Lists cannot grow or shrink
+* Lists cannot grow or shrink
 
-Tuples cannot be modified
+* Tuples cannot be modified
 
-Records / ADTs cannot be altered after creation
+* Records / ADTs cannot be altered after creation
 
-Strings cannot be changed
+* Strings cannot be changed
 
 To “modify” data, you construct new values:
 
