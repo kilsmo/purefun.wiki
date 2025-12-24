@@ -10,17 +10,17 @@ x = 10   # binding, not mutation
 
 ## 1. Arithmetic operators
 
-`+` # Addition
+`+` Addition
 
-`-` # Subtraction
+`-` Subtraction
 
-`*` # Multiplication
+`*` Multiplication
 
-`/` # division, returns num
+`/` division, returns num
 
-`//` # int division, int only
+`//` `int` division, `int` only
 
-`%` # remainder
+`%` remainder
 
 ## 2. Comparison operators
 
