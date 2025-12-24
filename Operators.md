@@ -1,141 +1,86 @@
-Purefun uses a familiar set of C-style operators, but with one major difference:
+# Purefun Operators
 
-All operators are pure and immutable.
-No operator in Purefun mutates data.
-
-There is no assignment operator.
-`=` is the binding operator, used only to give a name to a value.
+Purefun uses a familiar set of C-style operators, but with one major difference: **all operators are pure and immutable**. No operator mutates data. There is **no assignment operator** — `=` is the binding operator, used only to give a name to a value.
 
 Example:
 
 ```
-x = 10   // binding, not mutation
+x = 10   # binding, not mutation
 ```
 
-## 1. Categories of Operators
+<html><head></head><body>
+Category | Operators | Notes
+-- | -- | --
+Arithmetic | `+`, `-`, `*`, `/`, `//`, `%` | All produce new values; / returns num, // is integer division (int only), % is remainder (int only)
+Comparison | `<`, `>`, `<=`, `>=`, `==`, `!=` | Structural comparison for built-in types; returns bool
+Logical | `!`, `&&`, ` `|`  
+Binding | = | Binds a name to an immutable value; lowest precedence
 
-### 1.1 Comparison Operators
-
-All return a bool:
-
-* `<` (less than)
-
-* `>` (greater than)
-
-* `<=` (less or equal)
-
-* `>=` (greater or equal)
-
-* `==` (equal)
-
-* `!=` (not equal)
-
-Comparison is **structural** for built-in types.
-
-### 1.2 Arithmetic Operators
-
-* `+` (addition)
-
-* `-` (subtraction)
-
-* `*` (multiplication)
-
-* `/` (division)
-
-* `%` (modulo)
-
-All arithmetic produces new values—no in-place mutation.
-
-### 1.3 Logical Operators
-
-* `!` (logical NOT) (`!true`)
-
-* `&&` (logical AND) (`true && false`)
-
-* `||` (local OR) (`true || false`)
-
-Logical operators use **short-circuit evaluation**.
+</body></html>
 
 ## 2. Binding Operator
 
-`=` Binding Operator
+`=` binds a name to a value. Once bound, the name cannot be reassigned.
 
-`=` binds a name to an immutable value.
-
-```
 x = 3 + 2
 y = x * 10
+
+No reassignment operators exist:
+
 ```
-
-Once bound, the name cannot be re-bound within the same scope.
-
-There is **no**:
-
-* variable assignment
-
-* mutation
-
-* `+=`, `-=`, `*=`, `/=`
-
-* `++` or `--`
++=, -=, *=, /=, ++, --
+```
 
 ## 3. Operator Precedence (Highest → Lowest)
 
-Parentheses
+1. Parentheses `( … )`
 
-Unary
+2. Unary: `!`, `-` (negation)
 
-`!` `-` (negation)
+3. Multiplicative: `*`, `/`, `%`, `//`
 
-Multiplicative
+4. Additive: `+`, `-`
 
-`*` `/` `%`
+5. Comparison: `<`, `>`, `<=`, `>=`
 
-Additive
+6. Equality: `==`, `!=`
 
-`+` `-`
+7. Logical AND: `&&`
 
-Comparison
+8. Logical OR: `||`
 
-`<` `>` `<=` `>=`
-
-Equality
-
-`==` `!=`
-
-Logical AND
-
-`&&`
-
-Logical OR
-
-`||`
-
-Binding
-`=` (lowest precedence)
+9. Binding: `=` (lowest precedence)
 
 Example:
 
 ```
-x = 1 + 2 * 3   // x = 7
+x = 1 + 2 * 3   # x = 7
 ```
 
 ## 4. Associativity
 
-Arithmetic, comparison, and logical operators: left-associative
+* Arithmetic, comparison, and logical operators: **left-associative**
 
-Binding operator (`=`): non-associative
+Binding operator (`=`): **non-associative**
 
 Examples:
 
-```
-a = b = 3   // Error: binding is not associative
-
-1 - 2 - 3   // (1 - 2) - 3
-```
+a = b = 3   # Error: binding is not associative
+1 - 2 - 3   # (1 - 2) - 3
 
 ## 5. User-Defined Operators
 
-Purefun currently **does not support user-defined** operators, to maintain clarity and simplicity.
+Purefun currently **does not support user-defined operators**, to maintain clarity and simplicity.
+If added in the future, they will remain immutable and pure.
 
-(If added later, they would remain immutable and pure.)
+## 6. Notes
+
+* All operators are pure and **do not mutate data**
+
+* `=` is only for binding, not mutation
+
+* Short-circuit logical evaluation is guaranteed
+
+* Arithmetic and comparison are strict on numeric types (`int` vs `num`)
+
+* `//` provides integer division without converting to `num`
