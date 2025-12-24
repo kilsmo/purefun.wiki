@@ -34,7 +34,7 @@ Purefun error handling follows these rules:
 
 A function that can fail must say so in its return type.
 
-## 2 The Maybe<T> Type
+## 2 The `Maybe<T>` Type
 
 ### 2.1 Definition
 
@@ -54,21 +54,21 @@ A value of type `Maybe<T>` is either:
 
 ### 2.2 When to Use `Maybe`
 
-Use Maybe when:
+Use `Maybe` when:
 
-* the absence of a value is expected
+* the absence of a value is **expected**
 
-* failure does not require explanation
+* failure does **not require explanation**
 
 * there is no exceptional condition
 
 Typical use cases:
 
-lookups
+* lookups
 
-optional fields
+* optional fields
 
-boundary conditions
+* boundary conditions
 
 ### 2.3 Example
 
@@ -106,11 +106,11 @@ A value of type `Result<T, E>` is either:
 
 `Err(error)` — failure with an error value
 
-### 3.2 When to Use Result
+### 3.2 When to Use `Result`
 
-Use Result when:
+Use `Result` when:
 
-* failure is meaningful
+* failure is **meaningful**
 
 * an error reason must be preserved
 
@@ -129,13 +129,14 @@ Typical use cases:
 * business rules
 
 ### 3.3 Example
+
 ```
 pure parseNumber(text string) : Result<num, string>
   text == '42' -> Ok(42)
   _ -> Err('Invalid number')
 ```
 
-### 3.4 Handling Result Values
+### 3.4 Handling `Result` Values
 
 ```
 formatResult(r Result<num, string>) : string
@@ -145,9 +146,9 @@ formatResult(r Result<num, string>) : string
 
 ## 4. Composition and Chaining
 
-Both `Maybe` and `Result` compose naturally using `pure` functions.
+Both `Maybe` and `Result` compose naturally using pure functions.
 
-### 4.1 Chaining Maybe
+### 4.1 Chaining `Maybe`
 
 ```
 pure increment(m Maybe<num>) : Maybe<num>
@@ -155,7 +156,8 @@ pure increment(m Maybe<num>) : Maybe<num>
   None -> None
 ```
 
-### 4.2 Chaining Result
+### 4.2 Chaining `Result`
+
 ```
 pure incrementResult(r Result<num, string>) : Result<num, string>
   Ok(n) -> Ok(n + 1)
@@ -163,11 +165,12 @@ pure incrementResult(r Result<num, string>) : Result<num, string>
 ```
 
 No special syntax is required.
+
 Composition is explicit and predictable.
 
 ## 5. Purity and Error Handling
 
-* Functions returning `Maybe` or `Result` are still pure
+* Functions returning `Maybe` or `Result` are still **pure**
 
 * Errors do not introduce side effects
 
@@ -235,7 +238,7 @@ This preserves:
 
 * All failures are explicit and typed
 
-* FFI errors must be contained as Result
+* FFI errors must be contained as `Result`
 
 * Pure functions never observe hidden failures
 
