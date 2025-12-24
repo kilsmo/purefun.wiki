@@ -2,25 +2,38 @@
 
 Every function in Purefun is explicitly annotated as one of:
 
-* `pure` – no side effects, deterministic
+* `pure` — no side effects, fully deterministic
 
-* `side` – may perform side effects (I/O, state, etc.)
+* `side` — may perform side effects (I/O, state, external interaction)
 
-These keywords define the function’s semantics and guide the compiler and runtime.
+These annotations define the function’s **semantic guarantees** and are enforced by the compiler.
 
-## 2. Pure Functions
+There is no default purity.
 
-* **Definition:** Functions that cannot have side effects and always return the same output for the same input.
+##2. Pure Functions
 
-* **Implications:**
-  
-  * Can run in parallel safely
+**Definition**
 
-  * Optimizations like memoization or inlining are safe
+A `pure` function:
 
-  * Cannot call side functions internally
+* has **no side effects**
 
-* **Example:**
+* always produces the same output for the same input
+
+* cannot observe time, randomness, I/O, or external state
+
+
+**Implications**
+
+* Safe to execute in parallel
+
+* Safe to memoize, inline, and reorder
+
+* Cannot call `side` functions
+
+* May call other `pure` functions freely
+
+**Examples**
 
 ```
 pure double(n num) : num
@@ -33,27 +46,52 @@ pure factorial(n num, acc num = 1) : num
   _ -> self(n - 1, acc * n)
 ```
 
-`self()` is used for recursive calls (including anonymous functions).
+`self()` is used for recursive calls, including in anonymous functions.
+
+## 3. Recursion and Purity
+
+* Recursive calls do not affect purity
+
+* Tail recursion is an optimization concern, not a semantic feature
+
+* All recursion is expressed explicitly via `self()`
 
 ## 4. Side Functions
 
-* **Definition:** Functions that **may perform side effects** (printing, reading files, network requests, modifying state, etc.)
+**Definition**
 
-* **Restrictions**:
+A `side` function may perform observable effects, including:
 
-  * Cannot be called inside pure functions
+* I/O
 
-  * Can call other side functions freely
+* mutation
 
-* **Example:**
+* FFI calls
+
+* interaction with the external world
+
+**Restrictions**
+
+* Cannot be called from `pure` functions
+
+* May call both `pure` and other `side` functions
+
+* Must still have a well-defined return type
+
+**Example**
 
 ```
-side printHello() : side
+side printHello()
   printLine("Hello world")
 ```
 
 ## 5. Notes
 
-* Side functions mark points where **effects occur**, making reasoning about code easier.
+* Side functions explicitly mark effect **boundaries**
 
-* This explicit separation is the foundation for **safe parallelism and predictability** in Purefun.
+* Effects are never implicit
+
+* Pure code remains referentially transparent
+
+* This separation enables safe parallelism, reasoning, and optimization
+
