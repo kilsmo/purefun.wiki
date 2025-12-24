@@ -1,46 +1,61 @@
-Purefun supports Algebraic Data Types, enabling expressive and safe modeling of data. ADTs come in two forms:
+Purefun supports **Algebraic Data Types (ADTs)**, enabling expressive, explicit, and safe modeling of data.
 
-* **Product types** (records) — already introduced under Data Types.
+ADTs come in two forms:
 
-* **Sum types** (variants) — introduced here.
+* **Product types** (records) — already introduced under *Data Types*
 
-Sum types let you describe data that can be one of several forms, each with its own associated values.
+* **Sum types** (variants) — introduced here
 
-## 1. Basic Sum Type Declaration
+Sum types allow a value to be one of **several alternatives**, each with its own structure.
 
-Sum types are declared using the type keyword, with multiple constructors.
+## 1. Sum Types
+
+A **sum type** is declared using the `type` keyword with one or more constructors.
 
 ```
-type Result
-  Ok(value)
-  Error(message)
+type Result<T>
+  Ok(value T)
+  Error(message string)
 ```
 
-This defines a type Result that is either:
+This defines a type `Result<T>` whose values are either:
 
 * `Ok(value)`
 
 * `Error(message)`
 
-## 2. Using Sum Types
+Each constructor creates a distinct variant of the type.
 
-Constructing values
-r1 = Ok(42)
-r2 = Error('Something went wrong')
+## 2. Constructing Values
 
-Pattern matching with conditional expressions
-
-You can use the same arrow-syntax used in conditionals:
+Values are created by calling constructors:
 
 ```
-describe(result)
+r1 = Ok(42)
+r2 = Error('Something went wrong')
+```
+
+Constructors are ordinary functions that return values of the declared type.
+
+## 3. Pattern Expressions
+
+Values of sum types are inspected using **pattern expressions**.
+
+There is no `match` keyword — pattern matching is performed directly on values.
+
+```
+pure describe(result Result<num>) : string
   Ok(v) -> 'Value: ' + v
   Error(msg) -> 'Error: ' + msg
 ```
 
-## 3. Constructors with multiple fields
+Each branch matches a constructor pattern and binds its fields.
 
-Constructors may take multiple named or positional fields:
+All cases must be handled.
+
+## 4. Constructors with Multiple Fields
+
+Constructors may define multiple fields, with types.
 
 ```
 type Shape
@@ -48,15 +63,24 @@ type Shape
   Rectangle(width num, height num)
 ```
 
-Using named arguments:
+### 4.1 Construction
+
+```
+s1 = Circle(10)
+s2 = Rectangle(10, 20)
+```
+
+### 4.2 Named Arguments
+
+Constructors also support named arguments:
 
 ```
 s = Rectangle(width: 10, height: 20)
 ```
 
-## 4. Constructors Without Fields
+## 5. Constructors Without Fields
 
-A constructor can also be a simple tag:
+A constructor may also be a simple tag with no associated data.
 
 ```
 type TrafficLight
@@ -65,18 +89,20 @@ type TrafficLight
   Green
 ```
 
-Pattern match:
+Pattern expression:
 
 ```
-next(light)
+pure next(light TrafficLight) : TrafficLight
   Red -> Green
   Green -> Yellow
   Yellow -> Red
 ```
 
-## 5. Nested or Recursive ADTs
+These constructors represent distinct values.
 
-ADTs can refer to themselves:
+## 6. Recursive ADTs
+
+ADTs may refer to themselves, allowing recursive data structures.
 
 ```
 type List<T>
@@ -84,39 +110,49 @@ type List<T>
   Node(head T, tail List<T>)
 ```
 
-Example usage:
+### 6.1 Construction
 
 ```
 letters = Node('a', Node('b', Node('c', Empty)))
 ```
 
-Pattern matching handles recursion naturally:
+### 6.2 Recursive pattern expressions
 
 ```
-length(list)
+pure length(list List<T>) : num
   Empty -> 0
   Node(_, tail) -> 1 + self(tail)
 ```
 
-## 6. ADTs + Higher-Order Functions
+Recursive traversal is expressed naturally through pattern matching.
 
-Variants can contain functions:
+## 7. ADTs Containing Functions
+
+Constructors may carry functions as values.
 
 ```
 type Op
-  Add((a num, b num) : num)
-  Mul((a num, b num) : num)
+  Add(fn (num, num) : num)
+  Mul(fn (num, num) : num)
 ```
 
-## 7. Immutability
+These values can later be applied or passed around like any other data.
 
-All ADT values are immutable, just like records.
+## 8. Immutability
 
-## 8. Use Cases
+All ADT values are **immutable**.
 
-ADTs are ideal for:
+* Constructor fields cannot be modified
 
-* Error handling (`Result`)
+* Pattern matching creates new bindings, never mutation
+
+* Immutability is guaranteed by the language
+
+## 9. Common Use Cases
+
+Algebraic Data Types are ideal for modeling:
+
+* Errors and success states (`Result`)
 
 * Optional values (`Maybe`)
 
@@ -126,4 +162,21 @@ ADTs are ideal for:
 
 * Commands and messages
 
-* Abstract syntax trees (ASTs)
+* Abstract Syntax Trees (ASTs)
+
+* Domain models with explicit states
+
+## 🔍 Design Principles Recap
+
+* Data shapes are explicit
+
+* All alternatives are named and typed
+
+* Pattern expressions make control flow visible
+
+* No implicit nulls or exceptions
+
+* ADTs compose naturally with pure functions
+
+In Purefun, **control flow is expressed through data**,
+and ADTs are the foundation that makes this practical and safe.
