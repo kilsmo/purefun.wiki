@@ -8,17 +8,34 @@ Example:
 x = 10   # binding, not mutation
 ```
 
-<html><head></head><body>
-Category | Operators | Notes
--- | -- | --
-Arithmetic | `+`, `-`, `*`, `/`, `//`, `%` | All produce new values; / returns num, `//` is integer division (`int` only), `%` is remainder (`int` only)
-Comparison | `<`, `>`, `<=`, `>=`, `==`, `!=` | Structural comparison for built-in types; returns `bool`
-Logical | `!`, `&`, `|`  
-Binding | = | Binds a name to an immutable value; lowest precedence
+## 1. Arithmetic operators
 
+`+` # Addition
+
+`-` # Subtraction
+
+`*` # Multiplication
+
+`/` # division, returns num
+
+`//` # int division, int only
+
+`%` # remainder
+
+## 2. Comparison operators
+
+`<`, `>`, `<=`, `>=`, `==`, `!=`
+
+## 3. Logical operators
+
+`!`, `&`, `|`
+
+## 4. Binding
+
+'=' # Binds a name to an immutable value; lowest precedence
 </body></html>
 
-## 2. Binding Operator
+## 5. Binding Operator
 
 `=` binds a name to a value. Once bound, the name cannot be reassigned.
 
@@ -33,7 +50,7 @@ No reassignment operators exist:
 +=, -=, *=, /=, ++, --
 ```
 
-## 3. Operator Precedence (Highest → Lowest)
+## 6. Operator Precedence (Highest → Lowest)
 
 1. Parentheses `( … )`
 
@@ -59,7 +76,7 @@ Example:
 x = 1 + 2 * 3   # x = 7
 ```
 
-## 4. Associativity
+## 7. Associativity
 
 * Arithmetic, comparison, and logical operators: **left-associative**
 
@@ -70,12 +87,12 @@ Examples:
 a = b = 3   # Error: binding is not associative
 1 - 2 - 3   # (1 - 2) - 3
 
-## 5. User-Defined Operators
+## 8. User-Defined Operators
 
 Purefun currently **does not support user-defined operators**, to maintain clarity and simplicity.
 If added in the future, they will remain immutable and pure.
 
-## 6. Notes
+## 9. Notes
 
 * All operators are pure and **do not mutate data**
 
