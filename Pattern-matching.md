@@ -1,18 +1,20 @@
 Pattern matching is one of Purefun’s core features.
-It allows values to be inspected, decomposed, and transformed using a uniform pattern syntax.
 
-In Purefun, pattern matching is expression-based and value-driven:
+It allows values to be **inspected, decomposed, and transformed** using a uniform pattern syntax.
 
-A value is matched against a sequence of patterns
+In Purefun, pattern matching is **expression-based** and **value-driven**:
 
-Patterns are checked top to bottom
+* A value is matched against a sequence of patterns
 
-The first matching pattern is selected
+* Patterns are checked **top to bottom**
 
-The result of its expression becomes the value of the whole construct
+* The **first matching pattern** is selected
 
-There is no special match keyword.
-Pattern matching is simply applied directly to a value.
+* The result of its expression becomes the value of the whole construct
+
+There is no special `match` keyword.
+
+Pattern matching is simply applied **directly to a value**.
 
 ## 1. Pattern Expressions
 
@@ -25,7 +27,7 @@ value
   ...
 ```
 
-This form can be used ***anywhere an expression is allowed***, including:
+This form can be used **anywhere an expression is allowed**, including:
 
 * At the top level
 
@@ -66,7 +68,7 @@ status
 
 Because `_` always matches, it should normally appear last.
 
-4. Variable Binding Patterns
+## 4. Variable Binding Patterns
 
 A bare identifier pattern matches any value and binds it to a name.
 
@@ -85,7 +87,7 @@ This pattern:
 
 Variable binding patterns are useful when you care about the value but not its structure.
 
-5. Constructor Patterns (ADTs)
+## 5. Constructor Patterns (ADTs)
 
 Algebraic data types can be destructured directly using constructor patterns.
 
@@ -99,25 +101,27 @@ m
 
 Constructor patterns:
 
-Match on the constructor name
+* Match on the constructor name
 
-Destructure contained values positionally
+* Destructure contained values positionally
 
-Fail if the constructor does not match
+* Fail if the constructor does not match
 
 ## 6. Tuple Patterns
 
 Tuples are matched positionally using parentheses.
 
+```
 point
   (x, y) -> 'Coordinates: ' + x + ', ' + y
-
+```
 
 Nested tuple patterns are allowed:
 
+```
 value
   (a, (b, c)) -> a + b + c
-
+```
 
 Tuple patterns are commonly used for lightweight data grouping and multiple return values.
 
@@ -129,17 +133,19 @@ Lists are typically defined as ADTs and matched using constructor patterns.
 
 Example ADT-style list:
 
+```
 list
   Empty -> 0
   Node(head, tail) -> head + self(tail)
+```
 
+Any additional list syntax (such as `[]` or `[h | t]`) is considered optional sugar and does not change the underlying pattern model.
 
-Any additional list syntax (such as [] or [h | t]) is considered optional sugar and does not change the underlying pattern model.
-
-8. Multi-line Pattern Bodies
+## 8. Multi-line Pattern Bodies
 
 A pattern branch may contain multiple expressions.
 
+```
 p
   Some(v) ->
     squared = v * v
@@ -147,26 +153,29 @@ p
 
   None ->
     'No value'
+```
 
-
-The value of the last expression in the branch is the result.
+The value of the **last expression** in the branch is the result.
 
 ## 9. Exhaustiveness
 
-Purefun does ***not currently enforce exhaustiveness checking***.
+Purefun does **not currently enforce exhaustiveness checking**.
 
 If no pattern matches at runtime, the result is undefined.
 
 To avoid this, it is strongly recommended to include a final wildcard pattern:
 
+```
 value
   pattern -> expr
   _ -> defaultValue
+```
 
 ## 10. Nested Pattern Expressions
 
 Because pattern matching is expression-based, pattern expressions can be nested naturally.
 
+```
 result
   Ok(v) ->
     v > 0 -> 'Positive'
@@ -174,13 +183,13 @@ result
 
   Error(msg) ->
     'Error: ' + msg
-
+```
 
 This eliminates the need for separate conditional or match constructs and keeps control flow explicit and local.
 
 ## 11. Best Practices
 
-* Put `specific patterns first`, general ones later
+* Put **specific patterns first**, general ones later
 
 * Use `_` as a safe fallback
 
@@ -189,3 +198,18 @@ This eliminates the need for separate conditional or match constructs and keeps 
 * Keep related branching logic in a single pattern expression
 
 * Treat pattern matching as a primary control-flow tool
+
+**Design Principles Recap**
+
+* One pattern syntax everywhere
+
+* No special `match` or `case` keywords
+
+* Values drive control flow
+
+* Destructuring and branching are unified
+
+* Expressions always return values
+
+Pattern matching in Purefun is not a feature layered on top of the language —
+it *is* the language’s control flow.
