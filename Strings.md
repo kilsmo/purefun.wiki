@@ -104,25 +104,27 @@ All substring functions are **pure** and produce new strings.
 
 (Future slicing syntax such as `str[1:3]` may be added as syntactic sugar.)
 
-7. Conversion to and from Lists
+## 7. Conversion to and from Lists
 
 Strings can be converted to lists of characters:
 
+```
 chars = toList('abc')   # List<char>('a', 'b', 'c')
-
+```
 
 And reconstructed from lists:
 
+```
 str = fromList(List<char>('a', 'b', 'c'))   # 'abc'
-
+```
 
 Notes:
 
-Conversions are explicit and pure
+* Conversions are explicit and pure
 
-Strings and lists are distinct types
+* Strings and lists are **distinct types**
 
-char is the type of individual characters
+* `char` is the type of individual characters
 
 8. String Comparison
 
