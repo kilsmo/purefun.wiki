@@ -78,6 +78,16 @@ A `side` function may perform observable effects, including:
 
 * Must still have a well-defined return type
 
+**Side Function Return Values**
+
+* A side function **may or may not return a value**.
+
+* If a side function **does not return a value**, it **must not** declare a return type.
+
+* If a side function **returns a value**, its return type **must be explicitly declared**.
+
+* There is **no implicit return type** visible to the programmer.
+
 **Example**
 
 ```
