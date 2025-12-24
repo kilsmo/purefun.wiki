@@ -4,8 +4,6 @@ Every function in Purefun is explicitly annotated as one of:
 
 * `pure` – no side effects, deterministic
 
-* `tail` – tail-recursive, no side effects
-
 * `side` – may perform side effects (I/O, state, etc.)
 
 These keywords define the function’s semantics and guide the compiler and runtime.
@@ -29,20 +27,7 @@ pure double(n num) : num
   n * 2
 ```
 
-## 3. Tail Functions
-
-* **Definition:** Functions that are guaranteed to be tail-recursive and pure.
-
-* **Implications:**
-
-  * Compiler can optimize recursion to avoid call stack growth
-
-  * Always deterministic
-
-**Example:**
-
-```
-tail factorial(n num, acc num = 1) : num
+pure factorial(n num, acc num = 1) : num
   n <= 1 -> acc
   _ -> self(n - 1, acc * n)
 ```
@@ -55,7 +40,7 @@ tail factorial(n num, acc num = 1) : num
 
 * **Restrictions**:
 
-  * Cannot be called inside pure or tail functions
+  * Cannot be called inside pure functions
 
   * Can call other side functions freely
 
@@ -67,8 +52,6 @@ side printHello() : side
 ```
 
 ## 5. Notes
-
-* Tail functions are a **subset of pure functions** with guaranteed recursion optimization.
 
 * Side functions mark points where **effects occur**, making reasoning about code easier.
 
