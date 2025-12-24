@@ -159,8 +159,8 @@ Until then, strings are constructed using concatenation.
 
 * Standard library provides `length`, `take`, `drop`, `toList`, `fromList`
 
-Strings integrate naturally with pattern expressions and ADTs
+* Strings integrate naturally with pattern expressions and ADTs
 
-Immutability ensures safe sharing and predictable evaluation
+* Immutability ensures safe sharing and predictable evaluation
 
 Strings in Purefun are deliberately simple: they provide powerful text handling without hidden mutation or special rules.
