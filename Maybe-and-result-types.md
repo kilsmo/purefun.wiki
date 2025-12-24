@@ -133,7 +133,7 @@ pure fromMaybe(m Maybe<T>, default T) : T
   None -> default
 ```
 
-### 5.2 Producing a Result
+### 5.2 Producing a `Result`
 
 ```
 pure parseInt(text string) : Result<num>
