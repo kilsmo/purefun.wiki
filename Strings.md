@@ -126,16 +126,17 @@ Notes:
 
 * `char` is the type of individual characters
 
-8. String Comparison
+## 8. String Comparison
 
 Strings support standard comparison operators:
 
+```
 'a' < 'b'             # true
 'hello' == 'hello'    # true
 'abc' != 'def'        # true
+```
 
-
-Comparison is lexicographical, based on character ordering.
+Comparison is `lexicographical`, based on character ordering.
 
 9. Interpolation (Future Feature)
 
