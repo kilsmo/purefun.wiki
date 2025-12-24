@@ -33,7 +33,6 @@ x = 10   # binding, not mutation
 ## 4. Binding
 
 '=' # Binds a name to an immutable value; lowest precedence
-</body></html>
 
 ## 5. Binding Operator
 
