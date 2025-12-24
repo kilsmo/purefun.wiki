@@ -1,14 +1,14 @@
 Loops and Recursion
 
-Purefun is a **purely functional language**. It does **not** include traditional imperative loops such as for, while, or do…while.
+Purefun is a **purely functional language**. It does **not** include traditional imperative loops such as `for`, `while`, or `do…while`.
 
 Iteration and repeated computation are expressed using:
 
-Recursion — the primary mechanism
+* **Recursion** — the primary mechanism
 
-Higher-order functions — such as map, filter, fold, and reduce
+* **Higher-order functions** — such as `map`, `filter`, `fold`, and `reduce`
 
-All recursive and iterative operations are pure and immutable.
+All recursive and iterative operations are **pure and immutable**.
 
 1. Recursion Basics
 
@@ -46,7 +46,7 @@ pure sumList(lst List<int>) : int
 
 Base case: empty list returns 0
 
-Recursive case: head(lst) plus recursive sum of tail(lst)
+Recursive case: `head(lst)` plus recursive sum of `tail(lst)`
 
 Recursive calls are pure and do not modify the original list
 
@@ -60,7 +60,7 @@ Nested lists are processed recursively
 
 Type safety ensures head(lst) has the expected inner list type
 
-3. Iteration via Higher-Order Functions
+## 3. Iteration via Higher-Order Functions
 
 When possible, use higher-order functions to express iteration concisely:
 
