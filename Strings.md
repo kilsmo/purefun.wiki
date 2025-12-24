@@ -1,109 +1,155 @@
-Strings in Purefun are immutable sequences of characters. They behave similarly to lists, but are optimized for text operations.
+Strings in Purefun are immutable sequences of characters, optimized for text operations.
 
-## 1. Creating Strings
+They are values, not objects, and follow the same rules as all Purefun data: once created, they cannot be changed.
+
+1. String Literals
 
 Strings are written using single quotes:
 
-```
 greeting = 'Hello'
 name = 'Alice'
-```
 
-Empty string:
 
-```
+The empty string is written as:
+
 empty = ''
-```
 
-## 2. String Concatenation
 
-Use the `+` operator to combine strings:
+A string literal always evaluates to a string value.
 
-```
-full = 'Hello ' + 'world'
-```
+2. Immutability
 
-Concatenation always produces a `new` string, since strings are immutable.
+Strings are immutable:
 
-## 3. Indexing
+Individual characters cannot be modified
 
-Strings can be indexed like lists:
+Any operation that transforms a string produces a new string
 
-```
-firstChar = greeting[0]   // 'H'
-lastChar  = greeting[4]   // 'o'
-```
-
-Out-of-range indexing is an error.
-
-## 4. Length
-
-```
-len = length('hello')  // 5
-```
-
-## 5. Substrings
-
-Until slicing syntax is added, substring operations can be done through:
-
-* **take(n, str)** → first n characters
-
-* **drop(n, str)** → remove first n characters
+Existing strings remain unchanged
 
 Example:
 
-start = take(2, 'hello')  // 'he'
-rest  = drop(2, 'hello')  // 'llo'
+text = 'Hi'
+text[0] = 'X'   # Error
 
 
-(Slicing like str[2:] or str[1:3] may be added later.)
+Immutability makes string operations safe, predictable, and easy to reason about.
 
-## 6. Conversion Between Strings and Lists
+3. String Concatenation
+
+Strings are combined using the + operator:
+
+full = 'Hello ' + 'world'
+
+
+Concatenation:
+
+Produces a new string
+
+Does not modify either operand
+
+All string operations are pure.
+
+4. Indexing
+
+Strings support zero-based indexing:
+
+first = greeting[0]   # 'H'
+last  = greeting[4]   # 'o'
+
+
+Rules:
+
+Index must be a non-negative number
+
+Accessing an index outside the valid range is a runtime error
+
+Returns a value of type char
+
+Negative indices are not supported.
+
+5. Length
+
+The length of a string is obtained using the standard length function:
+
+len = length('hello')   # 5
+
+
+length always returns a number.
+
+6. Substrings
+
+Purefun does not currently provide slicing syntax.
+
+Substring operations are performed using standard library functions:
+
+take(n, str) — returns the first n characters
+
+drop(n, str) — removes the first n characters
+
+Example:
+
+start = take(2, 'hello')   # 'he'
+rest  = drop(2, 'hello')   # 'llo'
+
+
+All substring functions are pure and produce new strings.
+
+(Future slicing syntax such as str[1:3] may be added as syntactic sugar.)
+
+7. Conversion to and from Lists
 
 Strings can be converted to lists of characters:
 
-```
-chars = toList('abc')  // List<char>('a','b','c')
-```
+chars = toList('abc')   # List<char>('a', 'b', 'c')
 
-And back:
 
-```
-str = fromList(List<char>('a','b','c')) // 'abc'
-```
+And reconstructed from lists:
 
-Conversions are pure and create new sequences.
+str = fromList(List<char>('a', 'b', 'c'))   # 'abc'
 
-## 7. String Comparison
 
-All usual comparison operators work:
+Notes:
 
-```
-'a' < 'b'      // true
-'hello' == 'hello'  // true
-'abc' != 'def' // true
-```
+Conversions are explicit and pure
 
-Comparison is lexicographical (dictionary order).
+Strings and lists are distinct types
 
-## 8. Interpolation (maybe)
+char is the type of individual characters
 
-If Purefun adds string interpolation later, it might look like:
+8. String Comparison
 
-```
+Strings support standard comparison operators:
+
+'a' < 'b'             # true
+'hello' == 'hello'    # true
+'abc' != 'def'        # true
+
+
+Comparison is lexicographical, based on character ordering.
+
+9. Interpolation (Future Feature)
+
+Purefun does not currently support string interpolation.
+
+If added later, it may look like:
+
 name = 'Alice'
 greeting = 'Hello ${name}'
-```
 
-But for now, only concatenation is supported.
 
-## 9. Immutability
+Until then, strings are constructed using concatenation.
 
-Strings are **immutable**, so:
+10. Design Notes
 
-```
-text = 'Hi'
-text[0] = 'X'   // Error
-```
+Strings are values, not objects
 
-Any modification produces a new string instead.
+All string operations are pure and immutable
+
+Standard library provides length, take, drop, toList, fromList
+
+Strings integrate naturally with pattern expressions and ADTs
+
+Immutability ensures safe sharing and predictable evaluation
+
+Strings in Purefun are deliberately simple: they provide powerful text handling without hidden mutation or special rules.
