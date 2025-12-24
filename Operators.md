@@ -11,9 +11,9 @@ x = 10   # binding, not mutation
 <html><head></head><body>
 Category | Operators | Notes
 -- | -- | --
-Arithmetic | `+`, `-`, `*`, `/`, `//`, `%` | All produce new values; / returns num, // is integer division (int only), % is remainder (int only)
-Comparison | `<`, `>`, `<=`, `>=`, `==`, `!=` | Structural comparison for built-in types; returns bool
-Logical | `!`, `&&`, ` `|`  
+Arithmetic | `+`, `-`, `*`, `/`, `//`, `%` | All produce new values; / returns num, `//` is integer division (`int` only), `%` is remainder (`int` only)
+Comparison | `<`, `>`, `<=`, `>=`, `==`, `!=` | Structural comparison for built-in types; returns `bool`
+Logical | `!`, `&`, `|`  
 Binding | = | Binds a name to an immutable value; lowest precedence
 
 </body></html>
@@ -22,8 +22,10 @@ Binding | = | Binds a name to an immutable value; lowest precedence
 
 `=` binds a name to a value. Once bound, the name cannot be reassigned.
 
+```
 x = 3 + 2
 y = x * 10
+```
 
 No reassignment operators exist:
 
