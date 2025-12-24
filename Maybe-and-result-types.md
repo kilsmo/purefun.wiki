@@ -37,6 +37,7 @@ There is no implicit unwrapping and no default success path.
 
 Returning an optional result from a function:
 
+```
 pure findIndex(list List<T>, target T) : Maybe<num>
   list
     Empty -> None
@@ -47,99 +48,116 @@ pure findIndex(list List<T>, target T) : Maybe<num>
         self(tail)
           Some(i) -> Some(i + 1)
           None -> None
-
+```
 
 This example demonstrates:
 
-Structural matching on ADTs
+* Structural matching on ADTs
 
-Nested pattern expressions
+* Nested pattern expressions
 
-Explicit handling of all cases
+* Explicit handling of all cases
 
-2. The Result<T> Type
+## 2. The `Result<T>` Type
 
-Result<T> represents a computation that may succeed or fail with an error value.
+`Result<T>` represents a computation that may succeed or fail with an error value.
 
+```
 type Result<T>
   Ok(value T)
   Error(message string)
+```
 
-2.1 Construction
+### 2.1 Construction
+
+```
 success = Ok(10)
 failure = Error('Invalid input')
+```
 
-2.2 Handling results
+### 2.2 Handling results
 
 Results are handled using the same pattern-expression syntax.
 
+```
 pure format(result Result<num>) : string
   Ok(v) -> 'Result: ' + v
   Error(msg) -> 'Error: ' + msg
-
+```
 
 There is no implicit success path and no exception mechanism.
 
-3. Why Use Maybe and Result?
+## 3. Why Use `Maybe` and `Result`?
 
 These types:
 
-Eliminate hidden control flow
+* Eliminate hidden control flow
 
-Make failure states explicit
+* Make failure states explicit
 
-Enable local reasoning about behavior
+* Enable local reasoning about behavior
 
-Improve predictability and composability
+* Improve predictability and composability
 
-In Purefun, absence and failure are modeled as data, not control flow.
+In Purefun, absence and failure are modeled as **data**, not control flow.
 
-4. Interaction with Higher-Order Functions
+## 4. Interaction with Higher-Order Functions
 
-Because Maybe and Result are ordinary ADTs, they work naturally with higher-order functions.
+Because `Maybe` and `Result` are ordinary ADTs, they work naturally with higher-order functions.
 
-4.1 Mapping over Maybe
+### 4.1 Mapping over `Maybe`
+
+```
 pure mapMaybe(m Maybe<T>, fn (T -> U)) : Maybe<U>
   Some(v) -> Some(fn(v))
   None -> None
+```
 
-4.2 Mapping over Result
+### 4.2 Mapping over `Result`
+
+```
 pure mapResult(r Result<T>, fn (T -> U)) : Result<U>
   Ok(v) -> Ok(fn(v))
   Error(msg) -> Error(msg)
-
+```
 
 These functions preserve failure while transforming successful values.
 
-5. Common Patterns
-5.1 Providing a default value
+## 5. Common Patterns
+
+### 5.1 Providing a default value
+
+```
 pure fromMaybe(m Maybe<T>, default T) : T
   Some(v) -> v
   None -> default
+```
 
-5.2 Producing a Result
+### 5.2 Producing a Result
+
+```
 pure parseInt(text string) : Result<num>
   text == '' -> Error('Empty string')
   _ -> Ok(text.toNum()) // example future stdlib feature
-
+```
 
 This example illustrates:
 
-Using pattern expressions for validation
+* Using pattern expressions for validation
 
-Returning structured errors instead of throwing exceptions
+* Returning structured errors instead of throwing exceptions
 
-🔍 Design Principles Recap
+## 🔍 Design Principles Recap
 
-Absence and failure are represented explicitly
+* Absence and failure are represented explicitly
 
-There is no implicit unwrapping
+* There is no implicit unwrapping
 
-Pattern matching is the only way to access values
+* Pattern matching is the only way to access values
 
-Maybe and Result compose naturally with higher-order functions
+* `Maybe` and `Result` compose naturally with higher-order functions
 
-Error handling is part of normal control flow
+* Error handling is part of normal control flow
 
 In Purefun, failure is not exceptional —
-it is modeled, matched, and transformed like any other value.
+it is **modeled, matched, and transformed like any other value**.
