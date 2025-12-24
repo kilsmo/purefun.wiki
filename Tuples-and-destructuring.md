@@ -153,7 +153,7 @@ Given a record type:
 type Point
   x num
   y num
-
+```
 
 And a tuple:
 
