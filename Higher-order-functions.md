@@ -1,11 +1,17 @@
-Higher-order functions are functions that **take other functions** as parameters or **return functions**.
-Because Purefun treats functions as values, these patterns are natural and expressive.
+Higher-order functions are functions that take other functions as parameters or return functions.
+In Purefun, functions are first-class values, making higher-order patterns natural and expressive.
 
-Purefun supports both **named functions** and **anonymous functions**, and both can be recursive.
+Purefun supports:
 
-## 1. Passing Functions as Arguments
+** Named functions
 
-Functions can be passed just like any other value.
+** Anonymous functions
+
+** Recursive functions (both named and anonymous)
+
+** 1. Passing Functions as Arguments
+
+Functions can be passed just like any other value:
 
 ```
 pure applyTwice(f (num) : num, x num) : num
@@ -18,63 +24,57 @@ Usage:
 pure inc(n num) : num
   n + 1
 
-applyTwice(inc, 5) // returns 7
+applyTwice(inc, 5)   # returns 7
 ```
 
 ## 2. Anonymous Functions
 
-Anonymous functions require explicit parameter types and an explicit return type.
-Purity (`pure` / `side`) is inferred for anonymous functions.
+* Anonymous functions are inline function expressions.
 
-Anonymous functions must declare explicit parameter types and an explicit return type.
-The function’s purity (`pure` or `side`) is inferred from its implementation.
-Anonymous functions allow inline function expressions without naming them.
+Requirements:
 
-**Syntax**
+* Explicit parameter types
 
-(paramName type, ...) : returnType
-  expression
+* Explicit return type
 
-Examples:
+* Purity (pure or side) is inferred automatically
+
+Syntax
+```
+(paramName type, ...) : returnType expression
+
+Examples
 
 ```
 (x num) : num
   x + 1
 ```
 
-```
 (a num, b num) : num
   a * b
-```
 
-```
 (n num) : num
   n * 2
-```
+
 
 Usage with applyTwice:
 
-** Usage with higher-order functions **
-
-```
 applyTwice(
   (x num) : num
     x + 1,
   10
-)
-```
+)   # returns 12
 
-This returns 12.
 
-```
-applyTwice((x) x + 1, 10) // returns 12
-```
+Note: You can also write shorter inline forms if all parameter types can be inferred:
 
-## 3. Anonymous Functions and Recursion
+applyTwice((x) x + 1, 10)   # returns 12
 
-Anonymous functions can call themselves using the `self()` keyword, just like named functions.
+### 3. Anonymous Functions and Recursion
 
-Example: anonymous factorial
+Anonymous functions can call themselves using self(), just like named functions.
+
+Example: factorial
 
 ```
 pure factorial =
@@ -86,7 +86,7 @@ pure factorial =
 Usage:
 
 ```
-factorial(5) // 120
+factorial(5)   # 120
 ```
 
 ## 4. Returning Functions
@@ -103,14 +103,14 @@ Usage:
 
 ```
 double = makeMultiplier(2)
-double(10) // 20
+double(10)   # 20
 ```
 
-Anonymous functions automatically close over values in scope.
+Anonymous functions automatically close over values in scope, creating closures.
 
 ## 5. Higher-Order Functions with Recursion
 
-Recursive higher-order functions work as expected.
+Recursive higher-order functions work seamlessly:
 
 ```
 pure applyNTimes(f (num) : num, x num, n num) : num
@@ -118,28 +118,27 @@ pure applyNTimes(f (num) : num, x num, n num) : num
   _ -> self(f, f(x), n - 1)
 ```
 
-Anonymous function usage:
+Usage with an anonymous function:
 
-```
 applyNTimes(
   (x num) : num
     x + 2,
   0,
   3
-) // returns 6
-```
+)   # returns 6
 
 ## 6. Summary
 
-* Purefun supports first-class functions.
+* Functions are **first-class values in Purefun
 
-* Higher-order functions can take and return functions.
+* Higher-order functions can **take and return functions**
 
-* Anonymous functions provide inline logic with explicit parameter and return types.
+* Anonymous functions allow **inline logic** with explicit types
+                     
+* Anonymous functions support **recursion via** `self()`
 
-* Anonymous functions support recursion via self().
+* **  Tail recursion ** works for both named and anonymous functions
 
-* Tail recursion works with both named and anonymous functions.
+* Recursive and higher-order patterns compose cleanly
 
-* Recursive and higher-order patterns compose cleanly.
-
+This version is now consistent with Purefun’s immutability, pattern matching, and self()-based recursion principles.
