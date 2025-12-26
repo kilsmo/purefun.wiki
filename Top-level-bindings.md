@@ -1,79 +1,80 @@
-Top-level bindings introduce immutable names at the module level. In Purefun, they live in the Declarations section (Section 2) alongside function and type definitions.
+Top-level bindings introduce immutable names at the module level.
+They live in the Declarations section (Section 2) alongside functions and type definitions.
 
-## 1. Syntax
+Top-level bindings provide constants or reusable values for functions and types in the same module.
 
-`name = expression`
+1. Syntax
+name = expression
 
-* `name` is the identifier being bound.
 
-* `expression` must be pure (no side effects).
+name — identifier being bound
 
-* The binding is immutable.
+expression — any pure expression (no side effects)
 
-## 2. Semantics
+Bindings are immutable; reassignment is not allowed
 
-* Evaluated once at program load.
+2. Semantics
+
+Evaluated once at program load
 
 Available to:
 
-* functions declared in the same section (Section 2)
+Functions declared after the binding in Section 2
 
-* types declared in the same section
+Types declared in Section 2
 
-* Order matters: functions declared before a binding cannot capture it.
+Order matters:
 
-* Top-level expressions in Section 3 cannot create bindings for Section 2 functions — Section 2 is the only place for reusable top-level bindings.
+Functions declared before a binding cannot capture it
 
-## 3. Examples
+Section 3 (top-level executable expressions) cannot declare bindings for Section 2 functions
 
-```
-// Simple constant
+Section 2 is the only place for reusable top-level bindings
+
+3. Examples
+Simple Constants
 pi = 3.14159
 maxItems = 100
 
-// Used in functions
-
+Using Bindings in Functions
 pi = 3.14159
 
 pure circleArea(r num) : num
   pi * r * r
-```
 
-Here, circleArea captures `pi` from the Declarations section.
 
-Closures with bindings:
+circleArea captures pi from Section 2
 
-```
+Closures with Top-Level Bindings
 bonus = 5
 
 pure addBonus(n num) : num
   n + bonus
 
-addBonus(10) → 15
-```
+addBonus(10)   # returns 15
 
-## 4. Notes
+4. Using Bindings in Top-Level Expressions (Section 3)
 
-Bindings in Section 2 are immutable; reassignment is not allowed.
+Bindings from Section 2 can be used in Section 3 for execution or side effects:
 
-Using bindings from Section 2 in Section 3 (top-level expressions) is allowed:
-
-```
 pi = 3.14
 
 printLine('Pi is ' + pi)
-```
 
-This keeps Sections 2 and 3 clearly separated:
 
-* Section 2 → declarations (types, functions, bindings)
+Keeps declarations and execution clearly separated:
 
-* Section 3 → executable top-level expressions
+Section 2 → declarations (types, functions, bindings)
 
-✅ Best Practices
+Section 3 → top-level expressions and side effects
 
-* Keep all top-level constants and reusable values in Section 2.
+5. Best Practices ✅
 
-* Declare functions after the bindings they rely on.
+Keep constants and reusable values in Section 2
 
-* Use Section 3 only for execution, I/O, or side-effecting actions.
+Declare functions after the bindings they rely on
+
+Use Section 3 only for execution, I/O, or side-effecting actions
+
+Bindings are immutable; never attempt reassignment
+
