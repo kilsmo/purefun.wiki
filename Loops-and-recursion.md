@@ -10,39 +10,41 @@ Iteration and repeated computation are expressed using:
 
 All recursive and iterative operations are **pure and immutable**.
 
-1. Recursion Basics
+## 1. Recursion Basics
 
 Recursive functions are defined like any other function.
 
-Base cases stop recursion
+**Base cases** stop recursion
 
-Recursive cases call self() to refer to the current function
+**Recursive cases** call `self()` to refer to the current function
 
 Example: factorial
 
+```
 pure factorial(n int) : int
   n == 0 -> 1
   _ -> n * self(n - 1)
-
+```
 
 Explanation:
 
-Base case: n == 0 returns 1
+Base case: `n == 0` returns 1
 
-Recursive case: multiply n by self(n - 1)
+Recursive case: multiply `n` by `self(n - 1)`
 
 self() always refers to the current function
 
-2. Recursion with Lists
+## 2. Recursion with Lists
 
 Lists are naturally processed with recursion.
 
 Example: sum of a list
 
+```
 pure sumList(lst List<int>) : int
   lst == List<int>() -> 0
   _ -> head(lst) + self(tail(lst))
-
+```
 
 Base case: empty list returns 0
 
@@ -51,14 +53,16 @@ Recursive case: `head(lst)` plus recursive sum of `tail(lst)`
 Recursive calls are pure and do not modify the original list
 
 Nested Lists Example
+
+```
 pure sumNested(lst List<List<int>>) : int
   lst == List<List<int>>() -> 0
   _ -> self(head(lst)) + self(tail(lst))
-
+```
 
 Nested lists are processed recursively
 
-Type safety ensures head(lst) has the expected inner list type
+Type safety ensures `head(lst)` has the expected inner list type
 
 ## 3. Iteration via Higher-Order Functions
 
