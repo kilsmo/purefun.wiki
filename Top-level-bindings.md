@@ -37,7 +37,7 @@ Section 2 is the only place for reusable top-level bindings
 
 **Simple Constants**
 
-``
+```
 pi = 3.14159
 ````
 
@@ -52,7 +52,7 @@ pi = 3.14159
 
 pure circleArea(r num) : num
   pi * r * r
-````
+```
 
 ```circleArea captures pi from Section 2
 
@@ -60,12 +60,14 @@ Closures with Top-Level Bindings
 bonus = 5
 ```
 
+```
 pure circleArea(r num) : num
   pi * r * r
 pure addBonus(n num) : num
   n + bonus
 
 addBonus(10)   # returns 15
+```
 
 ## 4. Using Bindings in Top-Level Expressions (Section 3)
 
@@ -82,7 +84,7 @@ Section 2 → declarations (types, functions, bindings)
 
 Section 3 → top-level expressions and side effects
 
-5. Best Practices ✅
+## 5. Best Practices ✅
 
 Keep constants and reusable values in Section 2
 
