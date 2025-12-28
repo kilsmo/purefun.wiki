@@ -12,7 +12,7 @@ side functionName(params...) : returnType
 
 * `pure` → function has **no side effects**.
 
-* `side` → function may perform I/O or other side effects.
+* `side` → function **may perform I/O or other side effects**.
 
 Indentation defines the function body; braces are not used.
 
