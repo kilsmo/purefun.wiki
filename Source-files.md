@@ -14,9 +14,10 @@ Sections are not indented and are separated by content, not keywords.
 The Imports section makes external functions and types available to the file.
 All imports must be listed explicitly.
 
-\# Import functions from the standard library
 
 ```
+# Import functions from the standard library
+
 'fun/io'
   printLine
   readLine
