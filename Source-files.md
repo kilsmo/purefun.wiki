@@ -23,10 +23,12 @@ All imports must be listed explicitly.
   readLine
 ```
 
+```
 # Import from a local file
 './pures.fun'
   double
   triple
+```
 
 * Each import starts with a path string.
 
