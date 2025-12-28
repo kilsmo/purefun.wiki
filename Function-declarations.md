@@ -74,7 +74,7 @@ pure doubleSquare(y num) : num
   square(y) * 2
 ```
 
-##4. Recursive Functions
+## 4. Recursive Functions
 
 * **Pure functions** can be recursive using `self()` instead of the function name.
 
