@@ -1,57 +1,69 @@
-Purefun source files use the `*.fun` extension and are organized into three optional sections, in this order:
+Source Files
 
-* Imports
+Purefun source files use the *.fun extension and are organized into three optional sections, in the following order:
 
-* Declarations (functions, types, and top-level bindings)
+Imports
 
-* Top-level expressions (executed when the file runs)
+Declarations (types, functions, and top-level bindings)
 
-All sections are optional, but when present, they must appear in the order above. Sections are not indented.
+Top-level expressions (executed when the file runs)
 
-## 1. Imports
+All sections are optional, but when present they must appear in this order.
+Sections are not indented and are separated by content, not keywords.
 
-Imports make external functions and types available. All imports must be explicitly listed.
+1. Imports
 
-```
-// Import functions from standard library
+The Imports section makes external functions and types available to the file.
+All imports must be listed explicitly.
+
+# Import functions from the standard library
 'fun/io'
   printLine
   readLine
 
-// Import from a local file
+# Import from a local file
 './pures.fun'
   double
   triple
-```
 
-If there is no Imports section, only built-in functions can be used.
 
-## 2. Declarations
+Each import starts with a path string.
 
-The Declarations section contains:
+The following indented lines list the imported names.
 
-* Type definitions
+Only the listed names are imported.
 
-* Function definitions
+If no Imports section is present, only built-in functions and types are available.
 
-* Top-level bindings (immutable values available to functions and types)
+2. Declarations
 
-### 2.1 Top-Level Bindings
+The Declarations section defines all reusable program elements:
 
-```
+Type definitions
+
+Function definitions
+
+Top-level bindings
+
+All declarations are immutable and available to later declarations and to the Top-Level Expressions section.
+
+2.1 Top-Level Bindings
+
+Top-level bindings define immutable values.
+
 pi = 3.14159
 maxItems = 100
-```
 
-* Must be pure (no side effects)
 
-* Immutable
+Must be pure (no side effects)
 
-* Available to functions declared after them
+Immutable
 
-### 2.2 Type Definitions
+Available to functions and types declared after them
 
-```
+Order matters for capture
+
+2.2 Type Definitions
 type Point
   x num
   y num
@@ -62,54 +74,55 @@ type Person
   address
     street string
     city string
-```
 
-### 2.3 Function Definitions
 
-```
+Types may contain nested structures.
+
+Types declared here can be used by later types, functions, and expressions.
+
+2.3 Function Definitions
 pure double(n num) : num
   n * 2
-```
 
-```
 pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
-```
 
-Functions can use top-level bindings from Section 2.
 
-## 3. Top-Level Expressions
+Functions may be pure or side.
 
-The Top-Level Expressions section contains code that runs when the file is executed using:
+Functions can capture top-level bindings, types, and functions declared earlier in Section 2.
 
-`purefun run ./myfile.fun`
+Recursive pure functions use self() instead of the function name.
 
-* Can use functions, types, and bindings from Section 2
+3. Top-Level Expressions
 
-* Cannot declare bindings for functions in Section 2 (only Section 2 bindings are usable)
+The Top-Level Expressions section contains code that is executed when the file is run:
 
-Example:
+purefun run ./myfile.fun
 
-```
 printLine('Hello world')
 seven = 7
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
-```
 
-The Top-Level Expressions section does not return a value; it is only for program execution.
 
-## 4. Complete Example File
+Can use functions, types, and bindings from Section 2
 
-```
+Bindings declared here are local to the top-level execution
+
+Bindings declared here cannot be captured by functions
+
+This section does not return a value; it is for program execution only
+
+4. Complete Example File
 'fun/io'
   printLine
 
 'fun/process'
   exit
 
-// Declarations
+# Declarations
 pi = 3.14159
 seven = 7
 
@@ -124,8 +137,7 @@ pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
 
-// Top-Level Expressions
+# Top-Level Expressions
 printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
-```
