@@ -19,7 +19,7 @@ pure applyTwice(f (num) : num, x num) : num
   f(f(x))
 ```
 
-** Usage
+**Usage**
 ```
 pure inc(n num) : num
   n + 1
