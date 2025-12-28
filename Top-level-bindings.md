@@ -1,7 +1,8 @@
-Top-level bindings introduce immutable names at the module level.
-They live in the Declarations section (Section 2) alongside functions and type definitions.
+Top-level bindings introduce **immutable names at the module level**.
 
-Top-level bindings are used to define constants and reusable values that may be referenced by functions and types within the same module.
+They live in the **Declarations section (Section 2)** alongside functions and type definitions.
+
+Top-level bindings are used to define **constants and reusable values** that may be referenced by functions and types within the same module.
 
 ## 1. Syntax
 
@@ -45,21 +46,21 @@ Types declared in Section 2
 
 Purefun files are structured into sections:
 
-### Section 2 — Declarations
+* **Section 2 — Declarations**
 
-types
+  * types
 
-functions
+  * functions
 
-top-level bindings
+  * top-level bindings
 
 Section 3 — Top-Level Expressions
 
-execution
+* execution
 
-I/O
+* I/O
 
-side-effecting expressions
+* side-effecting expressions
 
 Rules:
 
@@ -71,7 +72,8 @@ Section 2 is the only place for reusable top-level bindings
 
 ## 3. Examples
 
-'3.1 Simple Constants
+### 3.1 Simple Constants
+```
 pi = 3.14159
 
 maxItems = 100
@@ -144,15 +146,15 @@ Section 3 → execution and side effects
 
 Top-level bindings bind immutable names at module scope
 
-They live only in Section 2
+* They live only in Section 2
 
-They are evaluated once at module load
+* They are evaluated once at module load
 
-Order matters for visibility
+* Order matters for visibility
 
-They integrate cleanly with closures and lexical scoping
+* They integrate cleanly with closures and lexical scoping
 
-Declarations and execution remain strictly separated
+* Declarations and execution remain strictly separated
 
 Rules:
 
