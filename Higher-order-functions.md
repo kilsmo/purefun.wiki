@@ -39,7 +39,7 @@ Requirements
 
 * **Explicit return type**
 
-* Purity (pure or side) is inferred automatically
+* **Purity** (`pure` or `side`) is inferred automatically
 
 Syntax
 ```
