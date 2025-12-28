@@ -20,11 +20,12 @@ pure applyTwice(f (num) : num, x num) : num
 ```
 
 ** Usage
+```
 pure inc(n num) : num
   n + 1
 
 applyTwice(inc, 5)   # returns 7
-
+```
 
 The parameter f is a function that takes a num and returns a num.
 
@@ -41,10 +42,13 @@ Requirements
 * Purity (pure or side) is inferred automatically
 
 Syntax
+```
 (paramName type, ...) : returnType
   expression
+```
 
 Examples
+```
 (x num) : num
   x + 1
 
@@ -60,6 +64,7 @@ applyTwice(
     x + 1,
   10
 )   # returns 12
+```
 
 Short Inline Form
 
@@ -87,6 +92,7 @@ pure factorial =
 
 Usage
 factorial(5)   # returns 120
+```
 
 ## 4. Returning Functions
 
@@ -118,12 +124,14 @@ pure applyNTimes(f (num) : num, x num, n num) : num
 ```
 
 Usage with an Anonymous Function
+```
 applyNTimes(
   (x num) : num
     x + 2,
   0,
   3
 )   # returns 6
+```
 
 ## 6. Summary
 
