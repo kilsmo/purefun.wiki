@@ -58,11 +58,11 @@ pure doubleValue(n num) : num
   n * factor
 ```
 
-`circleArea` captures `pi`.
+* `circleArea` captures `pi`.
 
-`doubleValue` captures `factor`.
+* `doubleValue` captures `factor`.
 
-Order matters: a function can only capture bindings declared before it.
+* **Order matters**: a function can only capture bindings declared before it.
 
 Functions can also capture other functions:
 
