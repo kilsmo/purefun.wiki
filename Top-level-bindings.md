@@ -54,21 +54,21 @@ Purefun files are structured into sections:
 
   * top-level bindings
 
-Section 3 — Top-Level Expressions
+* Section 3 — Top-Level Expressions
 
-* execution
+  * execution
 
-* I/O
+  * I/O
 
-* side-effecting expressions
+  * side-effecting expressions
 
 Rules:
 
-Section 3 cannot declare bindings
+* Section 3 **cannot declare bindings**
 
-Bindings declared in Section 2 are visible in Section 3
+* Bindings declared in Section 2 **are visible** in Section 3
 
-Section 2 is the only place for reusable top-level bindings
+* Section 2 is the **only place** for reusable top-level bindings
 
 ## 3. Examples
 
@@ -77,17 +77,20 @@ Section 2 is the only place for reusable top-level bindings
 pi = 3.14159
 
 maxItems = 100
+```
 
-3.2 Using Bindings in Functions
+### 3.2 Using Bindings in Functions
+
+```
 pi = 3.14159
 
 pure circleArea(r num) : num
   pi * r * r
+```
 
+`circleArea` captures `pi` from Section 2.
 
-circleArea captures pi from Section 2.
-
-3.3 Closures with Top-Level Bindings
+### 3.3 Closures with Top-Level Bindings
 
 ```
 bonus = 5
@@ -100,8 +103,7 @@ Usage:
 
 addBonus(10)   # returns 15
 
-
-The function forms a closure over the top-level binding bonus.
+The function forms a closure over the top-level binding `bonus`.
 
 ## 4. Using Bindings in Top-Level Expressions (Section 3)
 
@@ -111,18 +113,17 @@ Bindings declared in Section 2 may be used in Section 3:
 pi = 3.14
 
 printLine("Pi is " + pi)
-
+```
 
 This enforces a clean separation:
 
-Section 2 → declarations (types, functions, bindings)
+* Section 2 → declarations (types, functions, bindings)
 
-Section 3 → execution and side effects
+* Section 3 → execution and side effects
 
 ## 5. Restrictions & Guarantees
-```
 
-* Top-level bindings must be pure
+* Top-level bindings must be **pure**
 
 * They cannot perform I/O or other side effects
 
@@ -132,11 +133,11 @@ Section 3 → execution and side effects
 
 * They participate in lexical scoping and closures
 
-6. Best Practices ✅
+## 6. Best Practices ✅
 
 * Keep constants and reusable values in Section 2
 
-* Declare bindings before the functions that depend on them
+* Declare bindings **before** the functions that depend on them
 
 * Use Section 3 only for execution and side effects
 
@@ -144,7 +145,7 @@ Section 3 → execution and side effects
 
 ## 7. Summary
 
-Top-level bindings bind immutable names at module scope
+* Top-level bindings bind immutable names at module scope
 
 * They live only in Section 2
 
@@ -155,11 +156,3 @@ Top-level bindings bind immutable names at module scope
 * They integrate cleanly with closures and lexical scoping
 
 * Declarations and execution remain strictly separated
-
-Rules:
-
-Section 3 cannot declare bindings
-
-Bindings declared in Section 2 are visible in Section 3
-
-Section 2 is the only place for reusable top-level bindings
