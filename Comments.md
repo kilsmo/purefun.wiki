@@ -19,3 +19,14 @@ Comments may appear anywhere in a source file, including:
 Example:
 
 ```x = 10 # assign value```
+
+pure double(n num) : num
+  n * 2 # multiply by two
+
+## 3. Notes
+
+* Comments have no effect on evaluation or purity.
+
+* Comments may appear in both pure and side functions.
+
+* Everything after `#` on a line is ignored by the compiler.
