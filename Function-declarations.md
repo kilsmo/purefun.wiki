@@ -108,4 +108,4 @@ Functions can capture bindings, types, and other functions declared earlier.
 
 **Pure** functions are evaluated lazily; side functions are executed i1mmediately when called.
 
-Functions are first-class values: they can be passed as parameters, returned from other functions, or stored in bindings.
+Functions are **first-class values**: they can be passed as parameters, returned from other functions, or stored in bindings.
