@@ -16,9 +16,11 @@ All imports must be listed explicitly.
 
 \# Import functions from the standard library
 
+```
 'fun/io'
   printLine
   readLine
+```
 
 # Import from a local file
 './pures.fun'
