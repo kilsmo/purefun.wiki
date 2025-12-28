@@ -94,9 +94,9 @@ seven = 7
 printLine('7 + bonus = ' + addBonus(seven))
 ```
 
-`addBonus` captures `bonus` from Section 2.
+* `addBonus` captures `bonus` from Section 2.
 
-Pure functions are evaluated lazily when called.
+* Pure functions are evaluated **lazily** when called.
 
 ## 6. Notes
 
