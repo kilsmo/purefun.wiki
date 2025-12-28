@@ -9,7 +9,7 @@ Purefun source files use the `*.fun` extension and are organized into **three op
 All sections are optional, but **when present they must appear in this order**.
 Sections are not indented and are separated by content, not keywords.
 
-1. Imports
+## 1. Imports
 
 The Imports section makes external functions and types available to the file.
 All imports must be listed explicitly.
@@ -24,16 +24,15 @@ All imports must be listed explicitly.
   double
   triple
 
+* Each import starts with a path string.
 
-Each import starts with a path string.
+* The following indented lines list the imported names.
 
-The following indented lines list the imported names.
+* Only the listed names are imported.
 
-Only the listed names are imported.
+* If no Imports section is present, only built-in functions and types are available.
 
-If no Imports section is present, only built-in functions and types are available.
-
-2. Declarations
+## 2. Declarations
 
 The Declarations section defines all reusable program elements:
 
