@@ -34,7 +34,7 @@ Parameters are declared as name type.
 
 Return type follows the `:`.
 
-The last expression in the body is automatically returned; no return keyword is needed.
+The **last expression in the body is automatically returned**; no `return` keyword is needed.
 
 Multiple parameters are supported:
 
