@@ -1,6 +1,8 @@
-Higher-order functions are functions that take other functions as parameters, return functions, or both.
+Higher-Order Functions
 
-In Purefun, functions are first-class values, which makes higher-order programming natural, explicit, and type-safe.
+Higher-order functions are functions that **take other functions as parameters, return functions**, or both.
+
+In Purefun, functions are **first-class values**, which makes higher-order programming natural, explicit, and type-safe—without sacrificing purity or predictability.
 
 Purefun supports:
 
@@ -20,6 +22,7 @@ pure applyTwice(f (num) : num, x num) : num
 ```
 
 **Usage**
+
 ```
 pure inc(n num) : num
   n + 1
@@ -27,7 +30,13 @@ pure inc(n num) : num
 applyTwice(inc, 5)   # returns 7
 ```
 
-The parameter f is a function that takes a num and returns a num.
+The parameter `f` is a function that:
+
+* takes a num
+
+* returns a num
+
+* is guaranteed to be pure
 
 ## 2. Anonymous Functions
 
