@@ -34,11 +34,11 @@ Anonymous functions are inline function expressions.
 
 Requirements
 
-Explicit parameter types
+* **Explicit parameter types**
 
-Explicit return type
+* **Explicit return type**
 
-Purity (pure or side) is inferred automatically
+* Purity (pure or side) is inferred automatically
 
 Syntax
 (paramName type, ...) : returnType
@@ -65,8 +65,9 @@ Short Inline Form
 
 If all parameter types can be inferred from context, a shorter form may be used:
 
+```
 applyTwice((x) x + 1, 10)   # returns 12
-
+```
 
 The return type is still inferred from the function body and context.
 
@@ -77,6 +78,8 @@ Anonymous functions can be recursive.
 They call themselves using self(), just like named functions.
 
 Example: Factorial
+
+´´´
 pure factorial =
   (i int) : int
     i <= 1 -> 1
@@ -122,16 +125,16 @@ applyNTimes(
   3
 )   # returns 6
 
-6. Summary
+## 6. Summary
 
-Functions are first-class values in Purefun
+* Functions are first-class values in Purefun
 
-Higher-order functions can take and return functions
+* Higher-order functions can take and return functions
 
-Anonymous functions allow inline logic with explicit types
+* Anonymous functions allow inline logic with explicit types
 
-Anonymous functions support recursion via self()
+* Anonymous functions support recursion via self()
 
-Tail recursion works for both named and anonymous functions
+* Tail recursion works for both named and anonymous functions
 
-Recursive and higher-order patterns compose naturally and safely
+* Recursive and higher-order patterns compose naturally and safely
