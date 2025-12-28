@@ -63,7 +63,7 @@ maxItems = 100
 
 * Immutable
 
-* Available to functions and types declared after them
+* Available to functions and types declared **after** them
 
 * Order matters for capture
 
