@@ -14,9 +14,9 @@ side functionName(params...) : returnType
 
 * `side` → function **may perform I/O or other side effects**.
 
-Indentation defines the function body; braces are not used.
+* Indentation defines the function body; braces are not used.
 
-Zero-parameter functions still require parentheses:
+* Zero-parameter functions still require parentheses:
 
 ```
 pure sayHello() : void
