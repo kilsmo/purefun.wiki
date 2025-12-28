@@ -56,7 +56,7 @@ pure circleArea(r num) : num
 
 pure doubleValue(n num) : num
   n * factor
-``
+```
 
 `circleArea` captures `pi`.
 
@@ -76,7 +76,7 @@ pure doubleSquare(y num) : num
 
 ##4. Recursive Functions
 
-* ** Pure functions can be recursive using `self()` instead of the function name.
+* **Pure functions** can be recursive using `self()` instead of the function name.
 
 * **Side functions** cannot be recursive.
 
@@ -92,9 +92,9 @@ pure addBonus(n num) : num
 
 seven = 7
 printLine('7 + bonus = ' + addBonus(seven))
+```
 
-
-addBonus captures bonus from Section 2.
+`addBonus` captures `bonus` from Section 2.
 
 Pure functions are evaluated lazily when called.
 
