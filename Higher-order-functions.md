@@ -84,7 +84,7 @@ They call themselves using self(), just like named functions.
 
 Example: Factorial
 
-´´´
+```
 pure factorial =
   (i int) : int
     i <= 1 -> 1
