@@ -100,12 +100,12 @@ printLine('7 + bonus = ' + addBonus(seven))
 
 ## 6. Notes
 
-Functions declared in Section 2 are available in Section 3 (top-level expressions).
+* Functions declared in Section 2 are available in Section 3 (top-level expressions).
 
-Functions can capture **bindings, types, and other functions** declared earlier.
+* Functions can capture **bindings, types, and other functions** declared earlier.
 
-**All function values are immutable**.
+* **All function values are immutable**.
 
-**Pure functions** are evaluated lazily; **side functions** are executed immediately when called.
+* **Pure functions** are evaluated lazily; **side functions** are executed immediately when called.
 
-Functions are **first-class values**: they can be passed as parameters, returned from other functions, or stored in bindings.
+* Functions are **first-class values**: they can be passed as parameters, returned from other functions, or stored in bindings.
