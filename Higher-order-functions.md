@@ -96,7 +96,7 @@ Anonymous functions can be recursive.
 
 They call themselves using `self()`, just like named functions.
 
-Example: Factorial
+**Example: Factorial**
 
 ```
 pure factorial =
@@ -110,6 +110,9 @@ pure factorial =
 ```
 factorial(5)   # returns 120
 ```
+
+Recursion does not affect purity.
+All recursive calls are explicit.
 
 ## 4. Returning Functions
 
@@ -128,7 +131,9 @@ double = makeMultiplier(2)
 double(10)   # returns 20
 ```
 
-Anonymous functions automatically close over values in scope, forming closures.
+Anonymous functions automatically **close over values in scope**, forming immutable closures.
+
+Captured values are immutable and cannot be modified.
 
 ## 5. Higher-Order Functions with Recursion
 
@@ -140,7 +145,8 @@ pure applyNTimes(f (num) : num, x num, n num) : num
   _ -> self(f, f(x), n - 1)
 ```
 
-Usage with an Anonymous Function
+**Usage with an Anonymous Function**
+
 ```
 applyNTimes(
   (x num) : num
@@ -150,16 +156,37 @@ applyNTimes(
 )   # returns 6
 ```
 
-## 6. Summary
+All functions involved remain pure and referentially transparent.
 
-* Functions are first-class values in Purefun
+## 6. Guaranties and Restrictions
 
-* Higher-order functions can take and return functions
+Purefun enforces the following guarantees:
 
-* Anonymous functions allow inline logic with explicit types
+* All higher-order functions are **type-safe**
 
-* Anonymous functions support recursion via `self()`
+* Anonymous functions are **always pure**
+
+* Side effects cannot be introduced inline
+
+* Effects must be contained in **named** `side` **functions**
+
+* Recursive and higher-order patterns are predictable and analyzable
+
+## 7. Summary
+
+* Functions are **first-class values** in Purefun
+
+* Higher-order functions can **take and return functions**
+
+* Anonymous functions:
+  
+  * are always `pure`
+
+  * equire explicit parameter and return types
+
+* Recursion uses `self()` uniformly
 
 * Tail recursion works for both named and anonymous functions
 
-* Recursive and higher-order patterns compose naturally and safely
+* Higher-order and recursive patterns compose **naturally, safely, and explicitly**
+
