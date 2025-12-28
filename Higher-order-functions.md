@@ -1,5 +1,3 @@
-Higher-Order Functions
-
 Higher-order functions are functions that **take other functions as parameters, return functions**, or both.
 
 In Purefun, functions are **first-class values**, which makes higher-order programming natural, explicit, and type-safe—without sacrificing purity or predictability.
