@@ -80,7 +80,7 @@ The return type is still inferred from the function body and context.
 
 Anonymous functions can be recursive.
 
-They call themselves using self(), just like named functions.
+They call themselves using `self()`, just like named functions.
 
 Example: Factorial
 
@@ -144,7 +144,7 @@ applyNTimes(
 
 * Anonymous functions allow inline logic with explicit types
 
-* Anonymous functions support recursion via self()
+* Anonymous functions support recursion via `self()`
 
 * Tail recursion works for both named and anonymous functions
 
