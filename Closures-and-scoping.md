@@ -1,12 +1,13 @@
-Closures and scoping are essential concepts in functional programming. Purefun keeps them simple and predictable.
+Closures and scoping are essential concepts in functional programming.
+Purefun keeps them simple, explicit, and predictable.
 
 ## 1. Lexical Scoping
 
 Purefun uses **lexical (static) scoping**, which means:
 
-* A function can access variables defined in its surrounding scope.
+* A function can access bindings defined in its surrounding scope.
 
-* This access is fixed at definition time, not call time.
+* This access is fixed at **definition time**, not call time.
 
 Example:
 
@@ -17,26 +18,26 @@ pure addX(n num) : num
   x + n
 ```
 
-Here, `addX(5)` always returns `15`, because it captures `x` from the surrounding scope.
+`addX(5)` always returns `15`, because it captures `x` from the surrounding scope.
 
 ## 2. What Is a Closure?
 
-A **closure** is what you get when a function “remembers” variables from its environment.
+A **closure** is a function together with the bindings it captures from its defining environment.
 
 In Purefun:
 
-* **Named functions** can form closures.
+* Named functions can form closures
 
-* **Anonymous** functions can form closures.
+* Anonymous functions can form closures
 
-* Functions returned from functions carry their captured state with them.
+* Functions returned from functions carry their captured bindings with them
 
-* Anonymous functions may use `self()` to be recursive even when closed over variables.
+* Anonymous functions may use self() for recursion, even when capturing values
 
 Example — a simple closure:
 
 ```
-pure makeAdder(x num) : func
+pure makeAdder(x num) : (num) : num
   (y num) : num
     x + y
 ```
@@ -45,14 +46,14 @@ Usage:
 
 ```
 add10 = makeAdder(10)
-add10(5) // -> 15
+add10(5)   # -> 15
 ```
 
 The returned anonymous function **captures** `x`.
 
-## 3. Closures With Anonymous Functions
+## 3. Closures with Anonymous Functions
 
-Anonymous functions fully support closures:
+Anonymous functions fully support closures and are always pure.
 
 ```
 x = 2
@@ -65,20 +66,20 @@ doublePlusX =
 Calling:
 
 ```
-doublePlusX(5) // -> 12
+doublePlusX(5)   # -> 12
 ```
 
-The closure captures `x` from the outer scope.
+The anonymous function captures `x` from the surrounding lexical scope.
 
-## 4. Recursive Anonymous Closures (Using `self()`)
+## 4. Recursive Anonymous Closures (`self()`)
 
-Because anonymous functions can call `self()`, closures can be:
+Anonymous functions can call themselves using `self()`, allowing closures to be both:
 
 * recursive
 
 * environment-capturing
 
-Example — recursive closure:
+Example — recursive anonymous function:
 
 ```
 counter =
@@ -87,7 +88,7 @@ counter =
     _ -> 1 + self(n - 1)
 ```
 
-Now with a captured variable:
+With a captured variable:
 
 ```
 bonus = 3
@@ -98,16 +99,16 @@ counterWithBonus =
     _ -> 1 + self(n - 1)
 ```
 
-The recursive anonymous function now **captures** `bonus`.
+The closure captures `bonus` while remaining fully recursive.
 
-## 5. Closures Returning Stateful Functions
+5. Closures Returning Environment-Carrying Functions
 
-Purefun has immutable values, but closures let you create functions that carry private data.
+Purefun has immutable values, but closures allow functions to carry private, immutable data.
 
 Example — function factory:
 
 ```
-pure rangeChecker(min num, max num) : func
+pure rangeChecker(min num, max num) : (num) : bool
   (n num) : bool
     n < min -> false
     n > max -> false
@@ -119,10 +120,18 @@ Usage:
 ```
 checkAge = rangeChecker(0, 120)
 
-checkAge(25)  // -> true
-checkAge(500) // -> false
+checkAge(25)   # -> true
+checkAge(500)  # -> false
 ```
 
-`checkAge` holds on to `min` and `max`.
+`checkAge` permanently captures `min` and `max`.
 
-Closures always follow lexical scoping only — no dynamic scoping.
+## 6. Scoping Guarantees
+
+* Purefun uses **lexical scoping only**
+
+* There is **no dynamic scoping**
+
+* Captured bindings are immutable
+
+* Closures are predictable and referentially transparent
