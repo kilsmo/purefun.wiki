@@ -30,7 +30,7 @@ pure double(n num) : num
   n * 2
 ```                                                                        
 
-Parameters are declared as name type.
+Parameters are declared as `name` type.
 
 Return type follows the `:`.
 
