@@ -42,21 +42,31 @@ The parameter `f` is a function that:
 
 Anonymous functions are inline function expressions.
 
-Requirements
+**Rules**
 
-* **Explicit parameter types**
+Anonymous functions in Purefun:
 
-* **Explicit return type**
+* are **always pure**
 
-* **Purity** (`pure` or `side`) is inferred automatically
+* require **explicit parameter types**
 
-Syntax
+* require an **explicit return type**
+
+* cannot perform side effects
+
+* cannot call `side` functions
+
+There are **no exceptions** to these rules.
+
+**Syntax**
+
 ```
 (paramName type, ...) : returnType
   expression
 ```
 
-Examples
+**Examples**
+
 ```
 (x num) : num
   x + 1
@@ -66,8 +76,11 @@ Examples
 
 (n num) : num
   n * 2
+```
 
-Usage with applyTwice
+**Usage with a Higher-Order Function**
+
+```
 applyTwice(
   (x num) : num
     x + 1,
@@ -75,15 +88,7 @@ applyTwice(
 )   # returns 12
 ```
 
-Short Inline Form
-
-If all parameter types can be inferred from context, a shorter form may be used:
-
-```
-applyTwice((x) x + 1, 10)   # returns 12
-```
-
-The return type is still inferred from the function body and context.
+Anonymous functions are expressions, not declarations, and may appear anywhere a value is expected.
 
 ## 3. Anonymous Functions and Recursion
 
