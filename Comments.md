@@ -1,25 +1,12 @@
-Comments in Purefun are of two types: **normal comments** and **doc comments**.
+## 1. Comments
 
-## 1. Normal comments
-
-A normal comment starts with `//` and continues to the end of the line.
+A comment starts with `#` and continues to the end of the line.
 
 Example:
 
-```// This is a normal comment```
+```# This is a normal comment```
 
-## 2. Doc comments
-
-A doc comment starts with /// and continues to the end of the line.
-
-Example:
-
-```/// This is a doc comment```
-
-Doc comments are intended for documentation-related tooling.
-The exact semantics for interpreting doc comments are not yet defined.
-
-## 3. Placement
+## 2. Placement
 
 Comments may appear anywhere in a source file, including:
 
@@ -31,4 +18,4 @@ Comments may appear anywhere in a source file, including:
 
 Example:
 
-```x = 10 // assign value```
+```x = 10 # assign value```
