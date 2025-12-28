@@ -1,14 +1,12 @@
-Source Files
+Purefun source files use the `*.fun` extension and are organized into **three optional sections**, in the following order:
 
-Purefun source files use the *.fun extension and are organized into three optional sections, in the following order:
+1. Imports
 
-Imports
+2. Declarations (types, functions, and top-level bindings)
 
-Declarations (types, functions, and top-level bindings)
+3. Top-level expressions (executed when the file runs)
 
-Top-level expressions (executed when the file runs)
-
-All sections are optional, but when present they must appear in this order.
+All sections are optional, but **when present they must appear in this order**.
 Sections are not indented and are separated by content, not keywords.
 
 1. Imports
