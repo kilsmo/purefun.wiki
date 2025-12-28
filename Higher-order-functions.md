@@ -4,20 +4,22 @@ In Purefun, functions are first-class values, which makes higher-order programmi
 
 Purefun supports:
 
-Named functions
+* Named functions
 
-Anonymous functions
+* Anonymous functions
 
-Recursive functions (named and anonymous)
+* Recursive functions (named and anonymous)
 
-1. Passing Functions as Arguments
+## 1. Passing Functions as Arguments
 
 Functions can be passed like any other value.
 
+```
 pure applyTwice(f (num) : num, x num) : num
   f(f(x))
+```
 
-Usage
+** Usage
 pure inc(n num) : num
   n + 1
 
@@ -26,7 +28,7 @@ applyTwice(inc, 5)   # returns 7
 
 The parameter f is a function that takes a num and returns a num.
 
-2. Anonymous Functions
+## 2. Anonymous Functions
 
 Anonymous functions are inline function expressions.
 
@@ -68,7 +70,7 @@ applyTwice((x) x + 1, 10)   # returns 12
 
 The return type is still inferred from the function body and context.
 
-3. Anonymous Functions and Recursion
+## 3. Anonymous Functions and Recursion
 
 Anonymous functions can be recursive.
 
@@ -83,28 +85,34 @@ pure factorial =
 Usage
 factorial(5)   # returns 120
 
-4. Returning Functions
+## 4. Returning Functions
 
 Functions may return other functions, including anonymous ones.
 
+```
 pure makeMultiplier(k num) : (num) : num
   (n num) : num
     n * k
+```
 
-Usage
+**Usage**
+
+```
 double = makeMultiplier(2)
 double(10)   # returns 20
-
+```
 
 Anonymous functions automatically close over values in scope, forming closures.
 
-5. Higher-Order Functions with Recursion
+## 5. Higher-Order Functions with Recursion
 
 Higher-order functions and recursion compose cleanly.
 
+```
 pure applyNTimes(f (num) : num, x num, n num) : num
   n <= 0 -> x
   _ -> self(f, f(x), n - 1)
+```
 
 Usage with an Anonymous Function
 applyNTimes(
