@@ -73,7 +73,7 @@ Debug blocks may optionally be tagged to control when they are active.
 
 Tags allow focusing on specific areas of a program during debugging.
 
-6. Running in Debug Mode
+## 6. Running in Debug Mode
 
 Debug mode is enabled from the command line.
 
