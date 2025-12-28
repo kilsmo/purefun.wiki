@@ -42,29 +42,30 @@ All imports must be listed explicitly.
 
 The Declarations section defines all reusable program elements:
 
-Type definitions
+* Type definitions
 
-Function definitions
+* Function definitions
 
-Top-level bindings
+* Top-level bindings
 
 All declarations are immutable and available to later declarations and to the Top-Level Expressions section.
 
-2.1 Top-Level Bindings
+### 2.1 Top-Level Bindings
 
 Top-level bindings define immutable values.
 
+```
 pi = 3.14159
 maxItems = 100
+```
 
+* Must be pure (no side effects)
 
-Must be pure (no side effects)
+* Immutable
 
-Immutable
+* Available to functions and types declared after them
 
-Available to functions and types declared after them
-
-Order matters for capture
+* Order matters for capture
 
 2.2 Type Definitions
 type Point
