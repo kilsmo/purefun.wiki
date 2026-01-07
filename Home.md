@@ -25,4 +25,4 @@
 * [Type-inference-and-type-system-semantics](Type-inference-and-type-system-semantics)
 * [Numeric-semantics](Numeric-semantics)
 * [Debug-mode](Debug-mode)
-* [Choice](Choice)
+* [Choice-Types](Choice-Types)
