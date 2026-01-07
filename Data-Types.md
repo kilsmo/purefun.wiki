@@ -68,9 +68,10 @@ Less readable and more error-prone if the type changes.
 
 Fields are accessed using dot notation:
 
-john.name           # 'John'
+```
+john.name`           # 'John'
 john.address.city   # 'Bigtown'
-
+```
 
 * Nested fields are accessed by chaining dots.
 
@@ -80,25 +81,26 @@ john.address.city   # 'Bigtown'
 
 Since types are immutable, updating a field produces a new instance:
 
+```
 john2 = john(address: (street: 'New St'))
+```
 
+`john` remains unchanged.
 
-john remains unchanged.
-
-john2' is a new instance with the updated street.
+`john2` is a new instance with the updated street.
 
 You can update nested structures using named arguments at the appropriate level:
 
 john3 = john(address: (street: 'New St', city: 'Smalltown'))
 
-6. Notes
+## 6. Notes
 
-Immutability: All fields cannot be modified after creation.
+**Immutability**: All fields cannot be modified after creation.
 
-Lightweight: Types are intended for simple structured data.
+**Lightweight**: Types are intended for simple structured data.
 
-Lexical scope and closures: Types can be captured in closures or higher-order functions.
+**Lexical scope and closures**: Types can be captured in closures or higher-order functions.
 
-Future extensions: Purefun may eventually support tuples, enums, generics, and other type categories.
+**Future extensions**: Purefun may eventually support tuples, enums, generics, and other type categories.
 
-Best practice: Prefer named argument construction and immutable updates for clarity and safety.
+**Best practice**: Prefer named argument construction and immutable updates for clarity and safety.
