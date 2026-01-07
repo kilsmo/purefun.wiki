@@ -91,7 +91,9 @@ john2 = john(address: (street: 'New St'))
 
 You can update nested structures using named arguments at the appropriate level:
 
+```
 john3 = john(address: (street: 'New St', city: 'Smalltown'))
+```
 
 ## 6. Notes
 
