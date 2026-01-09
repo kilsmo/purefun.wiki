@@ -73,9 +73,9 @@ Example of a local section:
   fly
 ```
 
-Built-in Availability
+## 1.3 Built-in Availability
 
-If no sections are present, only built-in primitive types and operators are available.
+If no sections are present, only **built-in primitive types and operators** are available.
 
 2. Declarations
 
