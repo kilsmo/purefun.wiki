@@ -43,9 +43,9 @@ pure add(a num, b num) : num
   a + b
 ```
 
-## 3. Using Top-Level Bindings
+## 3. Using bindings
 
-Functions can capture top-level bindings, types, or other functions declared earlier:
+Functions can capture bindings, types, or other functions declared earlier:
 
 ```
 pi = 3.14159
