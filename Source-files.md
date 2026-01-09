@@ -56,7 +56,7 @@ atom:num
 
 ### 1.2 Section Kinds
 
-A section is identified by a prefix, which specifies where its capabilities come from:
+A section is identified by a **prefix**, which specifies where its capabilities come from:
 
 * `fun:`: – Standard library
 
