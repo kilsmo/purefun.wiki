@@ -68,10 +68,10 @@ A section is identified by a prefix, which specifies where its capabilities come
 
 Example of a local section:
 
-``
+```
 :./eagle.fun
   fly
-``
+```
 
 Built-in Availability
 
