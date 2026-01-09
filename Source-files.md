@@ -36,8 +36,8 @@ atom:int
 atom:num
   add
 
-# intAdd(2 + 3) can be called
-# add(3.2 + 2.3) can be called
+# intAdd(2, 3) can be called (returns 5)
+# add(3.2, 2.3) can be called (returns 5.5)
 
 ```
 
