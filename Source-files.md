@@ -97,7 +97,15 @@ type Person
 
 * Types declared here can be used by later types, functions, and expressions.
 
-### 2.3 Function Definitions
+### 2.3 Choice Definitions
+
+```
+choice Maybe[T]
+  yes(T)
+  no()
+```
+
+### 2.4 Function Definitions
 
 ```
 pure double(n num) : num
