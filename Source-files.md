@@ -224,26 +224,3 @@ printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
 ```
-
-Optional Conceptual Summary (useful for docs)
-
-Purefun separates three concerns:
-
-Capabilities – what a section provides
-
-Bindings – which names are available in a file
-
-Values – what code evaluates to
-
-If you want next steps, good follow-ups would be:
-
-a short section-resolution algorithm
-
-a formal grammar sketch
-
-or a compiler phase overview
-
-But as it stands:
-This is clear, consistent, and strong language design.
-
-ChatGPT kan begå misstag. Kontrollera viktig information. Se cookieinstä
