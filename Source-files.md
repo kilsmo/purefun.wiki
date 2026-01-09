@@ -1,6 +1,6 @@
 Purefun source files use the `*.fun` extension and are organized into **three optional parts**, in the following order:
 
-1. Imports
+1. Sections
 
 2. Declarations (types, functions, and top-level bindings)
 
