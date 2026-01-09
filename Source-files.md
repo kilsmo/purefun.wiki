@@ -37,7 +37,9 @@ Each indented line inside a section creates a binding to a capability provided b
 * `local.capability`
   → bind capability `capability` as `local`
 
-Example
+**Example**
+
+```
 fun:io
   printLine
   readLine
@@ -51,22 +53,24 @@ atom:num
 # intAdd(2, 3) returns 5
 # add(3.2, 2.3) returns 5.5
 
-Section Kinds
+### 1.2 Section Kinds
 
 A section is identified by a prefix, which specifies where its capabilities come from:
 
-fun: – Standard library
+* `fun:`: – Standard library
 
-atom: – Low-level primitive capabilities used to implement expressions and operators
+* `atom:`: – Low-level primitive capabilities used to implement expressions and operators
 
-ppm: – Official public Purefun package repository
+* `ppm:`: – Official public Purefun package repository
 
-: – Local file section (relative file path)
+* `:` – Local file section (relative file path)
 
 Example of a local section:
 
+``
 :./eagle.fun
   fly
+``
 
 Built-in Availability
 
