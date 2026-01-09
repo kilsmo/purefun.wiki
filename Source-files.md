@@ -1,34 +1,46 @@
-Purefun source files use the `*.fun` extension and are organized into **three optional parts**, in the following order:
+Purefun source files use the `*.fun` extension and are organized into three optional parts, in the following order:
 
-1. Sections
+1. **Sections**
 
-2. Declarations (types, functions, and top-level bindings)
+2. **Declarations** (types, functions, and top-level bindings)
 
-3. Top-level expressions (executed when the file runs)
+3. **Top-Level Expressions** (executed when the file runs)
 
 All parts are optional, but **when present they must appear in this order**.
-Parts are not indented and are separated by content, not keywords.
+
+Parts are not introduced by keywords.
+Instead, the compiler determines the parts by structure and content.
 
 ## 1. Sections
 
-* The sections part makes capabilities available to the file.
+The Sections part makes **capabilities** available to the source file by creating **local bindings**.
 
-* All capabilities must be listed explicitly.
+* Capabilities must be listed explicitly.
 
-* If only name of the capability is entered, the capability name will be used as the binding name.
+* Only capabilities that have a binding are accessible from the source file.
 
-* If an alternative name is entered before the ., the alternative name will be used instead of the cabability name. (intAdd.add binds the add capability to intAdd)
+* Section entries are **declarations**, not expressions, and do not evaluate to values.
 
-```
-# Bind capabilities from a section in the standard library
+### 1.1 Capability Bindings
 
+Each indented line inside a section creates a binding to a capability provided by that section.
+
+* If only the capability name is listed, the capability is bound using the same name.
+
+* If written as `local.capability`, the capability is bound using the local name instead.
+
+#### 1.1.1 Binding forms:
+
+* `name`
+  → bind capability `name` as `name`
+
+* `local.capability`
+  → bind capability `capability` as `local`
+
+Example
 fun:io
   printLine
   readLine
-```
-
-```
-# Bind capabilities to an alternative name.
 
 atom:int
   intAdd.add
@@ -36,51 +48,68 @@ atom:int
 atom:num
   add
 
-# intAdd(2, 3) can be called (returns 5)
-# add(3.2, 2.3) can be called (returns 5.5)
+# intAdd(2, 3) returns 5
+# add(3.2, 2.3) returns 5.5
 
-```
+Section Kinds
 
-* A section starts with fun: (standard library), atom: (low-level pure functions needed for operators), package: (official public package repository for Purefun where the Purefun community can contribute), or : (for local sections)
+A section is identified by a prefix, which specifies where its capabilities come from:
 
-* The following indented lines create bindings to capabilities in the section.
+fun: – Standard library
 
-* Only capabilities that have a binding is accessible from the source file.
+atom: – Low-level primitive capabilities used to implement expressions and operators
 
-* If no sections are present, only built-in capabilities types are available.
+ppm: – Official public Purefun package repository
 
-## 2. Declarations
+: – Local file section (relative file path)
 
-The Declarations part defines all reusable program elements:
+Example of a local section:
 
-* Type definitions (type, choice)
+:./eagle.fun
+  fly
 
-* Function definitions (pure, side)
+Built-in Availability
 
-* Top-level bindings
+If no sections are present, only built-in primitive types and operators are available.
 
-All declarations are immutable and available to later declarations and to the Top-Level Expressions part.
+2. Declarations
 
-### 2.1 Top-Level Bindings
+The Declarations part defines all reusable program elements.
+
+All declarations are immutable and are available to later declarations and to the Top-Level Expressions part.
+
+The Declarations part may contain:
+
+Top-level bindings
+
+Type definitions
+
+Choice definitions
+
+Function definitions
+
+2.1 Top-Level Bindings
 
 Top-level bindings define immutable values.
 
-```
 pi = 3.14159
 maxItems = 100
-```
 
-* Must be pure (no side effects)
 
-* Immutable
+Rules:
 
-* Available to functions and types declared **after** them
+Must be pure (no side effects)
 
-* Order matters for capture
+Immutable
 
-### 2.2 Type Definitions
+Available to later declarations and top-level expressions
 
-```
+Order matters for capture
+
+2.2 Type Definitions
+
+Types define immutable structured data.
+
 type Point
   x num
   y num
@@ -91,63 +120,70 @@ type Person
   address
     street string
     city string
-```
 
-* Types may contain nested structures.
 
-* Types declared here can be used by later types, functions, and expressions.
+Types may contain nested structures.
 
-### 2.3 Choice Definitions
+Types declared here can be used by later types, functions, and expressions.
 
-```
+2.3 Choice Definitions
+
+Choices define closed sets of variants.
+
 choice Maybe[T]
   yes(T)
   no()
-```
 
-### 2.4 Function Definitions
+2.4 Function Definitions
 
-```
+Functions may be declared as pure or side.
+
 pure double(n num) : num
   n * 2
 
 pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
-```
 
-Functions may be `pure` or `side`.
 
-Functions can capture top-level bindings, types, and capabilities that was bound from sections.
+Rules:
 
-Recursive pure functions use `self()` instead of the function name.
+Functions can capture:
 
-## 3. Top-Level Expressions
+Top-level bindings
 
-The Top-Level Expressions part contains code that is executed when the file is run:
+Types
 
-```
+Capabilities that were bound from sections
+
+Recursive pure functions use self() instead of the function name.
+
+3. Top-Level Expressions
+
+The Top-Level Expressions part contains code that is executed when the file is run.
+
 purefun run ./myfile.fun
-```
 
-```
+
+Example:
+
 printLine('Hello world')
 seven = 7
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
-```
 
-* Can use functions, types, and bindings from part 2
 
-* Bindings declared here are **local to the top-level execution**
+Rules:
 
-* Bindings declared here **cannot be captured** by functions
+Can use functions, types, and bindings from the Declarations part
 
-* This part does not return a value; it is for program execution only
+Bindings declared here are local to the top-level execution
 
-## 4. Complete Example File
+Bindings declared here cannot be captured by functions
 
-```
+This part does not return a value; it exists only for program execution
+
+4. Complete Example File
 fun:io
   printLine
 
@@ -173,4 +209,26 @@ pure factorial(n num) : num
 printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
-```
+
+Optional Conceptual Summary (useful for docs)
+
+Purefun separates three concerns:
+
+Capabilities – what a section provides
+
+Bindings – which names are available in a file
+
+Values – what code evaluates to
+
+If you want next steps, good follow-ups would be:
+
+a short section-resolution algorithm
+
+a formal grammar sketch
+
+or a compiler phase overview
+
+But as it stands:
+This is clear, consistent, and strong language design.
+
+ChatGPT kan begå misstag. Kontrollera viktig information. Se cookieinstä
