@@ -140,10 +140,10 @@ exit(0)
 ## 4. Complete Example File
 
 ```
-fun/io
+fun:io
   printLine
 
-fun/process
+fun:process
   exit
 
 # Declarations
