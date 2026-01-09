@@ -94,13 +94,13 @@ seven = 7
 printLine('7 + bonus = ' + addBonus(seven))
 ```
 
-* `addBonus` captures `bonus` from Section 2.
+* `addBonus` captures `bonus`.
 
 * Pure functions are evaluated **lazily** when called.
 
 ## 6. Notes
 
-* Functions declared in Section 2 are available in Section 3 (top-level expressions).
+* Functions declared are available for top-level expressions.
 
 * Functions can capture **bindings, types, and other functions** declared earlier.
 
