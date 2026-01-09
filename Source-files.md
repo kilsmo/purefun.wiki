@@ -1,4 +1,4 @@
-Purefun source files use the `*.fun` extension and are organized into **three optional sections**, in the following order:
+Purefun source files use the `*.fun` extension and are organized into **three optional parts**, in the following order:
 
 1. Imports
 
@@ -6,49 +6,60 @@ Purefun source files use the `*.fun` extension and are organized into **three op
 
 3. Top-level expressions (executed when the file runs)
 
-All sections are optional, but **when present they must appear in this order**.
-Sections are not indented and are separated by content, not keywords.
+All parts are optional, but **when present they must appear in this order**.
+Parts are not indented and are separated by content, not keywords.
 
-## 1. Imports
+## 1. Sections
 
-The Imports section makes external functions and types available to the file.
-All imports must be listed explicitly.
+* The sections part makes capabilities available to the file.
 
+* All capabilities must be listed explicitly.
+
+* If only name of the capability is entered, the capability name will be used as the binding name.
+
+* If an alternative name is entered before the ., the alternative name will be used instead of the cabability name. (intAdd.add binds the add capability to intAdd)O
 
 ```
-# Import functions from the standard library
+# Bind capabilities from a section in the standard library
 
-'fun/io'
+fun:io
   printLine
   readLine
 ```
 
 ```
-# Import from a local file
-'./pures.fun'
-  double
-  triple
+# Bind capabilities to an alternative name.
+
+atom:int
+  intAdd.add
+
+atom:num
+  add
+
+# intAdd(2 + 3) can be called
+# add(3.2 + 2.3) can be called
+
 ```
 
-* Each import starts with a path string.
+* A section starts with fun: (standard library), atom: (low-level pure functions needed for operators), package: (official public package repository for Purefun where the Purefun community can contribute), or : (for local sections)
 
-* The following indented lines list the imported names.
+* The following indented lines create bindings to capabilities in the section.
 
-* Only the listed names are imported.
+* Only capabilities that have a binding is accessible from the source file.
 
-* If no Imports section is present, only built-in functions and types are available.
+* If no sections are present, only built-in capabilities types are available.
 
 ## 2. Declarations
 
-The Declarations section defines all reusable program elements:
+The Declarations part defines all reusable program elements:
 
-* Type definitions
+* Type definitions (type, choice)
 
-* Function definitions
+* Function definitions (pure, side)
 
 * Top-level bindings
 
-All declarations are immutable and available to later declarations and to the Top-Level Expressions section.
+All declarations are immutable and available to later declarations and to the Top-Level Expressions part.
 
 ### 2.1 Top-Level Bindings
 
@@ -99,13 +110,13 @@ pure factorial(n num) : num
 
 Functions may be `pure` or `side`.
 
-Functions can capture top-level bindings, types, and functions declared earlier in Section 2.
+Functions can capture top-level bindings, types, and capabilities that was bound from sections.
 
 Recursive pure functions use `self()` instead of the function name.
 
 ## 3. Top-Level Expressions
 
-The Top-Level Expressions section contains code that is executed when the file is run:
+The Top-Level Expressions part contains code that is executed when the file is run:
 
 ```
 purefun run ./myfile.fun
@@ -118,21 +129,21 @@ printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
 ```
 
-* Can use functions, types, and bindings from Section 2
+* Can use functions, types, and bindings from part 2
 
 * Bindings declared here are **local to the top-level execution**
 
 * Bindings declared here **cannot be captured** by functions
 
-* This section does not return a value; it is for program execution only
+* This part does not return a value; it is for program execution only
 
 ## 4. Complete Example File
 
 ```
-'fun/io'
+fun/io
   printLine
 
-'fun/process'
+fun/process
   exit
 
 # Declarations
@@ -154,4 +165,4 @@ pure factorial(n num) : num
 printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
-```
+'```
