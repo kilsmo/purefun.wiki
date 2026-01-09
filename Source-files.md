@@ -17,7 +17,7 @@ Parts are not indented and are separated by content, not keywords.
 
 * If only name of the capability is entered, the capability name will be used as the binding name.
 
-* If an alternative name is entered before the ., the alternative name will be used instead of the cabability name. (intAdd.add binds the add capability to intAdd)O
+* If an alternative name is entered before the ., the alternative name will be used instead of the cabability name. (intAdd.add binds the add capability to intAdd)
 
 ```
 # Bind capabilities from a section in the standard library
