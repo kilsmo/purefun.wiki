@@ -1,4 +1,4 @@
-In Purefun, functions are declared in the Declarations section (Section 2). Functions can be pure or side, depending on their behavior.
+In Purefun, functions are declared after sections, and before top-level expressions. Functions can be pure or side, depending on their behavior.
 
 ## 1. Syntax
 
