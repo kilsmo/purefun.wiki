@@ -52,6 +52,7 @@ atom:num
 
 # intAdd(2, 3) returns 5
 # add(3.2, 2.3) returns 5.5
+```
 
 ### 1.2 Section Kinds
 
