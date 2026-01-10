@@ -60,7 +60,7 @@ A section is identified by a **prefix**, which specifies where its capabilities 
 
 * `fun:`: – Standard library
 
-* `atom:`: – Low-level primitive capabilities used to implement expressions and operators, as well as implementing side-effects
+* `atom:`: – Low-level primitive capabilities used to implement expressions and operators, or implementing side-effects
 
 * `ppm:`: – Official public Purefun package repository
 
