@@ -4,10 +4,10 @@ In Purefun, functions are declared after sections, and before top-level expressi
 
 ```
 pure functionName(params...) : returnType
-  `#` body
+  # body
 
 side functionName(params...) : returnType
-  `#` body with side effects
+  # body with side effects
 ```
 
 * `pure` → function has **no side effects**.
