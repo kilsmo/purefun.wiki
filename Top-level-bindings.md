@@ -101,7 +101,10 @@ pure addBonus(n num) : num
 
 Usage:
 
-addBonus(10)   # returns 15
+# returns 15
+```
+addBonus(10)
+```
 
 The function forms a closure over the top-level binding `bonus`.
 
