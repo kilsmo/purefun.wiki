@@ -30,10 +30,10 @@ The guiding principle:
 
 Every named function must declare parameter types and a return type.
 
-`
+```
 pure sum(a int, b int): int
   a + b
-`
+```
 
 **Side functions**
 
