@@ -2,11 +2,11 @@ Comments are used to document and explain Purefun code. They are **line-based, i
 
 ## 1. Comment Syntax
 
-A comment starts with #.
+A comment starts with `#`.
 
 Rules:
 
-* `#` must be the first character on the line
+* `#` must be the **first character on the line**
 
 * The comment continues until the end of the line
 
