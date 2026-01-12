@@ -239,7 +239,7 @@ pure factorial(n num) : num
   n <= 1 -> 1
   _ -> n * self(n - 1)
 
-`# Top-Level Expressions
+# Top-Level Expressions
 
 ```
 printLine('Hello world')
