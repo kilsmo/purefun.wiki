@@ -101,8 +101,8 @@ pure addBonus(n num) : num
 
 Usage:
 
-# returns 15
 ```
+# returns 15
 addBonus(10)
 ```
 
