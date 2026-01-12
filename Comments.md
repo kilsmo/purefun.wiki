@@ -8,7 +8,7 @@ Example:
 
 ## 2. Placement
 
-Comments may only appear at the start of a line and continues to the end of the line.
+Comments may only appear with the same indentation as the line below it, and continues to then end of the line.
 
 Example:
 
@@ -17,11 +17,21 @@ Example:
 x = 10
 ```
 
+Example:
+
 ```
 # Multiply by 2.
 pure double(n num) : num
   n * 2
 ```
+
+```
+# Indented comment inside function.
+pure double(n num) : num
+  # This comment is indented.
+  n * 2
+```
+
 
 ## 3. Notes
 
