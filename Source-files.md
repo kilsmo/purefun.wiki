@@ -78,8 +78,10 @@ ppm: – Official public Purefun package repository
 
 Local section example
 
+```
 :./eagle.fun
   fly
+```
 
 1.3 Built-in Availability
 
