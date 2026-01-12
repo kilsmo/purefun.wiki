@@ -66,8 +66,9 @@ pure f(x int, y int) : int
 Invalid:
 
 ```
+# Error: int + num requires explicit intent
 pure f(x int) : num
-  x + 1.0   # Error: int + num requires explicit intent
+  x + 1.0
 ```
 
 If programmers want mixed arithmetic, they must convert explicitly:
@@ -140,7 +141,8 @@ Purefun uses pure mathematical division:
 Example:
 
 ```
-1 / 2   # num = 0.5
+# num = 0.5
+1 / 2
 ```
 
 ### 3.3 Remainder `%`
@@ -148,13 +150,15 @@ Example:
 Valid only for integers:
 
 ```
-5 % 2  # 1
+# 1
+5 % 2
 ```
 
 ### 3.4 int division '//'
 
 ```
-5 // 2  # 2
+# 2
+5 // 2
 ```
 
 ## 4. Comparison Operators
@@ -176,14 +180,18 @@ All comparison operators are pure and work for both numeric types, but never mix
 Valid:
 
 ```
-1 < 2        # true
-1.5 == 1.5   # true
+#true
+1 < 2
+
+#true
+1.5 == 1.5
 ```
 
 Invalid:
 
 ```
-1 == 1.0     # Error (mixed int/num)
+# Error (mixed int/num)
+1 == 1.0
 ```
 
 ## 5. Overflow & Precision Rules
@@ -220,7 +228,8 @@ These are errors:
 
 ```
 pure f(x num) : int
-  x * 2        # Error: num → int implicit conversion not allowed
+  # Error: num → int implicit conversion not allowed
+  x * 2
 ```
 
 ## 6. Division by Zero
@@ -230,8 +239,11 @@ Purefun chooses **mathematical predictability** over silent failure.
 `int` **remainder or division by zero**
 
 ```
-5 % 0   # runtime error
-5 // 0 # runtime error
+# runtime error
+5 % 0
+
+# runtime error
+5 // 0
 
 # num division by zero
 1.0 / 0.0
