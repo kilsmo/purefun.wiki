@@ -1,4 +1,4 @@
-In Purefun, functions are declared after sections, and before top-level expressions. Functions can be pure or side, depending on their behavior.
+In Purefun, functions are declared **after Sections** and **before Top-Level Expressions**. Functions are immutable, first-class values and are classified as either **pure** or **side**, depending on whether they may perform side effects.
 
 ## 1. Syntax
 
@@ -10,16 +10,24 @@ side functionName(params...) : returnType
   # body with side effects
 ```
 
-* `pure` → function has **no side effects**.
+Keywords:
 
-* `side` → function **may perform I/O or other side effects**.
+* `pure` → the function has **no side effects**.
 
-* Indentation defines the function body; braces are not used.
+* `side` → the function **may perform I/O or other side effects**.
+
+Rules:
+
+* Indentation defines the function body; braces are not used
+
+* The function body consists of one or more expressions
 
 * Zero-parameter functions still require parentheses:
 
+Example:
+
 ```
-pure sayHello() : void
+side sayHello()
   printLine('Hello')
 ```
 
@@ -30,11 +38,13 @@ pure double(n num) : num
   n * 2
 ```                                                                        
 
-* Parameters are declared as `name` type.
+* Parameters are declared as `name type`.
 
-* Return type follows the `:`.
+* The return type follows the `:`.
 
-* The **last expression in the body is automatically returned**; no `return` keyword is needed.
+* The **last expression in the body is automatically returned**
+
+  * no `return` keyword is needed.
 
 * Multiple parameters are supported:
 
