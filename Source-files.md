@@ -241,7 +241,6 @@ pure factorial(n num) : num
 
 # Top-Level Expressions
 
-```
 printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
