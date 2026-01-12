@@ -1,6 +1,6 @@
 ## 1. Comments
 
-A comment starts with `#` and continues to the end of the line.
+A comment starts with `#`, `#` is always the first character on the line, and the comment continues to the end of the line.
 
 Example:
 
@@ -8,25 +8,22 @@ Example:
 
 ## 2. Placement
 
-Comments may appear anywhere in a source file, including:
-
-* Inside definitions
-
-* After expressions
-
-* On the same line as code
+Comments may only appear at the start of a line and continues to the end of the line.
 
 Example:
 
-```x = 10 # assign value```
+```
+# assign value
+x = 10
+```
 
+```
+# Multiply by 2.
 pure double(n num) : num
-  n * 2 # multiply by two
+  n * 2
+```
 
 ## 3. Notes
 
 * Comments have no effect on evaluation or purity.
-
-* Comments may appear in both pure and side functions.
-
-* Everything after `#` on a line is ignored by the compiler.
+* Comment lines are ignored by the compiler.
