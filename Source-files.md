@@ -72,7 +72,7 @@ A section is identified by a prefix, which specifies where its capabilities come
 
 `atom:` – Low-level primitive capabilities used to implement expressions, operators, or side effects
 
-ppm: – Official public Purefun package repository
+`ppm:` – Official public Purefun package repository
 
 : – Local file section (relative file path)
 
@@ -83,6 +83,103 @@ Local section example
   fly
 ```
 
-1.3 Built-in Availability
+### 1.3 Built-in Availability
 
-If no sections are present, only built-in primitive types and operators are available.
+If no sections are present, only **built-in primitive types and operators** are available.
+
+## 2. Declarations
+
+The Declarations part defines all reusable program elements. All declarations are **immutable** and are available to later declarations and to the Top-Level Expressions part. The Declarations part may contain:
+
+* ** Top-level bindings
+* Type definitions
+* Choice definitions
+* Function definitions 
+
+### 2.1 Top-Level Bindings Top-level bindings define immutable values.
+
+pi = 3.14159
+maxItems = 100
+Rules: * Must be pure (no side effects) * Immutable * Available to later declarations and top-level expressions * Order matters for capture ### 2.2 Type Definitions Types define immutable structured data.
+```
+type Point
+  x num
+  y num
+```
+```
+type Person
+  name string
+  age int
+  address
+    street string
+    city string
+```
+
+* Types may contain nested structures.
+
+* Types declared here can be used by later types, functions, and expressions. ### 2.3 Choice Definitions Choices define closed sets of variants.
+
+```
+choice Maybe[T]
+  yes(T)
+  no()
+````
+
+### 2.4 Function Definitions Functions may be declared as pure or side.
+
+```
+pure double(n num) : num
+  n * 2
+
+pure factorial(n num) : num
+  n <= 1 -> 1
+  _ -> n * self(n - 1)
+```
+
+Rules:
+
+* Functions can capture:
+* Top-level bindings * Types * Capabilities that were bound from sections
+* Recursive pure functions use self() instead of the function name. ## 3. Top-Level Expressions The Top-Level Expressions part contains code that is executed when the file is run.
+```
+purefun run ./myfile.fun
+```
+
+Example:
+
+```
+printLine('Hello world')
+seven = 7
+printLine('double ' + seven + ' is ' + double(seven))
+exit(0)
+```
+
+Rules:
+
+* Can use functions, types, and bindings from the Declarations part
+* Bindings declared here are **local to the top-level execution** * Bindings declared here **cannot be captured** by functions * This part does not return a value; it exists only for program execution ## 4. Complete Example File
+fun:io
+  printLine
+
+fun:process
+  exit
+
+# Declarations
+pi = 3.14159
+seven = 7
+
+type Point
+  x num
+  y num
+
+pure double(n num) : num
+  n * 2
+
+pure factorial(n num) : num
+  n <= 1 -> 1
+  _ -> n * self(n - 1)
+
+# Top-Level Expressions
+printLine('Hello world')
+printLine('double ' + seven + ' is ' + double(seven))
+exit(0)
