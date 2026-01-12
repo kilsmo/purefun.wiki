@@ -28,7 +28,8 @@ x > 5
 pure double(n num) : num
   n * 2
 
-double(10)   # returns 20
+# returns 20
+double(10)
 ```
 
 * **Bindings** — names bound to values
@@ -67,7 +68,8 @@ color
 * **Anonymous functions** are expressions themselves and can be used wherever a value is expected.
 
 ```
-applyTwice((x num) : num x + 1, 5)   # returns 7
+# returns 7
+applyTwice((x num) : num x + 1, 5)
 ```
 
 ## 3. Notes
