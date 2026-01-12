@@ -126,7 +126,9 @@ pure makeMultiplier(k num) : (num) : num
 
 ```
 double = makeMultiplier(2)
-double(10)   # returns 20
+
+# returns 20
+double(10)
 ```
 
 Anonymous functions automatically **close over values in scope**, forming immutable closures.
@@ -146,12 +148,13 @@ pure applyNTimes(f (num) : num, x num, n num) : num
 **Usage with an Anonymous Function**
 
 ```
+# returns 6
 applyNTimes(
   (x num) : num
     x + 2,
   0,
   3
-)   # returns 6
+)
 ```
 
 All functions involved remain pure and referentially transparent.
