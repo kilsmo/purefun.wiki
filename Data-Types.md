@@ -1,9 +1,14 @@
-Purefun types are lightweight, immutable data records.
-They allow you to group values under named fields and create structured data. All types are immutable by default.
+# Datatypes
 
-## 1. Type Declaration
+Purefun types are **lightweight, immutable data records**. They are used to group values under named fields and to model structured data.
 
-Types are declared using the type keyword:
+All types and all of their fields are **immutable by default**.
+
+---
+
+## 1. Type Declarations
+
+Types are declared using the `type` keyword:
 
 ```
 type Point
@@ -11,15 +16,19 @@ type Point
   y int
 ```
 
-* Point has two fields: `x` and `y`, both of type `int`.
+Properties:
 
-* Fields are **immutable** once a value is assigned.
+* `Point` has two fields: `x` and `y`, both of type `int`
+* Fields are **immutable** once a value is assigned
+* Type fields may only contain **pure values**
 
-* Types can only contain other **pure expressions** as fields.
+Types define *structure only*; they do not contain behavior.
+
+---
 
 ## 2. Nested Structures
 
-Types can contain nested structures:
+Types may contain **nested structures**, defined inline:
 
 ```
 type Person
@@ -30,17 +39,27 @@ type Person
     city string
 ```
 
-* `address` is a nested structure inside `Person`.
+Notes:
 
-* Nested types are defined **inline** for readability.
+* `address` is a nested structure within `Person`
+* Nested structures do not introduce named types
+* Each nesting level is fully typed and immutable
 
-* Each level of nesting is **immutable** and fully typed.
+Nested structures improve locality and readability for grouped data.
+
+---
 
 ## 3. Construction
 
-Types can be instantiated using **named arguments** (recommended) or **positional arguments** (allowed but less safe).
+Values of a type are created by calling the type name as a constructor.
 
-Named Arguments (Recommended)
+Purefun supports two construction styles:
+
+* **Named arguments** (recommended)
+* **Positional arguments** (allowed, but less safe)
+
+### Named Argument Construction (Recommended)
+
 ```
 john = Person(
   name: 'John',
@@ -49,60 +68,85 @@ john = Person(
 )
 ```
 
-* Field names match the type declaration.
+Advantages:
 
-* Improves readability and safety.
+* Field names must match the type declaration
+* Order-independent
+* Clear and robust to future changes
+* Works naturally with nested structures
 
-* Works naturally with nested structures.
+### Positional Argument Construction
 
-Positional Arguments (Allowed)
 ```
 john = Person('John', 42, ('Main St', 'Bigtown'))
 ```
 
-Fields are assigned in the order they are declared.
+Rules:
 
-Less readable and more error-prone if the type changes.
+* Fields are assigned in declaration order
+* Less readable
+* More error-prone if the type definition changes
+
+---
 
 ## 4. Accessing Fields
 
-Fields are accessed using dot notation:
+Fields are accessed using **dot notation**:
 
 ```
-john.name`           # 'John'
+john.name           # 'John'
 john.address.city   # 'Bigtown'
 ```
 
-* Nested fields are accessed by chaining dots.
+Rules:
 
-* Accessing a field does not create a copy; all values remain immutable.
+* Nested fields are accessed by chaining dots
+* Field access never mutates data
+* No copies are created; values remain immutable
+
+---
 
 ## 5. Immutable Updates
 
-Since types are immutable, updating a field produces a new instance:
+Because types are immutable, updating a field creates a **new instance**.
 
 ```
 john2 = john(address: (street: 'New St'))
 ```
 
-`john` remains unchanged.
+* `john` remains unchanged
+* `john2` is a new value with the updated field
 
-`john2` is a new instance with the updated street.
-
-You can update nested structures using named arguments at the appropriate level:
+Nested updates use named arguments at the appropriate level:
 
 ```
 john3 = john(address: (street: 'New St', city: 'Smalltown'))
 ```
 
-## 6. Notes
+Only the specified fields are replaced; all other fields are preserved.
 
-**Immutability**: All fields cannot be modified after creation.
+---
 
-**Lightweight**: Types are intended for simple structured data.
+## 6. Semantics and Notes
 
-**Lexical scope and closures**: Types can be captured in closures or higher-order functions.
+* **Immutability**: Fields cannot be modified after creation
+* **Lightweight**: Types are intended for simple structured data
+* **Pure values**: Type instances contain no behavior or side effects
+* **Lexical scope**: Type values can be captured by functions and closures
 
-**Future extensions**: Purefun may eventually support tuples, enums, generics, and other type categories.
+### Best Practices
 
-**Best practice**: Prefer named argument construction and immutable updates for clarity and safety.
+* Prefer **named argument construction**
+* Prefer **immutable updates** over reconstruction
+* Use nested structures for logically grouped data
+
+### Future Extensions
+
+Purefun may later introduce additional type categories, such as:
+
+* Tuples
+* Enums / sum types
+* Generics
+* Additional structural type forms
+
+These are not part of the current language definition.
