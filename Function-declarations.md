@@ -40,22 +40,34 @@ pure double(n num) : num
 
 * Parameters are declared as `name type`.
 
-* The return type follows the `:`.
+* The return type follows `:`.
 
 * The **last expression in the body is automatically returned**
 
-  * no `return` keyword is needed.
+* no `return` keyword is needed.
 
-* Multiple parameters are supported:
+Multiple parameters are supported:
 
 ```
 pure add(a num, b num) : num
   a + b
 ```
 
-## 3. Using bindings
+## 3. Capturing Bindings and Functions
 
-Functions can capture bindings, types, or other functions declared earlier:
+Functions may capture values that are **lexically available** at the point of declaration.
+
+They can capture:
+
+* Top-level bindings
+
+* Types
+
+* Other functions
+
+* Capabilities bound from sections
+
+Example
 
 ```
 pi = 3.14159
@@ -65,16 +77,18 @@ pure circleArea(r num) : num
   pi * r * r
 
 pure doubleValue(n num) : num
-  n * factor
+  n * factorA function may only capture declarations that appear before it in the source file.
 ```
 
-* `circleArea` captures `pi`.
+* `circleArea` captures `pi`
 
-* `doubleValue` captures `factor`.
+* `doubleValue` captures `factor`
 
-* **Order matters**: a function can only capture bindings declared before it.
+**Order Matters**
 
-Functions can also capture other functions:
+A function may only capture declarations that appear **before** it in the source file.
+
+Capturing other functions:
 
 ```
 pure square(x num) : num
@@ -84,15 +98,33 @@ pure doubleSquare(y num) : num
   square(y) * 2
 ```
 
-## 4. Recursive Functions
+4. Recursive Functions
 
-* **Pure functions** can be recursive using `self()` instead of the function name.
+Rules:
 
-* **Side functions** cannot be recursive.
+* **Pure functions** may be recursive
 
-* The compiler may optimize recursion, including using tail recursion.
+* Recursive pure functions use `self(...)` instead of the function name
 
-## 5. Example: Combined with Bindings
+* **Side functions cannot be recursive**
+
+Example:
+
+```
+pure factorial(n num) : num
+  n <= 1 -> 1
+  _ -> n * self(n - 1)
+```
+
+Notes:
+
+* The compiler may optimize recursion, including tail-call optimization
+
+## 5. nteraction with Top-Level Expressions
+
+Functions declared in the Declarations part are available to Top-Level Expressions.
+
+Example:
 
 ```
 bonus = 5
@@ -104,18 +136,40 @@ seven = 7
 printLine('7 + bonus = ' + addBonus(seven))
 ```
 
-* `addBonus` captures `bonus`.
+* `addBonus` captures `bonus`
 
-* Pure functions are evaluated **lazily** when called.
+* Bindings declared in Top-Level Expressions **cannot** be captured by functions
 
-## 6. Notes
+## 6. Evaluation and Semantics
 
-* Functions declared are available for top-level expressions.
+* All function values are **immutable**
 
-* Functions can capture **bindings, types, and other functions** declared earlier.
+* Functions are **first-class values**:
 
-* **All function values are immutable**.
+  * They can be passed as parameters
 
-* **Pure functions** are evaluated lazily; **side functions** are executed immediately when called.
+  * Returned from other functions
 
-* Functions are **first-class values**: they can be passed as parameters, returned from other functions, or stored in bindings.
+  * Stored in bindings
+
+Evaluation rules:
+
+* **Pure functions** are evaluated lazily when called
+
+* **Side functions** are executed immediately when called
+
+## 7. Summary of Rules
+
+* Functions must be declared after Sections
+
+* Functions must be declared before Top-Level Expressions
+
+* Capture is lexical and order-dependent
+
+* Pure functions may be recursive using self(...)
+
+* Side functions may not be recursive
+
+* Indentation defines the function body
+
+* The final expression is the return value
