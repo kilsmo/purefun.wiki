@@ -33,7 +33,9 @@ Example:
 
 ```
 text = 'Hi'
-text[0] = 'X'   # Error
+
+# Error
+text[0] = 'X'
 ```
 
 Immutability makes string operations safe, predictable, and easy to reason about.
@@ -59,8 +61,11 @@ All string operations are **pure**.
 Strings support zero-based indexing:
 
 ```
-first = greeting[0]   # 'H'
-last  = greeting[4]   # 'o'
+# 'H'
+first = greeting[0]
+
+# 'o'
+last  = greeting[4]
 ```
 
 Rules:
@@ -78,7 +83,8 @@ Negative indices are **not supported**.
 The length of a string is obtained using the standard `length` function:
 
 ```
-len = length('hello')   # 5
+# 5
+len = length('hello')
 ```
 
 `length` always returns a number.
@@ -96,8 +102,11 @@ Substring operations are performed using standard library functions:
 Example:
 
 ```
-start = take(2, 'hello')   # 'he'
-rest  = drop(2, 'hello')   # 'llo'
+# 'he'
+start = take(2, 'hello')
+
+# 'llo'
+rest  = drop(2, 'hello')
 ```
 
 All substring functions are **pure** and produce new strings.
@@ -109,13 +118,15 @@ All substring functions are **pure** and produce new strings.
 Strings can be converted to lists of characters:
 
 ```
-chars = toList('abc')   # List<char>('a', 'b', 'c')
+# List<char>('a', 'b', 'c')
+chars = toList('abc')
 ```
 
 And reconstructed from lists:
 
 ```
-str = fromList(List<char>('a', 'b', 'c'))   # 'abc'
+# 'abc'
+str = fromList(List<char>('a', 'b', 'c'))
 ```
 
 Notes:
@@ -131,9 +142,14 @@ Notes:
 Strings support standard comparison operators:
 
 ```
-'a' < 'b'             # true
-'hello' == 'hello'    # true
-'abc' != 'def'        # true
+# true
+'a' < 'b'
+
+#true
+'hello' == 'hello'
+
+#true
+'abc' != 'def'
 ```
 
 Comparison is `lexicographical`, based on character ordering.
