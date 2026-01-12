@@ -207,7 +207,17 @@ exit(0)
 Rules:
 
 * Can use functions, types, and bindings from the Declarations part
-* Bindings declared here are **local to the top-level execution** * Bindings declared here **cannot be captured** by functions * This part does not return a value; it exists only for program execution ## 4. Complete Example File
+
+* Bindings declared here are **local to the top-level execution**
+
+* Bindings declared here **cannot be captured** by functions
+
+* This part does not return a value; it exists only for program execution
+
+
+## 4. Complete Example File
+
+```
 fun:io
   printLine
 
@@ -230,6 +240,9 @@ pure factorial(n num) : num
   _ -> n * self(n - 1)
 
 # Top-Level Expressions
+
+```
 printLine('Hello world')
 printLine('double ' + seven + ' is ' + double(seven))
 exit(0)
+```
