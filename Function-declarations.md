@@ -120,7 +120,7 @@ Notes:
 
 * The compiler may optimize recursion, including tail-call optimization
 
-## 5. nteraction with Top-Level Expressions
+## 5. Interaction with Top-Level Expressions
 
 Functions declared in the Declarations part are available to Top-Level Expressions.
 
