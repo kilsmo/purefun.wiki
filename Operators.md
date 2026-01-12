@@ -5,7 +5,8 @@ Purefun uses a familiar set of C-style operators, but with one major difference:
 Example:
 
 ```
-x = 10   # binding, not mutation
+# binding, not mutation
+x = 10
 ```
 
 ## 1. Arithmetic operators
@@ -32,7 +33,8 @@ x = 10   # binding, not mutation
 
 ## 4. Binding
 
-'=' # Binds a name to an immutable value; lowest precedence
+# Binds a name to an immutable value; lowest precedence
+'='
 
 ## 5. Binding Operator
 
@@ -72,7 +74,8 @@ No reassignment operators exist:
 Example:
 
 ```
-x = 1 + 2 * 3   # x = 7
+# x = 7
+x = 1 + 2 * 3
 ```
 
 ## 7. Associativity
@@ -84,11 +87,13 @@ Binding operator (`=`): **non-associative**
 Examples:
 
 ```
-a = b = 3   # Error: binding is not associative
+# Error: binding is not associative
+a = b = 3   
 ```
 
 ```
-1 - 2 - 3   # (1 - 2) - 3
+# (1 - 2) - 3
+1 - 2 - 3   
 ```
 
 ## 8. User-Defined Operators
