@@ -25,7 +25,8 @@ pure applyTwice(f (num) : num, x num) : num
 pure inc(n num) : num
   n + 1
 
-applyTwice(inc, 5)   # returns 7
+# returns 7
+applyTwice(inc, 5)
 ```
 
 The parameter `f` is a function that:
@@ -79,11 +80,12 @@ There are **no exceptions** to these rules.
 **Usage with a Higher-Order Function**
 
 ```
+# returns 12
 applyTwice(
   (x num) : num
     x + 1,
   10
-)   # returns 12
+)
 ```
 
 Anonymous functions are expressions, not declarations, and may appear anywhere a value is expected.
@@ -106,7 +108,8 @@ pure factorial =
 **Usage**
 
 ```
-factorial(5)   # returns 120
+# returns 120
+factorial(5)
 ```
 
 Recursion does not affect purity.
