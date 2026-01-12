@@ -6,7 +6,7 @@ A comment starts with #.
 
 Rules:
 
-* # must be the first character on the line
+* `#` must be the first character on the line
 
 * The comment continues until the end of the line
 
