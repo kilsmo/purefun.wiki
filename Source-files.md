@@ -26,7 +26,7 @@ Key properties:
 
 Sections always appear at the top of the file.
 
-1.1 Capability Bindings
+### 1.1 Capability Bindings
 
 Each indented line inside a section binds a capability provided by that section.
 
@@ -59,23 +59,28 @@ atom:num
   add
 ```
 
-# intAdd(2, 3) returns 5
+```
+# intAdd(2, 3)` returns 5
 # add(3.2, 2.3) returns 5.5
-1.2 Section Kinds
+```
+
+### 1.2 Section Kinds
 
 A section is identified by a prefix, which specifies where its capabilities come from:
 
-fun: – Standard library
+`fun:` – Standard library
 
-atom: – Low-level primitive capabilities used to implement expressions, operators, or side effects
+`atom:` – Low-level primitive capabilities used to implement expressions, operators, or side effects
 
 ppm: – Official public Purefun package repository
 
 : – Local file section (relative file path)
 
 Local section example
+
 :./eagle.fun
   fly
+
 1.3 Built-in Availability
 
 If no sections are present, only built-in primitive types and operators are available.
