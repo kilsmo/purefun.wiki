@@ -1,7 +1,14 @@
-In Purefun, conditionals are expressions, meaning they always produce a value.
-You can use them wherever a value is expected — in bindings, function returns, or top-level expressions.
+# Conditionals and Match Expressions
 
-## 1. Basic Conditional Expression (Arrow Syntax)
+In Purefun, **conditionals are expressions**, meaning they always produce a value.
+
+They can be used wherever a value is expected: in bindings, as function results, or in top-level expressions.
+
+---
+
+## 1. Conditional Expressions (Arrow Syntax)
+
+The arrow form is the most compact way to express conditionals:
 
 ```
 age < 13 -> 'child'
@@ -9,13 +16,14 @@ age < 18 -> 'teenager'
 _ -> 'adult'
 ```
 
-Each line evaluates a condition (`age < 13`, `age < 18`).
+Rules:
 
-`_` acts as a **catch-all / default case**.
+* Each line consists of a **condition** and a **result expression**
+* Conditions are evaluated **top-down**
+* The first matching condition determines the result
+* `_` acts as a **catch-all / default case**
 
-The first matching condition determines the returned value.
-
-** Binding Example **
+### Binding Example
 
 ```
 category =
@@ -24,11 +32,13 @@ category =
   _ -> 'adult'
 ```
 
-`category` now holds the value corresponding to the first true condition.
+`category` is bound to the value produced by the first matching condition.
 
-## 2. Conditional Expression (Indented Syntax)
+---
 
-Purefun also supports indentation-based conditional expressions:
+## 2. Conditional Expressions (Indented Syntax)
+
+Purefun also supports an indentation-based form:
 
 ```
 age < 13
@@ -39,15 +49,19 @@ _
   'adult'
 ```
 
-* Each condition is followed by an **indented result expression**.
+Rules:
 
-* `_` is still the default.
+* Each condition is followed by an **indented result expression**
+* `_` remains the default case
+* Evaluation rules are identical to the arrow syntax
 
-This form is fully equivalent to the arrow syntax.
+The arrow and indented forms are **fully equivalent** and interchangeable.
+
+---
 
 ## 3. Match Expressions
 
-**Match expressions** branch on a value:
+Match expressions branch on a **single value**:
 
 ```
 color
@@ -56,15 +70,20 @@ color
   _ -> 'Unknown'
 ```
 
-* `color` is compared to each pattern.
+Rules:
 
-* `_` is the default if no patterns match.
+* The match value (`color`) is compared against each pattern
+* Patterns are tested **top-down**
+* The first matching pattern determines the result
+* `_` acts as the default if no patterns match
 
-* The match expression **returns the value** associated with the first matching pattern.
+A match expression always evaluates to a value.
+
+---
 
 ## 4. Usage in Functions and Bindings
 
-Conditionals and match expressions can appear **inside any expression context**:
+Conditionals and match expressions may appear in **any expression context**:
 
 ```
 pure ageCategory(age num) : string
@@ -73,14 +92,18 @@ pure ageCategory(age num) : string
   _ -> 'adult'
 ```
 
-* Evaluates to 'child', 'teenager', or 'adult' depending on `age`.
+* The function evaluates to `'child'`, `'teenager'`, or `'adult'`
+* Evaluation **stops at the first matching condition or pattern**
 
-Supports **short-circuit evaluation**: evaluation stops at the first matching condition.
+This provides natural short-circuit behavior.
 
-## 5. Notes
- 
-Conditionals are **pure expressions**, never performing side effects themselves.
+---
 
-Both arrow and indented forms are **interchangeable**, use whichever improves readability.
+## 5. Semantics and Notes
 
-Match expressions and conditionals integrate naturally into **bindings, functions, and closures**.
+* Conditional and match expressions are **pure**
+* They do not perform side effects themselves
+* All branches must produce compatible values
+* Both syntactic forms exist purely for readability
+
+Conditionals integrate naturally with **bindings, functions, closures, and higher-order expressions**, reinforcing Purefun’s expression-oriented design.
