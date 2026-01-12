@@ -66,7 +66,8 @@ doublePlusX =
 Calling:
 
 ```
-doublePlusX(5)   # -> 12
+# -> 12
+doublePlusX(5)
 ```
 
 The anonymous function captures `x` from the surrounding lexical scope.
@@ -120,8 +121,11 @@ Usage:
 ```
 checkAge = rangeChecker(0, 120)
 
-checkAge(25)   # -> true
-checkAge(500)  # -> false
+# -> true
+checkAge(25)
+
+# -> false
+checkAge(500)
 ```
 
 `checkAge` permanently captures `min` and `max`.
