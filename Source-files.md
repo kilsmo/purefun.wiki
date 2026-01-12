@@ -54,7 +54,6 @@ fun:io
 atom:int
   intAdd.add
 
-
 atom:num
   add
 ```
@@ -66,7 +65,7 @@ atom:num
 
 ### 1.2 Section Kinds
 
-A section is identified by a prefix, which specifies where its capabilities come from:
+A section is identified by a `prefix`, which specifies where its capabilities come from:
 
 `fun:` – Standard library
 
@@ -74,9 +73,9 @@ A section is identified by a prefix, which specifies where its capabilities come
 
 `ppm:` – Official public Purefun package repository
 
-: – Local file section (relative file path)
+`:` – Local file section (relative file path)
 
-Local section example
+**Local section example**
 
 ```
 :./eagle.fun
@@ -85,27 +84,59 @@ Local section example
 
 ### 1.3 Built-in Availability
 
-If no sections are present, only **built-in primitive types and operators** are available.
+If **no sections are present**, only **built-in primitive types and operators** are available.
 
 ## 2. Declarations
 
-The Declarations part defines all reusable program elements. All declarations are **immutable** and are available to later declarations and to the Top-Level Expressions part. The Declarations part may contain:
+The **Declarations** part defines all reusable program elements.
 
-* ** Top-level bindings
+Common properties:
+
+* All declarations are **immutable**
+
+* Declarations are available to later declarations
+
+* Declarations are available to Top-Level Expressions
+
+The Declarations part may contain:
+
+* Top-level bindings
+
 * Type definitions
+
 * Choice definitions
-* Function definitions 
 
-### 2.1 Top-Level Bindings Top-level bindings define immutable values.
+* Function definitions
 
+### 2.1 Top-Level Bindings
+
+Top-level bindings define immutable values.
+
+```
 pi = 3.14159
 maxItems = 100
-Rules: * Must be pure (no side effects) * Immutable * Available to later declarations and top-level expressions * Order matters for capture ### 2.2 Type Definitions Types define immutable structured data.
+```
+
+Rules:
+
+* Must be pure (no side effects)
+
+* Immutable
+
+* Available to later declarations and top-level expressions
+
+* Order matters for capture
+
+### 2.2 Type Definitions
+
+Types define immutable structured data.
+
 ```
 type Point
   x num
   y num
 ```
+
 ```
 type Person
   name string
@@ -115,9 +146,15 @@ type Person
     city string
 ```
 
+Notes
+
 * Types may contain nested structures.
 
-* Types declared here can be used by later types, functions, and expressions. ### 2.3 Choice Definitions Choices define closed sets of variants.
+* Types declared here can be used by later types, functions, and expressions.
+
+### 2.3 Choice Definitions
+
+Choices define **closed sets of variants** (sumtypes).
 
 ```
 choice Maybe[T]
@@ -125,7 +162,9 @@ choice Maybe[T]
   no()
 ````
 
-### 2.4 Function Definitions Functions may be declared as pure or side.
+### 2.4 Function Definitions
+
+Functions are declared as either `pure` or `side`.
 
 ```
 pure double(n num) : num
@@ -138,9 +177,20 @@ pure factorial(n num) : num
 
 Rules:
 
-* Functions can capture:
-* Top-level bindings * Types * Capabilities that were bound from sections
-* Recursive pure functions use self() instead of the function name. ## 3. Top-Level Expressions The Top-Level Expressions part contains code that is executed when the file is run.
+* Functions may capture:
+  
+  * Top-level bindings
+  
+  * Types 
+  
+  * Capabilities bound from sections
+
+* Recursive pure functions use `self(...)` instead of the function name
+
+## 3. Top-Level Expressions
+
+The **Top-Level Expressions** part contains code that is executed when the file is run:
+
 ```
 purefun run ./myfile.fun
 ```
