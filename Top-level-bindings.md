@@ -1,14 +1,12 @@
-Top-level bindings introduce **immutable names at the module level**.
+Top-level bindings introduce **immutable names at the module** level.
 
-They live in the **Declarations section (Section 2)** alongside functions and type definitions.
+They live in the **declaration phase of the file**, alongside type and function declarations.
 
-Top-level bindings are used to define **constants and reusable values** that may be referenced by functions and types within the same module.
+Top-level bindings are used to define **constants and reusable** values that may be referenced by functions and types declared later in the file.
 
 ## 1. Syntax
 
-```
-name = expression
-```
+`name = expression`
 
 Where:
 
@@ -22,64 +20,78 @@ Reassignment is not allowed.
 
 ## 2. Semantics
 
-### 2.1 Evaluation
+## 2.1 Evaluation
 
-* Top-level bindings are **evaluated once**, at module load time
+* Top-level bindings are **evaluated once**, during the declaration phase
 
-* Their values are then fixed for the lifetime of the program
+* Their values are fixed for the lifetime of the program
 
-### 2.2 Visibility
+### 2.2 Visibility and Order
 
 Top-level bindings are available to:
 
-Functions declared **after** the binding in Section 2
+* Functions declared **after** the binding
 
-Types declared in Section 2
+* Types declared **after** the binding
+
+* All expressions in the execution phase
 
 **Order matters**:
 
-* Functions declared **before** a binding cannot capture it
+Declarations can only capture bindings that appear **earlier** in the file
 
-* A binding only affects declarations that appear later in the file
+A binding only affects declarations that follow it
 
-### 2.3 Section Rules
+## 3. File Phases
 
-Purefun files are structured into sections:
+Purefun files are processed in **two ordered phases**:
 
-* **Section 2 — Declarations**
+**Declaration Phase**
 
-  * types
+Used to introduce reusable names.
 
-  * functions
+Includes:
 
-  * top-level bindings
+* type definitions
 
-* Section 3 — Top-Level Expressions
+* function declarations
 
-  * execution
-
-  * I/O
-
-  * side-effecting expressions
+* top-level bindings
 
 Rules:
 
-* Section 3 **cannot declare bindings**
+* Declarations are processed **in source order**
 
-* Bindings declared in Section 2 **are visible** in Section 3
+This is the **only phase** where reusable top-level bindings may be declared
 
-* Section 2 is the **only place** for reusable top-level bindings
+** Execution Phase**
 
-## 3. Examples
+Used for evaluation and effects.
 
-### 3.1 Simple Constants
+Includes:
+
+* top-level expressions
+
+* I/O
+
+* side-effecting expressions
+
+Rules:
+
+* No new bindings may be declared
+
+* All bindings from the declaration phase are visible
+
+## 4. Examples
+
+### 4.1 Simple Constants
+
 ```
 pi = 3.14159
-
 maxItems = 100
 ```
 
-### 3.2 Using Bindings in Functions
+### 4.2 Using Bindings in Functions
 
 ```
 pi = 3.14159
@@ -88,9 +100,9 @@ pure circleArea(r num) : num
   pi * r * r
 ```
 
-`circleArea` captures `pi` from Section 2.
+`circleArea` captures `pi` from the declaration phase.
 
-### 3.3 Closures with Top-Level Bindings
+### 4.3 Closures with Top-Level Bindings
 
 ```
 bonus = 5
@@ -99,7 +111,7 @@ pure addBonus(n num) : num
   n + bonus
 ```
 
-Usage:
+Usage (execution phase):
 
 ```
 # returns 15
@@ -108,9 +120,9 @@ addBonus(10)
 
 The function forms a closure over the top-level binding `bonus`.
 
-## 4. Using Bindings in Top-Level Expressions (Section 3)
+## 5. Using Bindings in the Execution Phase
 
-Bindings declared in Section 2 may be used in Section 3:
+Bindings declared in the declaration phase may be used freely in the execution phase:
 
 ```
 pi = 3.14
@@ -120,42 +132,42 @@ printLine("Pi is " + pi)
 
 This enforces a clean separation:
 
-* Section 2 → declarations (types, functions, bindings)
+**Declaration phase** → structure and reuse
 
-* Section 3 → execution and side effects
+**Execution phase** → evaluation and effects
 
-## 5. Restrictions & Guarantees
+## 6. Restrictions & Guarantees
 
 * Top-level bindings must be **pure**
 
 * They cannot perform I/O or other side effects
 
-* They are evaluated exactly once
+* They are evaluated **exactly once**
 
 * They are immutable and never re-evaluated
 
 * They participate in lexical scoping and closures
 
-## 6. Best Practices ✅
+## 7. Best Practices ✅
 
-* Keep constants and reusable values in Section 2
+* Keep constants and reusable values in the declaration phase
 
 * Declare bindings **before** the functions that depend on them
 
-* Use Section 3 only for execution and side effects
+* Use the execution phase only for evaluation and side effects
 
 * Never attempt reassignment — bindings are immutable by design
 
-## 7. Summary
+## 8. Summary
 
 * Top-level bindings bind immutable names at module scope
 
-* They live only in Section 2
+* They exist only in the **declaration** phase
 
-* They are evaluated once at module load
+* They are evaluated once, in source order
 
-* Order matters for visibility
+* Order determines visibility
 
-* They integrate cleanly with closures and lexical scoping
+* They integrate cleanly with lexical scoping and closures
 
-* Declarations and execution remain strictly separated
+* Declaration and execution are strictly separated
