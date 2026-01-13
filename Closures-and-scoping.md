@@ -1,13 +1,17 @@
-Closures and scoping are essential concepts in functional programming.
-Purefun keeps them simple, explicit, and predictable.
+Closures and scoping are core to Purefun’s functional model.
+Purefun keeps them **lexical, explicit, immutable, and capability-aware**.
 
 ## 1. Lexical Scoping
 
-Purefun uses **lexical (static) scoping**, which means:
+Purefun uses **lexical (static) scoping**.
 
-* A function can access bindings defined in its surrounding scope.
+This means:
 
-* This access is fixed at **definition time**, not call time.
+* A function can access bindings that are **in scope at the point where the function is defined**
+
+* What a function captures is fixed at **definition time**, not at call time
+
+* Later rebindings or shadowing do not affect already-defined functions
 
 Example:
 
@@ -18,11 +22,17 @@ pure addX(n num) : num
   x + n
 ```
 
-`addX(5)` always returns `15`, because it captures `x` from the surrounding scope.
+Calling:
+
+```
+addX(5)   # -> 15
+```
+
+`addX `permanently captures `x = 10` from its defining environment.
 
 ## 2. What Is a Closure?
 
-A **closure** is a function together with the bindings it captures from its defining environment.
+A **closure**is a function together with the immutable bindings it captures from its lexical environment.
 
 In Purefun:
 
@@ -30,30 +40,52 @@ In Purefun:
 
 * Anonymous functions can form closures
 
-* Functions returned from functions carry their captured bindings with them
+* Functions returned from other functions carry their captured bindings with them
 
-* Anonymous functions may use self() for recursion, even when capturing values
+* Captured bindings are immutable and fixed for the lifetime of the closure
 
-Example — a simple closure:
+Closures do **not** capture:
 
-```
-pure makeAdder(x num) : (num) : num
-  (y num) : num
-    x + y
-```
+* Future bindings
 
-Usage:
+* Runtime call-site variables
 
-```
-add10 = makeAdder(10)
-add10(5)   # -> 15
-```
+* Values introduced later in the file
 
-The returned anonymous function **captures** `x`.
+## 3. Closures and Capabilities
 
-## 3. Closures with Anonymous Functions
+Functions may capture:
 
-Anonymous functions fully support closures and are always pure.
+* Earlier bindings
+
+* Other functions
+
+* Types
+
+* **Capabilities explicitly bound via capability blocks** (`fun:`, `atom:`, `ppm:`, `:`)
+
+They may not *capture*:
+
+* Bindings introduced later
+
+* Top-level execution bindings
+
+* Capabilities that are not explicitly bound
+
+This ensures that closures are:
+
+* Explicit in what they depend on
+
+* Predictable
+
+* Safe to reason about
+
+## 4. Closures with Anonymous Functions
+
+Anonymous functions are expressions and fully support closures.
+They are always **pure*.
+
+Example:
 
 ```
 x = 2
@@ -66,15 +98,16 @@ doublePlusX =
 Calling:
 
 ```
-# -> 12
-doublePlusX(5)
+doublePlusX(5)   # -> 12
 ```
 
-The anonymous function captures `x` from the surrounding lexical scope.
+The anonymous function captures `x` from its lexical scope.
 
-## 4. Recursive Anonymous Closures (`self()`)
+## 5. Recursive Closures and `self()`
 
-Anonymous functions can call themselves using `self()`, allowing closures to be both:
+Anonymous functions may be recursive using `self()`.
+
+This allows closures to be both:
 
 * recursive
 
@@ -89,7 +122,7 @@ counter =
     _ -> 1 + self(n - 1)
 ```
 
-With a captured variable:
+With captured values:
 
 ```
 bonus = 3
@@ -100,11 +133,19 @@ counterWithBonus =
     _ -> 1 + self(n - 1)
 ```
 
-The closure captures `bonus` while remaining fully recursive.
+The closure captures `bonus` while remaining recursive.
 
-5. Closures Returning Environment-Carrying Functions
+Notes:
 
-Purefun has immutable values, but closures allow functions to carry private, immutable data.
+* `self()` always refers to the **current anonymous function**
+
+* Captured bindings remain immutable and fixed
+
+## 6. Closures Returning Functions
+
+Closures allow functions to carry private, immutable data.
+
+This is the primary mechanism for abstraction and configuration in Purefun.
 
 Example — function factory:
 
@@ -121,21 +162,32 @@ Usage:
 ```
 checkAge = rangeChecker(0, 120)
 
-# -> true
-checkAge(25)
-
-# -> false
-checkAge(500)
+checkAge(25)    # -> true
+checkAge(500)   # -> false
 ```
 
 `checkAge` permanently captures `min` and `max`.
 
-## 6. Scoping Guarantees
+## 7. Scoping Guarantees
 
-* Purefun uses **lexical scoping only**
+* Purefun guarantees:
 
-* There is **no dynamic scoping**
+* **Lexical scoping only**
 
-* Captured bindings are immutable
+* No dynamic scoping
 
-* Closures are predictable and referentially transparent
+* No rebinding of captured values
+
+* No mutation of captured state
+
+* Closures are referentially transparent
+
+As a result:
+
+* Closures are predictable
+
+* Reasoning is local
+
+* Behavior does not depend on call context
+
+* Functional composition remains safe and explicit
