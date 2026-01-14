@@ -1,9 +1,9 @@
 # Bindings and Immutability
 
-Purefun is a purely immutable, functional language.  
+Purefun is a **purely functional, immutable language**.
 Values never change, and once a name is bound, it cannot be rebound.
 
-This page explains how names are bound to values, how immutability shapes the language, and how the compiler may internally optimize using mutation—without exposing it to the programmer.
+This document explains how bindings work, what immutability means in practice, how scoping and shadowing behave, and how Purefun preserves performance without exposing mutation to the programmer.
 
 ---
 
@@ -13,130 +13,200 @@ Purefun uses the **binding operator** `=` to associate a name with a value.
 
 ```
 x = 10
-message = "Hello"
-numbers = [1, 2, 3]
+message = 'Hello'
+numbers = List<int>(1, 2, 3)
 ```
 
-* A binding is a one-time association:
+A binding is a **one-time association**:
 
-* The name `x` refers to the value 10
+* The name refers to a value
+* The value never changes
+* The name can never be rebound
 
-* Rebinding (`x = 20`) is **not allowed**
+Rebinding is **not allowed**:
 
-Traditional assignments do not exist in Purefun
+```
+x = 10
+x = 20   # Error
+```
 
-This applies equally to:
+Purefun has **no assignments** and **no variables** in the imperative sense — only immutable bindings.
 
-* Top-level bindings
+Bindings are used uniformly for:
 
+* Top-level values
 * Function parameters
+* Local names inside functions
+* Pattern destructuring
 
-* Pattern bindings
+---
 
 ## 2. Immutability Everywhere
 
-All data in Purefun is **immutable**:
+All data in Purefun is **immutable by definition**:
 
-* Lists cannot grow or shrink
-
-* Tuples cannot be modified
-
-* Records / ADTs cannot be altered after creation
-
+* Lists cannot be modified
+* Tuples cannot be altered
+* Records and ADTs cannot be updated in place
 * Strings cannot be changed
 
-To “modify” data, you construct new values:
+To "change" data, you create **new values**:
 
 ```
-xs = [1, 2, 3]
-ys = xs ++ [4]
+xs = List<int>(1, 2, 3)
+ys = concat(xs, List<int>(4))
 ```
+
+`xs` remains unchanged.
+`ys` is a new list value.
+
+Immutability applies uniformly to **all data types**, without exceptions.
+
+---
 
 ## 3. Bindings Inside Functions
 
-Function parameters are immutable:
+Function parameters are bindings and are therefore immutable:
 
 ```
 pure square(x num) : num
   x * x
 ```
 
-Bindings created inside a function are also immutable:
+Local bindings inside functions are also immutable:
 
 ```
 pure distance(x num, y num) : num
-  dx = x - 0
-  dy = y - 0
+  dx = x
+  dy = y
   sqrt(dx * dx + dy * dy)
 ```
 
-There is no concept of a “variable” in the traditional sense—only names bound to values.
+There is no notion of updating `dx` or `dy`.
+Each name is bound exactly once.
 
-## 4. Shadowing
+Purefun does not distinguish between:
 
-Purefun allows shadowing of names, common in functional languages:
+* parameters
+* local bindings
+* top-level bindings
+
+All follow the same rules.
+
+---
+
+## 4. Pattern Bindings
+
+Bindings are commonly introduced through **pattern destructuring**:
+
+```
+(x, y) = (3, 7)
+```
+
+Both `x` and `y` are bound exactly once.
+
+Patterns can appear anywhere a binding is allowed:
+
+```
+pure addPair((a, b)) : num
+  a + b
+```
+
+Pattern bindings follow the same immutability rules as all other bindings.
+
+---
+
+## 5. Shadowing
+
+Purefun allows **lexical shadowing**, where an inner binding uses the same name as an outer one:
 
 ```
 x = 10
 
 pure f() : num
-  x = 20     # shadows outer x
+  x = 20   # shadows outer x
   x + 1
 ```
 
-This does not mutate the original binding.
+This does **not** mutate the outer `x`.
 
-Within the function, `x` simply refers to a different value.
+Rules:
 
-Shadowing is optional; excessive use is discouraged for clarity.
+* Shadowing creates a new binding
+* The outer binding remains unchanged
+* Scope determines which binding is visible
 
-## 5. Internal Compiler Optimization (Optional)
+Shadowing is legal but should be used sparingly for clarity.
 
-Purefun guarantees semantic immutability, but the compiler may internally use:
+---
 
-* Destructive updates
+## 6. No Mutation, Anywhere
 
-* In-place list operations
+Purefun intentionally excludes:
 
-* Reference counting tricks
+* mutable variables
+* assignment statements
+* in-place updates
+* reference mutation
 
-* Single-writer optimizations
+There is **no syntax** and **no escape hatch** for mutation.
 
-These optimizations are provably safe and do not affect observable behavior.
+All observable behavior is:
+
+* pure
+* deterministic
+* referentially transparent
+
+---
+
+## 7. Compiler Optimizations (Invisible to the Programmer)
+
+Although Purefun is semantically immutable, the compiler may internally use:
+
+* in-place updates
+* destructive list construction
+* reference reuse
+* single-writer optimizations
+
+These optimizations are:
+
+* provably safe
+* not observable
+* never exposed in the language
+
 This allows Purefun to combine:
 
-* Simplicity of immutability
+* the reasoning simplicity of immutability
+* the performance of low-level mutation
+* strict functional semantics
 
-* Performance of mutation
+From the programmer’s perspective, **everything remains immutable**.
 
-* Program semantics remain pure and referentially transparent.
+---
 
-6. Why Pure Immutability?
+## 8. Why Pure Immutability?
 
-Purefun’s immutability provides:
+Immutability in Purefun enables:
 
-* Easier reasoning about code
+* simpler mental models
+* elimination of aliasing bugs
+* safe parallelism
+* predictable execution
+* easier debugging and testing
+* strong compiler optimizations
 
-* Elimination of aliasing bugs
+Immutability is not a restriction — it is the foundation of clarity and safety.
 
-* Safe parallel execution
+---
 
-* Simpler debugging
+## 9. Summary
 
-* Predictable behavior
+* `=` introduces immutable bindings
+* Names are bound exactly once
+* There is no reassignment or mutation
+* All data is immutable
+* Shadowing is lexical and non-mutating
+* Pattern bindings follow the same rules
+* Compiler optimizations never affect semantics
 
-* Combined with smart compiler optimizations, immutability is both safe and fast.
-
-## 7. Summary
-
-* `=` is the binding operator
-
-* Bindings are immutable
-
-* There is no mutability in the language
-
-* Changes to data produce new values
-
-* Compiler may optimize internally using mutation
-
-* Immutability ensures simplicity, safety, and predictable behavior
+In Purefun, **values do not change — only names and structure do**.
