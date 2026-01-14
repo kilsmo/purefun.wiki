@@ -33,12 +33,14 @@ Notes:
 
 ## 2. Accessing Elements
 
+```
 numbers = List<int>(1, 2, 3, 4, 5)
 
 # 1
 first = head(numbers)
 # List<int>(2, 3, 4, 5)
 rest  = tail(numbers)
+```
 
 * `head(list)` returns the first element
 
