@@ -58,21 +58,30 @@ Safety is enforced by program structure, not mutation or checks
 
 **Prepending an Element**
 
+```
 # List<int>(0, 1, 2, 3, 4, 5)
 newList = prepend(0, numbers)
+```
 
 **Concatenating Lists**
 
+```
 # List<int>(1, 2, 3, 4, 5, 6, 7)
 combined = concat(numbers, List<int>(6, 7))
-
+```
 **Length**
+
+```
 # 5
 len = length(numbers)
+```
 
 **Indexing**
+
+```
 # 2 (zero-based)
 second = numbers[1]
+```
 
 **Safety**
 
