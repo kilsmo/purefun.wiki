@@ -1,26 +1,31 @@
-Tuples in Purefun are lightweight, immutable groupings of values.
+Tuples in Purefun are **lightweight, immutable groupings of values**.
 
-They are ideal for returning multiple results or structuring data without defining a full type.
+They are ideal for:
+
+* returning multiple results from a function
+* grouping values temporarily
+* structuring data without introducing a domain type
+
+Tuples are **values**, not objects, and follow the same rules as all Purefun data: once created, they cannot be modified.
 
 Purefun tuples are written using parentheses:
 
 ```
 (1, 2)
-```
-
-```
 ('x', true, 99)
 ```
 
-Tuples can contain any number of elements and may be nested.
+Tuples may contain **any number of elements** and may be **nested arbitrarily**.
+
+---
 
 ## 1. Tuple Construction
 
-Tuples are created by listing values:
+Tuples are constructed by listing values inside parentheses:
 
 ```
 point = (10, 20)
-info = ('Nick', 42, true)
+info  = ('Nick', 42, true)
 ```
 
 Nested tuples are allowed:
@@ -29,11 +34,17 @@ Nested tuples are allowed:
 nested = (1, (2, 3))
 ```
 
+There is no special tuple constructor—parentheses alone define the tuple value.
+
+---
+
 ## 2. Tuple Destructuring
 
-Tuples can be destructured anywhere a pattern is allowed.
+Tuples are destructured using **patterns**.
 
-### 2.1 In a binding
+Anywhere a pattern is allowed, a tuple can be destructured.
+
+### 2.1 Destructuring in a Binding
 
 ```
 (x, y) = (3, 7)
@@ -43,21 +54,28 @@ After this binding:
 
 ```
 x = 3
-
 y = 7
 ```
 
-Nested destructuring works as expected:
+Nested destructuring works naturally:
 
 ```
 (a, (b, c)) = (1, (2, 3))
 ```
 
-### 2.2 In a function parameter
+Destructuring bindings:
 
-You can destructure tuples passed into a function.
+* are purely declarative
+* introduce new immutable bindings
+* never modify the original value
 
-Using an explicit parameter:
+---
+
+### 2.2 Destructuring in Function Parameters
+
+Tuples passed to functions can be destructured in two equivalent ways.
+
+**Using an explicit parameter:**
 
 ```
 pure addPair(p (num, num)) : num
@@ -65,31 +83,31 @@ pure addPair(p (num, num)) : num
   x + y
 ```
 
-Or destructure directly in the function header:
+**Destructuring directly in the function header:**
 
 ```
 pure addPair((x, y)) : num
   x + y
 ```
 
-This avoids introducing a temporary name when you only care about the tuple’s contents.
+Direct destructuring:
 
-### 2.3 Directly in pattern matching
+* avoids temporary names
+* makes intent explicit
+* is preferred when the tuple itself is not meaningful
 
-Purefun performs pattern matching directly on values, without a match keyword.
+---
+
+### 2.3 Tuple Patterns in Pattern Expressions
+
+Because pattern matching is expression-based in Purefun, tuple destructuring integrates directly with control flow.
 
 ```
 point
   (x, y) -> 'Point: ' + x + ', ' + y
 ```
 
-This means:
-
-* Try to match point against the pattern `(x, y)`
-
-If it matches, bind `x` and `y` and evaluate the expression
-
-Multiple branches are allowed:
+Multiple tuple patterns may be provided:
 
 ```
 value
@@ -97,9 +115,20 @@ value
   (x, y) -> 'pair'
 ```
 
-## 3. Using `_` for Ignoring Values
+Pattern matching behavior:
 
-The underscore `_` ignores a value during destructuring.
+* patterns are tried top to bottom
+* the first matching pattern wins
+* bound variables are scoped to the branch
+
+---
+
+## 3. Ignoring Values with `_`
+
+The underscore `_` is a wildcard pattern that:
+
+* matches any value
+* binds nothing
 
 ```
 (_, y) = (1, 2)
@@ -113,7 +142,7 @@ You can mix ignored and bound values:
 (a, _, c) = (1, 2, 3)
 ```
 
-Ignoring also works in pattern matching:
+Wildcards are especially useful in pattern expressions:
 
 ```
 mixed
@@ -123,29 +152,36 @@ mixed
 
 Here:
 
-The first branch matches a tuple whose second element is Some(v)
+* the first branch matches tuples whose second element is `Some(v)`
+* the fallback `_` ensures safety
 
-The second branch matches anything else
+---
 
-## 4. Tuples vs. Types
+## 4. Tuples vs. Domain Types
 
-Use tuples when:
+Tuples are intentionally minimal.
 
-* The structure is short-lived
+Use **tuples** when:
 
-* The meaning is obvious from context
+* the structure is short-lived
+* the meaning is obvious from context
+* field names would add little value
+* you just need to return multiple values
 
-* You just want to return several values
+Use a **type (choice or record)** when:
 
-Use a type when:
+* fields have semantic meaning
+* the structure is part of your domain model
+* you want documentation and clarity
+* the data may evolve over time
 
-* Fields need names
+Rule of thumb:
 
-* You want clarity, documentation, or future extension
+> Tuples are for *shape*; types are for *meaning*.
 
-* The structure is part of your program’s domain model
+---
 
-## 5. Converting a Tuple to a Type
+## 5. Converting Tuples into Types
 
 Given a record type:
 
@@ -161,19 +197,21 @@ And a tuple:
 t = (10, 20)
 ```
 
-**Constructor Functions**
+### 5.1 Constructor Functions
 
-Every record type automatically gets a constructor:
+Every record type implicitly defines a constructor function:
 
 ```
-Point(x, y) = { x = x, y = y }
+Point(x, y)
 ```
 
-(Shown here for clarity; it is generated by the compiler.)
+(This is generated by the compiler.)
 
-**Destructuring into a Constructor**
+---
 
-You can destructure a tuple directly into a constructor using <-:
+### 5.2 Destructuring into a Constructor (`<-`)
+
+Purefun supports destructuring a tuple **directly into a constructor** using `<-`:
 
 ```
 p = Point(a, b) <- t
@@ -181,9 +219,9 @@ p = Point(a, b) <- t
 
 This means:
 
-* Destructure `t` into `a` and `b`
-
-* Call `Point(a, b)`
+* destructure `t` into `a` and `b`
+* call `Point(a, b)`
+* bind the result to `p`
 
 Equivalent, written explicitly:
 
@@ -192,9 +230,11 @@ Equivalent, written explicitly:
 p = Point(a, b)
 ```
 
-**One-liner Conversion**
+---
 
-You can also destructure inline:
+### 5.3 One-Line Conversion
+
+Inline destructuring is also allowed:
 
 ```
 p = Point(x, y) <- (10, 20)
@@ -208,3 +248,17 @@ p = {
   y = 20
 }
 ```
+
+This pattern is useful when converting API results, tuple returns, or intermediate values into domain types.
+
+---
+
+## 6. Design Guarantees
+
+* Tuples are immutable
+* Destructuring is purely declarative
+* Pattern matching is expression-based
+* No runtime mutation or implicit unpacking occurs
+* All failures must be handled explicitly via patterns
+
+Tuples and destructuring in Purefun provide **clarity without ceremony**—giving you structure when you need it, without forcing you to commit to a type too early.
