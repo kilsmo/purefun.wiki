@@ -1,24 +1,35 @@
 Loops and Recursion
 
-Purefun is a **purely functional language**. It does **not** include traditional imperative loops such as `for`, `while`, or `do…while`.
+Purefun is a **purely functional language**.
+It deliberately does *not* provide imperative looping constructs such as `for`, `while`, or `do…while`.
 
-Iteration and repeated computation are expressed using:
+All repetition and iteration are expressed using:
 
-* **Recursion** — the primary mechanism
+* **Recursion** — the fundamental mechanism
 
 * **Higher-order functions** — such as `map`, `filter`, `fold`, and `reduce`
 
-All recursive and iterative operations are **pure and immutable**.
+All recursive and iterative computation in Purefun is:
+
+* pure
+
+* immutable
+
+* expression-based
+
+There are no mutable counters, loop variables, or statements.
 
 ## 1. Recursion Basics
 
-Recursive functions are defined like any other function.
+Recursive functions are declared like any other function.
 
-**Base cases** stop recursion
+A recursive function consists of:
 
-**Recursive cases** call `self()` to refer to the current function
+* **Base cases** — terminate recursion
 
-Example: factorial
+* **Recursive cases** — invoke `self()` to continue computation
+
+Example — factorial:
 
 ```
 pure factorial(n int) : int
@@ -28,17 +39,19 @@ pure factorial(n int) : int
 
 Explanation:
 
-Base case: `n == 0` returns 1
+* Base case: `n == 0` returns `1`
 
-Recursive case: multiply `n` by `self(n - 1)`
+* Recursive case: multiply `n` by the factorial of `n - 1`
 
-self() always refers to the current function
+* `self()` always refers to the **current function definition**
+
+Recursion is explicit and statically visible.
 
 ## 2. Recursion with Lists
 
-Lists are naturally processed with recursion.
+Lists are naturally processed using recursion.
 
-Example: sum of a list
+Example — sum of a list:
 
 ```
 pure sumList(lst List<int>) : int
@@ -46,60 +59,84 @@ pure sumList(lst List<int>) : int
   _ -> head(lst) + self(tail(lst))
 ```
 
-Base case: empty list returns 0
+Explanation:
 
-Recursive case: `head(lst)` plus recursive sum of `tail(lst)`
+* Base case: an empty list returns `0`
 
-Recursive calls are pure and do not modify the original list
+* Recursive case:
 
-Nested Lists Example
+  * `head(lst)` returns the first element
+
+  * `tail(lst)` returns the remaining list
+
+* The original list is never modified
+
+**Nested Lists**
+
+Recursive functions compose naturally over nested structures.
 
 ```
 pure sumNested(lst List<List<int>>) : int
   lst == List<List<int>>() -> 0
-  _ -> self(head(lst)) + self(tail(lst))
+  _ -> sumList(head(lst)) + self(tail(lst))
 ```
 
-Nested lists are processed recursively
+Notes:
 
-Type safety ensures `head(lst)` has the expected inner list type
+* Each level of structure is handled independently
+
+* Type safety guarantees correct element types at every step
+
+* No runtime mutation occurs
 
 ## 3. Iteration via Higher-Order Functions
 
-When possible, use higher-order functions to express iteration concisely:
+When appropriate, higher-order functions provide a concise and declarative alternative to explicit recursion.
+
+Example — mapping over a list:
 
 ```
 numbers = List<int>(1, 2, 3, 4, 5)
 
 squared = map(
-  (x int) : int -> x * x,
+  (x int) : int
+    x * x,
   numbers
-)  # List<int>(1, 4, 9, 16, 25)
+)
+# List<int>(1, 4, 9, 16, 25)
 ```
 
-Other common higher-order functions:
+Common higher-order iteration functions include:
 
-`filter` — keeps elements that satisfy a predicate
+* `map` — transform each element
 
-`fold` / `reduce` — combines list elements into a single value
+* `filter` — keep elements that satisfy a predicate
+
+* `fold` / `reduce` — combine elements into a single value
 
 Benefits:
 
-* Avoids explicit recursion
+* No explicit recursion
 
-* Makes code more readable
+* Improved readability
 
-* Preserves immutability and purity
+* Stronger intent expression
 
-4. Tail Recursion Optimization
+* Preserved immutability and purity
 
-Purefun encourages **tail-recursive functions** for efficiency:
+## 4. Tail Recursion
 
-* A function is **tail-recursive** if the recursive call is the last action in the function
+Purefun encourages **tail-recursive** functions for efficiency.
 
-* Tail-recursive functions can run in **constant stack space**
+A function is tail-recursive when:
 
-Example: tail-recursive sum
+* The recursive call is the **final operation**
+
+* No computation occurs after the recursive call returns
+
+Tail-recursive functions can be executed in **constant stack space**.
+
+Example — tail-recursive list sum:
 
 ```
 pure sumTail(lst List<int>, acc int) : int
@@ -107,18 +144,26 @@ pure sumTail(lst List<int>, acc int) : int
   _ -> self(tail(lst), acc + head(lst))
 ```
 
-`acc` accumulates the result
+Explanation:
 
-Avoids stack growth even for large lists
+* `acc` accumulates the running result
+
+* No stack growth occurs for large lists
+
+* Behavior is equivalent to an imperative loop, but remains pure
 
 ## 5. Design Principles
 
-* No mutable counters or loop variables
+Purefun’s approach to iteration is guided by the following principles:
 
-* Recursion and higher-order functions replace traditional loops
+* No mutable loop variables or counters
 
-* Pattern matching and guards make branching natural
+* No statements — only expressions
 
-* Functions always return values; there are **no statements**
+* Recursion replaces traditional loops
 
-* `self()` is the only valid way to call a function recursively
+* Higher-order functions express common iteration patterns
+
+* `self()` is the only valid way to perform recursion
+
+* All repetition is explicit, analyzable, and referentially transparent
