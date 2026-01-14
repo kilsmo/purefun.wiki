@@ -144,8 +144,10 @@ pure sumList(lst List<int>) : int
 
 Usage:
 
+```
 # 15
 sumList(numbers)
+```
 
 Notes:
 
