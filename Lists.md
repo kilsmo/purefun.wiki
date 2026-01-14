@@ -111,12 +111,14 @@ doubles = map(double, numbers)
 
 Keeps elements that satisfy a predicate.
 
+```
 # List<int>(2)
 evens = filter(
   (x int) : bool
     x % 2 == 0,
   numbers
 )
+```
 
 Notes:
 
@@ -130,7 +132,7 @@ Notes:
 
 * Purity is enforced by the language
 
-* 5. Recursion with Lists
+## 5. Recursion with Lists
 
 Lists integrate naturally with recursive functions.
 
