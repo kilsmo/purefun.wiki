@@ -1,20 +1,17 @@
-Pattern matching is one of Purefun’s core features.
+Pattern matching is a **foundational mechanism** in Purefun. It is the primary way to branch, destructure data, and express control flow.
 
-It allows values to be **inspected, decomposed, and transformed** using a uniform pattern syntax.
-
-In Purefun, pattern matching is **expression-based** and **value-driven**:
+Purefun’s pattern matching is **expression-based**, **value-driven**, and **uniform**:
 
 * A value is matched against a sequence of patterns
-
-* Patterns are checked **top to bottom**
-
+* Patterns are evaluated **top to bottom**
 * The **first matching pattern** is selected
+* The result of the matching branch becomes the value of the whole expression
 
-* The result of its expression becomes the value of the whole construct
+There is **no special `match` or `case` keyword**.
 
-There is no special `match` keyword.
+Pattern matching is applied **directly to values**, just like any other expression.
 
-Pattern matching is simply applied **directly to a value**.
+---
 
 ## 1. Pattern Expressions
 
@@ -27,17 +24,22 @@ value
   ...
 ```
 
-This form can be used **anywhere an expression is allowed**, including:
+This construct is an **expression**, not a statement.
+
+It can appear:
 
 * At the top level
-
 * Inside function bodies
-
 * Nested inside other expressions
+* Anywhere a value is expected
+
+Pattern expressions always evaluate to a value.
+
+---
 
 ## 2. Literal Patterns
 
-Literal patterns match exact values.
+Literal patterns match **exact values**.
 
 ```
 x
@@ -46,19 +48,24 @@ x
   _ -> 'other'
 ```
 
-Supported literal types include:
+Supported literal patterns include:
 
 * Numbers
-
 * Strings
-
 * Booleans
-
 * Characters
 
-## 3. Wildcard Pattern (_)
+Literal patterns are most useful for small finite cases and guards.
 
-The wildcard pattern `_` matches any value and binds nothing.
+---
+
+## 3. Wildcard Pattern (`_`)
+
+The wildcard pattern `_`:
+
+* Matches **any value**
+* Binds **no variables**
+* Always succeeds
 
 ```
 status
@@ -66,32 +73,34 @@ status
   _ -> 'Unknown'
 ```
 
-Because `_` always matches, it should normally appear last.
+Because `_` always matches, it should normally appear **last**.
+
+---
 
 ## 4. Variable Binding Patterns
 
-A bare identifier pattern matches any value and binds it to a name.
+A bare identifier matches **any value** and binds it to a name.
 
 ```
 x
   v -> 'Value: ' + v
 ```
 
-This pattern:
+Characteristics:
 
 * Always matches
+* Captures the matched value
+* Shadows all following patterns
 
-* Captures the value in `v`
+Variable binding patterns are useful when the value matters, but its structure does not.
 
-* Shadows any following patterns
+---
 
-Variable binding patterns are useful when you care about the value but not its structure.
+## 5. Constructor Patterns (Choices and ADTs)
 
-## 5. Constructor Patterns (ADTs)
+Values created using `choice` declarations are destructured using constructor patterns.
 
-Algebraic data types can be destructured directly using constructor patterns.
-
-Example with a `Maybe<T>` type:
+Example with `Maybe<T>`:
 
 ```
 m
@@ -102,10 +111,12 @@ m
 Constructor patterns:
 
 * Match on the constructor name
-
-* Destructure contained values positionally
-
+* Destructure contained values **positionally**
 * Fail if the constructor does not match
+
+This applies uniformly to all choices, including `Result`, domain-specific ADTs, and lists.
+
+---
 
 ## 6. Tuple Patterns
 
@@ -116,30 +127,34 @@ point
   (x, y) -> 'Coordinates: ' + x + ', ' + y
 ```
 
-Nested tuple patterns are allowed:
+Nested tuple patterns are supported:
 
 ```
 value
   (a, (b, c)) -> a + b + c
 ```
 
-Tuple patterns are commonly used for lightweight data grouping and multiple return values.
+Tuple patterns are commonly used for lightweight grouping and multi-value returns.
+
+---
 
 ## 7. List Patterns
 
-Purefun does not require special list syntax for pattern matching.
+Purefun does not rely on special list pattern syntax.
 
-Lists are typically defined as ADTs and matched using constructor patterns.
+Lists are matched using their **underlying constructors**, just like any other choice type.
 
-Example ADT-style list:
+Example (ADT-style list):
 
 ```
-list
+lst
   Empty -> 0
   Node(head, tail) -> head + self(tail)
 ```
 
-Any additional list syntax (such as `[]` or `[h | t]`) is considered optional sugar and does not change the underlying pattern model.
+Any alternative syntax (such as `[]` or `[h | t]`) is optional sugar and does not change the core model.
+
+---
 
 ## 8. Multi-line Pattern Bodies
 
@@ -155,21 +170,30 @@ p
     'No value'
 ```
 
-The value of the **last expression** in the branch is the result.
+Rules:
 
-## 9. Exhaustiveness
+* Expressions are evaluated top to bottom
+* The **last expression** is the result of the branch
+
+---
+
+## 9. Exhaustiveness and Safety
 
 Purefun does **not currently enforce exhaustiveness checking**.
 
-If no pattern matches at runtime, the result is undefined.
+If no pattern matches at runtime, behavior is undefined.
 
-To avoid this, it is strongly recommended to include a final wildcard pattern:
+Best practice is to include a final wildcard branch:
 
 ```
 value
   pattern -> expr
   _ -> defaultValue
 ```
+
+This makes control flow explicit and total.
+
+---
 
 ## 10. Nested Pattern Expressions
 
@@ -185,31 +209,27 @@ result
     'Error: ' + msg
 ```
 
-This eliminates the need for separate conditional or match constructs and keeps control flow explicit and local.
+This replaces traditional conditionals and keeps branching **local and explicit**.
+
+---
 
 ## 11. Best Practices
 
 * Put **specific patterns first**, general ones later
-
-* Use `_` as a safe fallback
-
-* Prefer constructor and tuple patterns over manual unpacking
-
+* Always include a wildcard fallback when appropriate
+* Prefer constructor and tuple patterns over manual extraction
 * Keep related branching logic in a single pattern expression
+* Use pattern matching as your primary control-flow tool
 
-* Treat pattern matching as a primary control-flow tool
+---
 
-**Design Principles Recap**
+## Design Principles Recap
 
 * One pattern syntax everywhere
-
-* No special `match` or `case` keywords
-
+* No `match`, `case`, or `switch` keywords
 * Values drive control flow
-
 * Destructuring and branching are unified
+* All control flow is expression-based
 
-* Expressions always return values
-
-Pattern matching in Purefun is not a feature layered on top of the language —
-it *is* the language’s control flow.
+Pattern matching in Purefun is not layered on top of the language —
+it **is** the language’s control flow model.
