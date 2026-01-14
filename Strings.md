@@ -1,14 +1,15 @@
-Strings in Purefun are **immutable sequences of characters**, optimized for text operations.
+Strings in Purefun are **immutable sequences of characters**, optimized for text processing.
 
-They are **values**, not objects, and follow the same rules as all Purefun data: once created, they cannot be changed.
+They are **values**, not objects, and follow the same rules as all Purefun data:
+once created, they cannot be changed.
 
 ## 1. String Literals
 
-Strings are written using **single quotes**:
+Strings are written using **single quotes**.
 
 ```
 greeting = 'Hello'
-name = 'Alice'
+name     = 'Alice'
 ```
 
 The empty string is written as:
@@ -17,17 +18,23 @@ The empty string is written as:
 empty = ''
 ```
 
-A string literal always evaluates to a string value.
+Notes:
+
+* A string literal always evaluates to a value of type string
+
+* Double quotes are not used for strings
 
 ## 2. Immutability
 
-Strings are **immutable**:
+Strings are immutable.
+
+This means:
 
 * Individual characters cannot be modified
 
 * Any operation that transforms a string produces a **new string**
 
-Existing strings remain unchanged
+* Existing strings remain unchanged
 
 Example:
 
@@ -38,11 +45,19 @@ text = 'Hi'
 text[0] = 'X'
 ```
 
-Immutability makes string operations safe, predictable, and easy to reason about.
+Immutability makes string operations:
+
+* safe
+
+* predictable
+
+* easy to reason about
+
+* free from hidden side effects
 
 ## 3. String Concatenation
 
-Strings are combined using the `+` operator:
+Strings are combined using the `+` operator.
 
 ```
 full = 'Hello ' + 'world'
@@ -50,15 +65,17 @@ full = 'Hello ' + 'world'
 
 Concatenation:
 
-* Produces a **new string**
+* produces a new string
 
-* Does not modify either operand
+* does not modify either operand
 
-All string operations are **pure**.
+* is a pure operation
+
+All string operations in Purefun are pure.
 
 ## 4. Indexing
 
-Strings support zero-based indexing:
+Strings support **zero-based indexing**.
 
 ```
 # 'H'
@@ -70,24 +87,26 @@ last  = greeting[4]
 
 Rules:
 
-* Index must be a non-negative number
+* The index must be a non-negative number
 
 * Accessing an index outside the valid range is a **runtime error**
 
-Returns a value of type `char`
+* Indexing returns a value of type `char`
 
-Negative indices are **not supported**.
+* Negative indices are not supported
 
 ## 5. Length
 
-The length of a string is obtained using the standard `length` function:
+The length of a string is obtained using the standard `length` function.
 
 ```
 # 5
 len = length('hello')
 ```
 
-`length` always returns a number.
+* `length` always returns a number
+
+* The operation is pure and does not inspect or modify the string
 
 ## 6. Substrings
 
@@ -95,27 +114,30 @@ Purefun does not currently provide slicing syntax.
 
 Substring operations are performed using standard library functions:
 
-* `take(n, str)` — returns the first n characters
+* `take(n, str)` — returns the first `n` characters
 
-* `drop(n, str)` — removes the first n characters
+* `drop(n, str)` — removes the first `n` characters
 
 Example:
 
 ```
-# 'he'
-start = take(2, 'hello')
-
-# 'llo'
-rest  = drop(2, 'hello')
+start = take(2, 'hello')   # 'he'
+rest  = drop(2, 'hello')   # 'llo'
 ```
 
-All substring functions are **pure** and produce new strings.
+Notes:
+
+* All substring operations are pure
+
+* New strings are always produced
+
+* The original string remains unchanged
 
 (Future slicing syntax such as `str[1:3]` may be added as syntactic sugar.)
 
 ## 7. Conversion to and from Lists
 
-Strings can be converted to lists of characters:
+Strings can be converted to lists of characters explicitly.
 
 ```
 # List<char>('a', 'b', 'c')
@@ -133,32 +155,37 @@ Notes:
 
 * Conversions are explicit and pure
 
-* Strings and lists are **distinct types**
+* `string` and `List<char>` are distinct types
 
-* `char` is the type of individual characters
+* `char` represents a single Unicode character
 
 ## 8. String Comparison
 
-Strings support standard comparison operators:
+Strings support standard comparison operators.
 
 ```
 # true
 'a' < 'b'
 
-#true
+# true
 'hello' == 'hello'
 
-#true
+# true
 'abc' != 'def'
-```
 
-Comparison is `lexicographical`, based on character ordering.
+Comparison is:
 
-## 9. Interpolation (Future Feature)
+* lexicographical
+
+* based on character ordering
+
+* deterministic and pure
+
+## 9. String Interpolation (Future Feature)
 
 Purefun does not currently support string interpolation.
 
-If added later, it may look like:
+A possible future syntax might look like:
 
 ```
 name = 'Alice'
@@ -171,12 +198,28 @@ Until then, strings are constructed using concatenation.
 
 * Strings are **values**, not objects
 
-* All string operations are **pure and immutable**
+* All string operations are pure and immutable
 
-* Standard library provides `length`, `take`, `drop`, `toList`, `fromList`
+* Standard library support includes:
 
-* Strings integrate naturally with pattern expressions and ADTs
+  * length
 
-* Immutability ensures safe sharing and predictable evaluation
+  * take
 
-Strings in Purefun are deliberately simple: they provide powerful text handling without hidden mutation or special rules.
+  * drop
+
+  * toList
+
+  * fromList
+
+* Strings integrate naturally with:
+
+  * expressions
+
+  * recursion
+
+  * pattern-based logic
+
+  * algebraic data types
+
+Immutability ensures safe sharing, predictable evaluation, and referential transparency.
