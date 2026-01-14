@@ -26,26 +26,26 @@ Once a name is bound, it can never be rebound.
 
 ## 2. Arithmetic Operators
 
-* + (addition)
+* `+` (addition)
 
-* - (subtraction, or if unary negation)
+* `-` (subtraction, or if unary negation)
 
-* * (multiplication)
+* `*` (multiplication)
 
-* / (division) (always return `num`, the operands are either both `int` or both `num`
+* `/` (division) (always return `num`, the operands are either both `int` or both `num`
 
-* // (integer, both operands must be `int`)
+* `//` (integer division, both operands must be `int`)
 
 # 3. Comparison Operators
 
 Comparison operators return `bool`.
 
-* <
-* >
-* <=
-* >=
-* ==
-* =
+* `<`
+* `>`
+* `<=`
+* `>=`
+* `==`
+* `!=`
 
 Examples:
 
