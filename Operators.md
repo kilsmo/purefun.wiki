@@ -1,75 +1,123 @@
-# Purefun Operators
+Purefun provides a familiar set of operators for arithmetic, comparison, and logic.
+All operators are **pure, immutable,** and **expression-based**.
 
-Purefun uses a familiar set of C-style operators, but with one major difference: **all operators are pure and immutable**. No operator mutates data. There is **no assignment operator** — `=` is the binding operator, used only to give a name to a value.
+There is **no assignment** in Purefun.
 
-Example:
+The symbol `=` **is not an operator that mutates** — it is the **binding operator**, used only to associate a name with a value.
 
 ```
 # binding, not mutation
 x = 10
 ```
 
-## 1. Arithmetic operators
+Once a name is bound, it can never be rebound.
 
-`+` Addition
+## 1. Design Principles
 
-`-` Subtraction
+* All operators return **new values**
 
-`*` Multiplication
+* No operator mutates data
 
-`/` division, returns num
+* No hidden state or side effects
 
-`//` `int` division, `int` only
+* Operators are ordinary expressions
 
-`%` remainder
+* Evaluation is predictable and referentially transparent
 
-## 2. Comparison operators
+## 2. Arithmetic Operators
 
-`<`, `>`, `<=`, `>=`, `==`, `!=`
+* + (addition)
 
-## 3. Logical operators
+* - (subtraction, or if unary negation)
 
-`!`, `&`, `|`
+* * (multiplication)
 
-## 4. Binding
+* / (division) (always return `num`, the operands are either both `int` or both `num`
 
-# Binds a name to an immutable value; lowest precedence
-'='
+* // (integer, both operands must be `int`)
 
-## 5. Binding Operator
+# 3. Comparison Operators
 
-`=` binds a name to a value. Once bound, the name cannot be reassigned.
+Comparison operators return `bool`.
+
+* <
+* >
+* <=
+* >=
+* ==
+* =
+
+Examples:
 
 ```
-x = 3 + 2
-y = x * 10
+x > 10
+a == b
+count != 0
 ```
 
-No reassignment operators exist:
+Comparison is strict and type-safe.
+
+## 4. Logical Operators
+
+Logical operators operate on `bool` values.
+
+* ! (logical NOT)
+
+* && (logical AND)
+
+* && (logical OR)
+
+Logical operators use **short-circuit evaluation**.
+
+Example:
 
 ```
-+=, -=, *=, /=, ++, --
+x > 0 && isValid(x)
 ```
 
-## 6. Operator Precedence (Highest → Lowest)
+## 5. The Binding Operator (=)
 
-1. Parentheses `( … )`
+The binding operator associates a name with a value.
 
-2. Unary: `!`, `-` (negation)
+```
+total = price * quantity
+```
 
-3. Multiplicative: `*`, `/`, `%`, `//`
+Rules:
 
-4. Additive: `+`, `-`
+* Binding happens **once**
 
-5. Comparison: `<`, `>`, `<=`, `>=`
+* Rebinding is not allowed
 
-6. Equality: `==`, `!=`
+* `=` never mutates existing values
 
-7. Logical AND: `&&`
+* Binding is **lexical and immutable**
 
-8. Logical OR: `||`
+There are **no reassignment or mutation operators**:
 
-9. Binding: `=` (lowest precedence)
+`+=  -=  *=  /=  ++  --` **does not exist** in Purefun.
+
+## 6. Operator Precedence
+
+(Highest → Lowest)
+
+1. Parentheses ( … )
+
+2. Unary operators: !, -
+
+3. Multiplicative: *, /, %, //
+
+4. Additive: +, -
+
+5.Comparison: <, >, <=, >=
+
+6. Equality: ==, !=
+
+7. Logical AND: &&
+
+8. Logical OR: ||
+
+9. Binding: = (lowest)
 
 Example:
 
@@ -80,35 +128,52 @@ x = 1 + 2 * 3
 
 ## 7. Associativity
 
-* Arithmetic, comparison, and logical operators: **left-associative**
+* Arithmetic operators are **left-associative**
 
-Binding operator (`=`): **non-associative**
+* Comparison and logical operators are **left-associative**
+
+* Binding (`=`) is **non-associative**
 
 Examples:
 
 ```
-# Error: binding is not associative
-a = b = 3   
+# (1 - 2) - 3
+1 - 2 - 3        
+# error
+a = b = 3
 ```
 
-```
-# (1 - 2) - 3
-1 - 2 - 3   
-```
+Binding must always appear exactly once per name.
 
 ## 8. User-Defined Operators
 
-Purefun currently **does not support user-defined operators**, to maintain clarity and simplicity.
-If added in the future, they will remain immutable and pure.
+Purefun does **not** support user-defined operators.
 
-## 9. Notes
+This is a deliberate design choice to preserve:
 
-* All operators are pure and **do not mutate data**
+* Readability
 
-* `=` is only for binding, not mutation
+* Consistency
 
-* Short-circuit logical evaluation is guaranteed
+* Predictable semantics
 
-* Arithmetic and comparison are strict on numeric types (`int` vs `num`)
+If operator extensions are ever introduced, they will remain pure and immutable.
 
-* `//` provides integer division without converting to `num`
+## 9. Summary
+
+* All operators are pure expressions
+
+* No operator mutates data
+
+* `=` is binding, not assignment
+
+* Operator precedence is explicit and predictable
+
+* Logical operators short-circuit
+
+* Numeric operations are type-safe
+
+* Purefun favors clarity over cleverness
+
+Operators in Purefun are simple by design —
+they **compute values**, never **change state**.
