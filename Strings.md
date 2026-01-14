@@ -172,6 +172,7 @@ Strings support standard comparison operators.
 
 # true
 'abc' != 'def'
+```
 
 Comparison is:
 
