@@ -186,7 +186,7 @@ The caller must handle all cases.
 
 Division fails **for a reason**, so `Result` is the correct abstraction.
 
-10. Single-state choices
+## 10. Single-state choices
 
 A `choice` may legally contain only one alternative:
 
