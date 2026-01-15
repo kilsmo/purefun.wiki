@@ -84,17 +84,17 @@ Characteristics:
 ### 2.3 Package / Registry Modules
 
 ```
-ppm:<packageModule>
+package:<packageModule>
 ```
 
-Used for **external packages** (registry-based or vendored).
+Used for **external packages** (registry-based).
 
 Examples:
 
 ```
-ppm:json.codec
-ppm:http.client
-ppm:mycompany.tools
+package:json
+package:http
+package:tools
 ```
 
 Characteristics:
@@ -259,7 +259,7 @@ fun:io
 ### 5.4 Package Module Import
 
 ```
-ppm:json.codec
+package:json
   decode
   encoder.Encoder
   pretty.format
