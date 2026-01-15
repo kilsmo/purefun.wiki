@@ -1,120 +1,127 @@
-Purefun enforces **explicit, type-driven error handling**.
+Purefun enforces **explicit, type-driven failure modeling**.
 
-Errors are represented as values, never as exceptions.
+Failures are represented as **values**, never as control flow.
+There are no exceptions, no implicit error paths, and no hidden failure states.
 
-This design ensures that:
+This ensures that:
 
-* all failure cases are visible in function signatures
+* all possible outcomes are visible in function signatures
 
 * pure functions remain pure
 
-* control flow is predictable and analyzable
+* control flow is explicit and analyzable
 
-* no undefined or hidden error states exist
+* undefined behavior is structurally impossible
 
-Purefun provides two core algebraic data types for error handling:
+Purefun provides two core **choice types** for modeling failure:
 
-* `Maybe<T>` — represents the absence of a value
+`Maybe<T>` — absence of a value
 
-* `Result<T, E>` — represents success or failure with an explicit error
+`Result<T, E>` — success or failure with an explicit reason
 
-## 1. Design Principles
+## 1. Core Principles
 
-Purefun error handling follows these rules:
+Error semantics in Purefun follow these rules:
 
-1. **No exceptions**
+**1. No exceptions exist**
 
-2. **Errors are values**
+**2. Failure is modeled as data
 
-3. **Failure must be explicit**
+**3. All failure is explicit
 
-4. **Purity is never compromised**
+**4. Purity is never weakened
 
-5. **Undefined states are forbidden**
+**5. Undefined states are forbidden
 
-A function that can fail must say so in its return type.
+If a function can fail, that fact must appear in its return type.
 
-## 2 The `Maybe<T>` Type
+## 2. Maybe<T> — Optional Values
 
 ### 2.1 Definition
 
-`Maybe<T>` represents an optional value.
+`Maybe<T>` represents the presence or absence of a value.
 
 ```
-type Maybe<T>
+choice Maybe<T>
   Some(value T)
   None
 ```
 
-A value of type `Maybe<T>` is either:
+A `Maybe<T>` value is exactly one of:
 
-`Some(value)` — the value exists
+* `Some(value)` — a value exists
 
-`None` — the value is missing
+* `None` — no value exists
+
+No additional meaning is implied.
 
 ### 2.2 When to Use `Maybe`
 
-Use `Maybe` when:
+Use `Maybe<T>` when:
 
-* the absence of a value is **expected**
+* absence is **expected and normal**
 
-* failure does **not require explanation**
+* no explanation is required
 
-* there is no exceptional condition
+* the caller only needs to know whether a value exists
 
 Typical use cases:
 
 * lookups
 
-* optional fields
+* optional configuration
 
-* boundary conditions
+* boundary or sentinel conditions
+
+`None` is not an error — it is a valid outcome.
 
 ### 2.3 Example
 
 ```
 pure findUser(id num) : Maybe<User>
-  id == 42 -> Some(User(name: 'Alice', age: 30))
+  id == 42 -> Some(User('Alice', 30))
   _ -> None
 ```
 
-### 2.4 Handling `Maybe` Values
+### 2.4 Consuming `Maybe`
 
-Values are extracted via pattern matching:
+The only way to access a `Maybe` value is via pattern expressions:
 
 ```
-describeUser(m Maybe<User>) : string
+pure describeUser(m Maybe<User>) : string
   Some(user) -> user.name
   None -> 'User not found'
 ```
 
-## 3. The `Result<T, E>` Type
+There is no implicit unwrapping and no default path.
+
+## 3. `Result<T, E>` — **Explicit Failure**
 
 ### 3.1 Definition
 
-`Result<T, E>` represents a computation that may fail with an explicit error.
+`Result<T, E>` represents a computation that may fail with a reason.
 
 ```
-type Result<T, E>
+choice Result<T, E>
   Ok(value T)
   Err(error E)
 ```
 
-A value of type `Result<T, E>` is either:
+A `Result<T, E>` value is exactly one of:
 
-`Ok (value)` — successful computation
+* `Ok(value)` — successful result
 
-`Err(error)` — failure with an error value
+* `Err(error)` — failure with an explicit error value
 
 ### 3.2 When to Use `Result`
 
-Use `Result` when:
+Use `Result<T, E>` when:
 
 * failure is **meaningful**
 
-* an error reason must be preserved
+* an explanation must be preserved
 
-* the caller is expected to react differently to different failures
+* different failure causes matter to the caller
 
 Typical use cases:
 
@@ -124,9 +131,11 @@ Typical use cases:
 
 * I/O
 
-* FFI calls
+* FFI boundaries
 
 * business rules
+
+Failure is part of the domain model.
 
 ### 3.3 Example
 
@@ -136,19 +145,23 @@ pure parseNumber(text string) : Result<num, string>
   _ -> Err('Invalid number')
 ```
 
-### 3.4 Handling `Result` Values
+### 3.4 Consuming `Result`
 
 ```
-formatResult(r Result<num, string>) : string
+pure formatResult(r Result<num, string>) : string
   Ok(n) -> 'Parsed: ' + n
   Err(e) -> 'Error: ' + e
 ```
 
-## 4. Composition and Chaining
+All outcomes are handled explicitly.
+
+## 4. Composition
 
 Both `Maybe` and `Result` compose naturally using pure functions.
 
-### 4.1 Chaining `Maybe`
+No special syntax is required.
+
+### 4.1 Composing `Maybe`
 
 ```
 pure increment(m Maybe<num>) : Maybe<num>
@@ -156,7 +169,7 @@ pure increment(m Maybe<num>) : Maybe<num>
   None -> None
 ```
 
-### 4.2 Chaining `Result`
+### 4.2 Composing `Result`
 
 ```
 pure incrementResult(r Result<num, string>) : Result<num, string>
@@ -164,37 +177,36 @@ pure incrementResult(r Result<num, string>) : Result<num, string>
   Err(e) -> Err(e)
 ```
 
-No special syntax is required.
+Failure automatically propagates by construction.
 
-Composition is explicit and predictable.
+## 5. Purity and Failure
 
-## 5. Purity and Error Handling
+* Returning `Maybe` or `Result` does **not** affect purity
 
-* Functions returning `Maybe` or `Result` are still **pure**
-
-* Errors do not introduce side effects
+* Failure does not imply effects
 
 * No hidden control flow exists
 
 * All outcomes are statically visible
 
-A pure function **may fail**, but it may never throw.
+* A pure function may model failure —
+but it may never throw, abort, or escape.
 
-## 6. Error Handling and FFI
+## 6. FFI and Failure Semantics
 
-### 6.1 FFI Boundary Rules
+### 6.1 Boundary Rules
 
-Foreign Function Interface (FFI) calls introduce impurity by definition.
+Foreign code is inherently effectful.
 
-Purefun enforces the following rules:
+Purefun enforces strict boundaries:
 
-* **All FFI-bound functions are** `side`
+* All FFI-exposed functions are `side`
 
-* **FFI failures must be surfaced as** `Result`
+* All FFI failures must be surfaced as `Result`
 
-* **No foreign exceptions may escape into Purefun**
+* No foreign exceptions may cross into Purefun
 
-* **Undefined behavior is forbidden at the language boundary**
+* Undefined behavior is not representable
 
 ### 6.2 Example FFI Binding
 
@@ -202,15 +214,15 @@ Purefun enforces the following rules:
 side ffi_readFile(path string) : Result<string, IOError>
 ```
 
-At the Purefun boundary:
+At the boundary:
 
 * crashes are caught
 
-* exceptions are converted
+* foreign exceptions are converted
 
-* errors are represented explicitly
+* failures become explicit values
 
-### 6.3 Re-entering Pure Code
+### 6.3 Returning to Pure Code
 
 ```
 pure parseConfig(r Result<string, IOError>) : Result<Config, ConfigError>
@@ -224,35 +236,20 @@ This preserves:
 
 * determinism
 
-* safety
+* composability
 
-## 7. Summary of Rules
+## 7. Summary
 
-* Use `Maybe<T>` when a value may be missing
+* Use `Maybe<T>` for optional values
 
-* Use `Result<T, E>` when a computation may fail
+* Use `Result<T, E>` for meaningful failure
 
-* Pattern matching is the only way to extract values
+* Pattern expressions are the only access mechanism
 
-* No exceptions exist in Purefun
+* No exceptions exist
 
-* All failures are explicit and typed
+* No failure is implicit
 
-* FFI errors must be contained as `Result`
+* All outcomes are typed and visible
 
-* Pure functions never observe hidden failures
-
-## Final Guarantee
-
-Purefun’s error model guarantees that:
-
-* **no failure is invisible**
-
-* **no error is accidental**
-
-* **no pure function is dishonest**
-
-* **no undefined state can exist**
-
-Error handling in Purefun is not a workaround —
-it is a **first-class, principled part of the language design**.
+* FFI failures are contained and modeled
