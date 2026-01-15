@@ -23,5 +23,5 @@
 * [Modules-and-packaging](Modules-and-packaging)
 * [Type-inference-and-type-system-semantics](Type-inference-and-type-system-semantics)
 * [Numeric-semantics](Numeric-semantics)
-* [Debug-mode](Debug-mode)
+* [Side-Blocks](Side-Blocks)
 * [Choice-Types](Choice-Types)
