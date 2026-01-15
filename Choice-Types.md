@@ -4,25 +4,27 @@ Purefun has two fundamental ways of defining data:
 
 * `choice` — complementary data (alternatives / outcomes)
 
-This page explains **why** `choice` **exists**, how it differs from `type`, and when it should be used.
+This document explains **why** `choice` **exists**, how it differs from `type`, and when it should be used.
 
-## 1. Why `choice` exists
+## 1. Why choice exists
 
 A `type` answers the question:
 
-* What fields does this value contain?
+* *What fields does this value contain?*
 
 A `choice` answers a different question:
 
-* Which situation are we in, and what data belongs to that situation?
+* *Which situation are we in, and what data belongs to that situation?*
 
-These are **complementary**, not competing concepts.
+These questions are fundamentally different.
 
-Many problems cannot be modeled correctly with only structs.
+They are **complementary**, not competing concepts.
 
-## 2. Struct types (`type`)
+Many real-world problems cannot be modeled correctly using only structured data.
 
-A `type` always contains **all** of its fields.
+## 2. Structured types (`type`)
+
+A `type` always contains all of its fields.
 
 ```
 type Point
@@ -36,11 +38,11 @@ If you have a `Point`, you always have:
 
 * a `y`
 
-There is no ambiguity.
+There is no ambiguity and no conditional presence of data.
 
 ## 3. Choice types (`choice`)
 
-A `choice` represents **one of several mutually exclusive states**.
+A choice represents **one of several mutually exclusive states**.
 
 ```
 choice Shape
@@ -48,67 +50,67 @@ choice Shape
   rectangle(width num, height num)
 ```
 
-A `Shape` is **exactly one** of:
+A Shape is **exactly** one of:
 
-* a `circle`
+* `circle`
 
-* a `rectangle`
+* `rectangle`
 
-Each state has its **own data**, and only that data exists.
+Only the data belonging to the active alternative exists.
 
-This is sometimes described as:
+This concept is sometimes called:
 
-* “an enum with data”
+* an enum with data
 
-* “a tagged union”
+* a tagged union
 
-* “a sum type”
+* a sum type
 
-But in Purefun, it is simply a **choice**.
+In Purefun, it is simply a `choice`.
 
 ## 4. Mental model
 
-You can think of a choice as:
+A `choice` can be understood as:
 
-* A **named set of alternatives**
+* a **named set of alternatives**
 
-* Where each alternative may carry data
+* where each alternative may carry its own data
 
-* And only one alternative is active at a time
+* and **only one alternative can exist at a time**
 
-This is similar to a `union` in C/C++, but:
+This is similar in spirit to unions in lower-level languages, but with:
 
-* safe
+* no invalid states
 
-* explicit
+* no unchecked access
 
-* enforced by the type system
+* full compiler enforcement
 
-## 5. Why choice is needed (the complement to `type`)
+## 5. `choice` as the complement to `type`
 
-Some concepts are *not* “a thing with fields”.
+Some concepts are not “a thing with fields”.
 
-They are:
+They are inherently conditional:
 
-* success **or** failure
+* success or failure
 
-* value or **no** value
+* value or absence
 
-* one case **or** another case
+* one case or another
 
 Trying to model these with structs leads to:
 
 * nullable fields
 
-* flags
+* boolean flags
 
-* invalid states
+* partially valid states
 
-`choice` prevents invalid states by construction.
+`choice` prevents these problems by construction.
 
-Example: `Defined[T]`
+## 6. Example: optional presence
 
-Sometimes a value exists, sometimes it doesn’t.
+Sometimes a value may or may not exist.
 
 ```
 choice Defined[T]
@@ -116,23 +118,18 @@ choice Defined[T]
   yes(value T)
 ```
 
-This says:
+This expresses exactly two possibilities:
 
 * `no()` → no value exists
 
 * `yes(value)` → a value exists, and it is of type `T`
 
-If a function returns `Defined[num]`, it **must** return either:
+If a function returns `Defined[num]`, it **must** return one of these two cases.
+No third state is possible.
 
-* `no()`
+## 7. Choice in the atom layer: division
 
-* `yes(someNumber)`
-
-There is no third option.
-
-## 6. Choice in the atom layer: division
-
-Some operations **cannot always succeed**.
+Some operations cannot always succeed.
 
 Division is the canonical example.
 
@@ -142,13 +139,13 @@ div(a num, b num) : Result[num, DivError]
 
 Division may:
 
-* succeed → return a number
+* succeed → produce a value
 
 * fail → division by zero
 
-This cannot be modeled safely with a plain `num`.
+This cannot be modeled safely with a plain numeric type.
 
-## 7. Division result as a choice
+8. Division result as a choice
 
 ```
 choice DivError
@@ -159,17 +156,25 @@ choice Result[Ok, Err]
   err(error Err)
 ```
 
-Now `div` is total and explicit:
+This makes `div`:
 
-* No hidden exceptions
+* total
 
-* No magic values
+* explicit
 
-* No undefined behavior
+* safe
 
-The caller **must** handle both cases.
+There are:
 
-## 8. Why `Result`, not `Defined`, for `div`
+* no hidden exceptions
+
+* no sentinel values
+
+* no undefined behavior
+
+The caller must handle all cases.
+
+## 9. Why Result, not Defined
 
 `Defined[T]` answers:
 
@@ -177,52 +182,52 @@ The caller **must** handle both cases.
 
 `Result[Ok, Err]` answers:
 
-“Did this succeed, or fail — and why?”
+“Did this succeed or fail — and why?”
 
-Division fails *for a reason*, so `Result` is the correct choice.
+Division fails **for a reason**, so `Result` is the correct abstraction.
 
-## 9. Single-state choices
+10. Single-state choices
 
-A `choice` may legally have only one state:
+A `choice` may legally contain only one alternative:
 
 ```
 choice Authenticated
   authenticated()
 ```
 
-This represents a **named** fact or **proof**, not data.
+This represents a **named fact** or **proof**, not data.
 
 Single-state choices are:
 
-* allowed
+* valid
 
-* rare
+* intentional
 
-* useful when the *name* itself carries meaning
+* uncommon
 
-They should not be used to represent “nothing”.
+They should not be used to represent “nothing”, but rather to make a specific state explicit and type-safe.
 
-## 10. When to use choice
+## 11. When to use `choice`
 
 Use `choice` when:
 
-* There are multiple valid outcomes
+* multiple outcomes are valid
 
-* States are mutually exclusive
+* states are mutually exclusive
 
-* Each state has different data
+* different states carry different data
 
-* You want to make invalid states impossible
+* you want to make invalid states impossible
 
-## 11. Summary
+## 12. Summary
 
-`type` → *all fields always exist*
+* `type` → all fields always exist
 
-`choice` → *exactly one state exists*
+* `choice` → exactly one alternative exists
 
-They solve **different problems**
+They solve different problems.
 
-Together, they form Purefun’s core data model
+Together, they form Purefun’s core data model.
 
-* If `type` describes **what something is**,
+If `type` describes **what something is**,
 `choice` describes **what happened**.
