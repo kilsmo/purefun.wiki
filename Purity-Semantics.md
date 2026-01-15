@@ -1,14 +1,25 @@
+Purity is a **fundamental semantic property** in Purefun.
+Every function explicitly declares whether it is pure or effectful, and the compiler enforces the guarantees that follow.
+
+There is **no implicit purity**.
+
 ## 1. Overview
 
-Every function in Purefun is explicitly annotated as one of:
+Every function member in Purefun is declared as exactly one of:
 
-* `pure` — no side effects, fully deterministic
+* `pure` — fully deterministic, no observable effects
 
-* `side` — may perform side effects (I/O, state, external interaction)
+* `side` — may perform observable effects
 
-These annotations define the function’s **semantic guarantees** and are enforced by the compiler.
+This declaration defines:
 
-There is no default purity.
+* what the function is allowed to do
+
+* which other functions it may call
+
+* how the compiler may reason about it
+
+Purity is **part of the function’s meaning**, not an optimization hint.
 
 ## 2. Pure Functions
 
@@ -16,22 +27,41 @@ There is no default purity.
 
 A `pure` function:
 
-* has **no side effects**
+* performs **no observable side effects**
 
-* always produces the same output for the same input
+* always returns the same value for the same arguments
 
-* cannot observe time, randomness, I/O, or external state
+* cannot observe or depend on:
 
+  * I/O
 
-**Implications**
+  * time
 
-* Safe to execute in parallel
+  * randomness
 
-* Safe to memoize, inline, and reorder
+  * global or external state
 
-* Cannot call `side` functions
+**Semantic Guarantees**
 
-* May call other `pure` functions freely
+Because a pure function has no effects:
+
+* it is referentially transparent
+
+* it may be evaluated zero, one, or many times
+
+* evaluation order does not matter
+
+* it is safe to inline, memoize, reorder, or parallelize
+
+**Call Rules**
+
+A `pure` function:
+
+may call other `pure` functions
+
+**may not** call `side` functions
+
+This restriction is absolute and statically enforced.
 
 **Examples**
 
@@ -46,62 +76,95 @@ pure factorial(n num, acc num = 1) : num
   _ -> self(n - 1, acc * n)
 ```
 
-`self()` is used for recursive calls, including in anonymous functions.
+`self()` is the only way to refer to the current function, including for recursive calls.
 
 ## 3. Recursion and Purity
 
-* Recursive calls do not affect purity
+Recursion has no impact on purity.
 
-* Tail recursion is an optimization concern, not a semantic feature
+* Recursive calls are semantically equivalent to ordinary function calls
 
-* All recursion is expressed explicitly via `self()`
+* Tail recursion is a compilation concern, not a language feature
+
+* All recursion is explicit and visible via `self()`
+
+A recursive function is pure if and only if it obeys the purity rules.
 
 ## 4. Side Functions
 
 **Definition**
 
-A `side` function may perform observable effects, including:
+A `side` function may perform **observable effects**, such as:
 
-* I/O
+* input or output
 
-* mutation
+* interaction with external systems
 
-* FFI calls
+* mutable state
 
-* interaction with the external world
+* foreign function calls
 
-**Restrictions**
+Side functions define **effect boundaries** in a program.
 
-* Cannot be called from `pure` functions
+**Call Rules**
 
-* May call both `pure` and other `side` functions
+A `side` function:
 
-* Must still have a well-defined return type
+* may call both `pure` and other `side` functions
 
-**Side Function Return Values**
+* **may not** be called from a `pure` function
 
-* A side function **may or may not return a value**.
+This ensures that effects never leak into pure code.
 
-* If a side function **does not return a value**, it **must not** declare a return type.
+## 5. Return Values in Side Functions
 
-* If a side function **returns a value**, its return type **must be explicitly declared**.
+Side functions are explicit about return values.
 
-* There is **no implicit return type** visible to the programmer.
+* A side function **may return a value**
 
-**Example**
+* A side function **may return nothing**
+
+Rules:
+
+* If a side function returns a value, it **must declare a return type**
+
+* If it returns nothing, **no return type is declared**
+
+* There is no implicit or inferred return type
+
+**Example (no return value)**
 
 ```
 side printHello()
-  printLine("Hello world")
+  printLine('Hello world')
 ```
 
-## 5. Notes
+**Example (with return value)**
 
-* Side functions explicitly mark effect **boundaries**
+```
+side readConfig() : string
+  readFile('config.txt')
+```
+
+## 6. Design Notes
+
+* Purity is explicit and enforced
 
 * Effects are never implicit
 
-* Pure code remains referentially transparent
+* Pure code remains fully referentially transparent
 
-* This separation enables safe parallelism, reasoning, and optimization
+* Side code clearly marks interaction with the outside world
 
+This strict separation allows Purefun to combine:
+
+* strong semantic guarantees
+
+* aggressive optimization
+
+* predictable behavior
+
+* safe parallel execution
+
+In Purefun, effects are not hidden —
+they are **declared, contained, and controlled**.
