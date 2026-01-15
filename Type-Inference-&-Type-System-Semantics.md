@@ -1,51 +1,65 @@
-Purefun uses a **static, sound, and minimal type system** designed for clarity and predictability. All named functions declare full type signatures, while internal expressions use inference to keep code concise. The system is deeply integrated with Purefun’s purity model: pure functions never perform effects, and side functions explicitly declare when effects are allowed.
+Purefun uses a **static, sound, and deliberately minimal type system** designed for clarity, predictability, and long-term maintainability.
 
-This page defines how types work, how inference operates, and how purity interacts with the type system.
+All *named* functions declare complete type signatures.
+All *internal* expressions rely on local type inference.
+
+The type system is tightly integrated with Purefun’s purity model:
+**effects are explicit, types are stable, and inference never hides behavior.**
 
 ## 1. Overview of the Type System
 
-Purefun uses:
+Purefun’s type system has the following properties:
 
-* **Static typing**: all types known and checked at compile time
+* **Static typing**
+  All types are known and checked at compile time.
 
-* **Required function signatures** for all named functions
+* **Required signatures for named functions**
+  Every named function declares parameter and return types.
 
-* **Lowercase primitive types**: `int`, `num`, `bool`, `string`
+* **Lowercase primitive types**
+`int`, `num`, `bool`, `string
 
-* **PascalCase type declarations**: `User`, `List<T>`, `Maybe<T>`
+* **PascalCase named types**
+`User`, `List<T>`, `Maybe<T>`
 
-* **Local type inference**, never requiring annotations inside functions
+* **Local type inference only**
+No global or backward inference.
 
 * **No expression-level type annotations**
+Types are declared only at boundaries.
 
-* **Parametric polymorphism** for ADTs and functions
+* **Parametric polymorphism**
+For functions and algebraic data types.
 
-* **Purity-aware typing**: the type system and purity rules align cleanly
+* **Purity-aware typing**
+The type system and purity rules are aligned but orthogonal.
 
-The guiding principle:
+**Design principle**
 
-* **Explicit at boundaries. Inferred inside. Always predictable.**
+**Explicit at boundaries. Inferred inside. Always predictable.**
 
 ## 2. Function Signatures (Required)
 
-Every named function must declare parameter types and a return type.
+Every named function must declare a full type signature.
 
 ```
 pure sum(a int, b int): int
   a + b
 ```
 
-**Side functions**
+Function signatures serve as:
 
-A side function:
+* API contracts
 
-* is declared with `side`
+* Documentation
 
-* may perform effects
+* Compilation boundaries
 
-* **may or may not return a value**
+* Versioning anchors
 
-Examples:
+**Side Functions**
+
+Side functions are explicitly marked:
 
 ```
 side logMessage(msg string)
@@ -57,122 +71,151 @@ side readLine(): string
 
 Rules:
 
-* pure functions cannot call side functions
+* `pure` functions **cannot** call `side` functions
 
-* side functions may call pure and side functions
+* `side` functions **may** call both `pure` and `side` functions
+
+* Side functions may return a value or return nothing
+
+Purity is enforced semantically, not syntactically.
 
 ## 3. Local Type Inference
 
-Inside function bodies, all variables and expressions are inferred:
+Inside function bodies, all variables and expressions are inferred.
 
 ```
-double(x int): int =
-  y = x * 2     // y inferred as int
-  msg = 'hi!'   // msg inferred as string
+pure double(x int): int
+  y = x * 2     # y inferred as int
+  msg = 'hi!'   # msg inferred as string
   y
 ```
 
-Notes:
+Properties:
 
-* no `: type` allowed for bindings
+* No `: type` allowed on local bindings
 
-* inference is straightforward and local
+* Inference is **single-pass and local**
 
-* the compiler never infers backwards from the return type
+* The compiler never infers types backward from the return type
+
+This avoids fragile inference chains and improves error locality.
 
 ## 4. Anonymous Function Type Inference
 
-Anonymous functions infer parameter types from context:
+Anonymous functions rely entirely on context for typing.
 
 ```
-applyTwice(f, x) =
+pure applyTwice(f, x)
   f(f(x))
 
 result =
   applyTwice(n -> n + 1, 10)
 ```
 
-Here, `n` is inferred as int because of how applyTwice is used.
+Here:
 
-When inference fails:
+`n` is inferred as `int`
+
+`f` is inferred as `int -> int`
+
+If no context exists:
 
 ```
 f = x -> x
 ```
 
-Error: parameter type cannot be inferred.
+This is a compile error.
 
-Solution: declare a named function:
+**Reason:**
+
+There is no contextual type to infer `x`.
+
+**Resolution**
+
+Lift the logic into a named function with an explicit signature:
 
 ```
-identity(x: T): T = x
+pure identity(x T): T
+  x
 ```
 
-Anonymous functions rely entirely on context for typing.
+Anonymous functions are intentionally limited to avoid implicit polymorphism.
 
 ## 5. Parametric Polymorphism (Generics)
 
-Purefun uses generics for ADTs and functions. Names use PascalCase:
+Purefun supports parametric polymorphism for:
 
-type List<T>
-  Empty
-  Node(value: T, rest: List<T>)
+* Algebraic data types
 
-Example polymorphic function:
+* Function signatures
+
+**ADT Example**
 
 ```
-map(list: List<T>, f: T -> U): List<U> =
+type List<T>
+  Empty
+  Node(value T, rest List<T>)
+```
+
+** Polymorphic Function**
+
+```
+pure map(list List<T>, f T -> U): List<U>
   ...
 ```
 
-Properties:
+Rules:
 
-* generics are always declared explicitly
+* Type parameters are **always declared explicitly**
 
-* callers never specify type parameters
+* Callers never specify type arguments
 
-* inference resolves type arguments automatically
+* Type arguments are inferred at call sites
 
-* generics appear only in type declarations and signatures, not expressions
+* Generics appear only in declarations and signatures
+
+No generics appear in expressions.
 
 ## 6. Type Generalization
 
-Purefun generalizes type variables only in:
+Type variables are generalized **only at explicit boundaries**:
 
-* function signatures
+* Function signatures
 
 * ADT declarations
 
 Example:
 
 ```
-makePair(a A, b B): (A, B) =
+pure makePair(a A, b B): (A, B)
   (a, b)
 ```
 
-Local variables are monomorphic:
+Local bindings are **monomorphic**:
 
 ```
-x = []   // x is List<Unknown>, *not* generic
+x = []
 ```
 
-If polymorphism is needed, lift the logic into a function with explicit type parameters.
+Here, `x` is a single concrete list type, not a generic one.
 
-This keeps inference predictable and eliminates surprising errors often seen in more complex systems.
+If polymorphism is required, the logic must be lifted into a function.
+
+This avoids the surprising behaviors and complexity found in more aggressive inference systems.
 
 ## 7. Type Checking Rules
 
 ### 7.1 Purity Enforcement
 
-* `pure` → cannot call `side`
+* `pure` → may call only pure functions
 
-* `side` → can call anything
+* `side` → may call pure or side functions
 
-* purity affects behavior, not type syntax
+* Purity affects **what may be called**, not how types are written
 
 ### 7.2 Exhaustive Pattern Matching
 
-Purefun’s match uses no keyword. It is indentation-based and must be total:
+Pattern matching is indentation-based and must be total:
 
 ```
 value
@@ -180,90 +223,104 @@ value
   None    -> 0
 ```
 
-Missing cases produce a compile error.
+Missing cases are compile-time errors.
+
+There is no default or catch-all case.
 
 ### 7.3 No Implicit Conversions
 
-Purefun does not coerce types:
+Purefun performs **no implicit type coercions**:
 
-* int is not auto-converted to num
+* `int` is not converted to `num`
 
-* bool is not comparable to int
+* `bool` is not comparable to int
 
-* string concatenation works only on strings
+* String concatenation applies only to strings
 
-Everything stays explicit.
+All conversions must be explicit.
 
-### 7.4 Unused Variables
+### 7.4 Unused Bindings
 
-Warnings are produced for:
+The compiler emits warnings for:
 
-* unused locals
+* Unused local variables
 
-* unused parameters
+* Unused parameters
 
-* unused functions (unless marked internal for modules)
+* Unused functions (unless internal to a module)
+
+Warnings are non-fatal but intentional.
 
 ## 8. Type Aliases
 
-Aliases provide clarity:
+Type aliases improve readability:
 
 ```
 type UserId = int
-type Score = int
+type Score  = int
 ```
 
 Aliases:
 
-* do not create new semantic types
+* Do not create new semantic types
 
-* have no runtime cost
+* Have no runtime cost
 
-* exist for readability only
+* Exist purely for clarity
+
+They are fully transparent to the type checker.
 
 ## 9. Error Messages & Diagnostics Philosophy
 
-Compiler errors are:
+Compiler diagnostics are designed to be:
 
-* short
+* Short
 
-* specific
+* Precise
 
-* non-academic
+* Non-academic
 
-* designed for beginners and experts
+* Actionable
 
 Example:
 
-Error: cannot infer the parameter type of this anonymous function
-Hint: use a named function with an explicit signature
+**Error:** cannot infer parameter type of anonymous function
 
-Type errors, purity errors, and pattern errors are clearly separated.
+**Hint:** define a named function with an explicit signature
+
+Type errors, purity errors, and pattern errors are reported separately.
+
+No cascading noise. No cryptic theory terms.
 
 ## 10. Summary
 
-Purefun’s type system is designed to be:
+Purefun’s type system is:
 
-* **simple but expressive**
+* **Static and sound**
 
-* **explicit where it matters**
+* **Minimal by design**
 
-* **inferred where it helps**
+* **Explicit at boundaries**
 
-* **fully purity-aware**
+* **Locally inferred**
 
-* **generic without complexity**
+* **Purity-aware**
 
-* **free from implicit conversions**
+* **Generic without complexity**
 
-* **clear and deterministic**
+* **Free of implicit behavior**
 
-This gives developers a system that is:
+The result is a system that is:
 
 * predictable
 
 * safe
 
-* ergonomic
+* readable
 
-* possibly the cleanest static type system in its class
+* scalable
+
+* and boring in exactly the right ways
+
+If the compiler accepts your program,
+it means what it says—and nothing more.
