@@ -26,9 +26,10 @@ Side Blocks provide a way to do this **without weakening purity, without hidden 
 
 A Side Block is introduced using the `=>` marker.
 
+```
 =>
   printLine('debug message')
-
+```
 
 Rules:
 
