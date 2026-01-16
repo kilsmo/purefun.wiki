@@ -134,25 +134,28 @@ double = makeMultiplier(2)
 double(10)
 ```
 
-The returned function forms a closure, capturing k.
+The returned function forms a closure, capturing `k`.
 
 Captured values:
 
-are immutable
+* are immutable
 
-are fixed at definition time
+* are fixed at definition time
 
-cannot be modified or reassigned
+* cannot be modified or reassigned
 
-5. Higher-Order Functions with Recursion
+## 5. Higher-Order Functions with Recursion
 
 Higher-order functions and recursion compose cleanly.
 
+```
 pure applyNTimes(f (num) : num, x num, n num) : num
   n <= 0 -> x
   _ -> self(f, f(x), n - 1)
+```
 
 Usage with an Anonymous Function
+
 # returns 6
 applyNTimes(
   (x num) : num
@@ -164,41 +167,41 @@ applyNTimes(
 
 All functions involved remain:
 
-pure
+* pure
 
-referentially transparent
+* referentially transparent
 
-free of hidden effects
+* free of hidden effects
 
-6. Guarantees and Restrictions
+## 6. Guarantees and Restrictions
 
 Purefun enforces the following guarantees:
 
-All higher-order functions are fully type-checked
+* All higher-order functions are fully type-checked
 
-Anonymous functions are always pure
+* Anonymous functions are always pure
 
-Side effects cannot be introduced inline
+* Side effects cannot be introduced inline
 
-Effects must be contained in named side functions
+* Effects must be contained in named side functions
 
-Captured bindings are immutable
+* Captured bindings are immutable
 
-Recursive and higher-order patterns are predictable and analyzable
+* Recursive and higher-order patterns are predictable and analyzable
 
-7. Summary
+## 7. Summary
 
-Functions are first-class values
+* Functions are first-class values
 
-Higher-order functions may take and return functions
+* Higher-order functions may take and return functions
 
 Anonymous functions:
 
-are always pure
+* are always pure
 
-require explicit parameter and return types
+* require explicit parameter and return types
 
-may form closures
+* may form closures
 
 Recursion uses self() uniformly
 
