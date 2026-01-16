@@ -32,7 +32,7 @@ addX(5)   # -> 15
 
 ## 2. What Is a Closure?
 
-A **closure**is a function together with the immutable bindings it captures from its lexical environment.
+A **closure** is a function together with the immutable bindings it captures from its lexical environment.
 
 In Purefun:
 
@@ -62,7 +62,7 @@ Functions may capture:
 
 * Types
 
-* **Capabilities explicitly bound via capability blocks** (`fun:`, `atom:`, `ppm:`, `:`)
+* **Capabilities explicitly bound via members in a section** (`fun:`, `atom:`, `ppm:`, `:`)
 
 They may not *capture*:
 
