@@ -98,12 +98,12 @@ Example — mapping over a list:
 ```
 numbers = List<int>(1, 2, 3, 4, 5)
 
+# List<int>(1, 4, 9, 16, 25)
 squared = map(
   (x int) : int
     x * x,
   numbers
 )
-# List<int>(1, 4, 9, 16, 25)
 ```
 
 Common higher-order iteration functions include:
