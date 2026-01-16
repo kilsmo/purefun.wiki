@@ -64,7 +64,7 @@ Rules:
 
 This is the **only phase** where reusable top-level bindings may be declared
 
-** Execution Phase**
+**Execution Phase**
 
 Used for evaluation and effects.
 
