@@ -25,7 +25,8 @@ pure addX(n num) : num
 Calling:
 
 ```
-addX(5)   # -> 15
+# -> 15
+addX(5)
 ```
 
 `addX `permanently captures `x = 10` from its defining environment.
@@ -62,7 +63,7 @@ Functions may capture:
 
 * Types
 
-* **Capabilities explicitly bound via members in a section** (`fun:`, `atom:`, `ppm:`, `:`)
+* **Capabilities explicitly bound via members in a section** (`fun:`, `atom:`, `package:`, `:`)
 
 They may not *capture*:
 
@@ -98,7 +99,8 @@ doublePlusX =
 Calling:
 
 ```
-doublePlusX(5)   # -> 12
+# -> 12
+doublePlusX(5)
 ```
 
 The anonymous function captures `x` from its lexical scope.
@@ -162,8 +164,11 @@ Usage:
 ```
 checkAge = rangeChecker(0, 120)
 
-checkAge(25)    # -> true
-checkAge(500)   # -> false
+# -> true
+checkAge(25)
+
+# -> false
+checkAge(500)
 ```
 
 `checkAge` permanently captures `min` and `max`.
