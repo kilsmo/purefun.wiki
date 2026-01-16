@@ -203,7 +203,7 @@ Anonymous functions:
 
 * may form closures
 
-Recursion uses self() uniformly
+Recursion uses `self()` uniformly
 
 Tail recursion applies to both named and anonymous functions
 
