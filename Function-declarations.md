@@ -98,7 +98,7 @@ pure doubleSquare(y num) : num
   square(y) * 2
 ```
 
-4. Recursive Functions
+## 4. Recursive Functions
 
 Rules:
 
