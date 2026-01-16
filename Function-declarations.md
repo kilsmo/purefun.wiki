@@ -166,7 +166,7 @@ Evaluation rules:
 
 * Capture is lexical and order-dependent
 
-* Pure functions may be recursive using self(...)
+* Pure functions may be recursive using `self(...)`
 
 * Side functions may not be recursive
 
