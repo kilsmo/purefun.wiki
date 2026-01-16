@@ -100,6 +100,7 @@ pure factorial =
   (i int) : int
     i <= 1 -> 1
     _ -> i * self(i - 1)
+```
 
 Usage
 
