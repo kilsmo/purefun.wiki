@@ -48,7 +48,7 @@ Purefun files are processed in **two ordered phases**:
 
 **Declaration Phase**
 
-Used to introduce reusable names.
+Used to introduce reusable members.
 
 Includes:
 
