@@ -94,8 +94,11 @@ Rules:
 Fields are accessed using **dot notation**:
 
 ```
-john.name           # 'John'
-john.address.city   # 'Bigtown'
+# 'John'
+john.name
+
+# 'Bigtown'
+john.address.city
 ```
 
 Rules:
@@ -139,14 +142,3 @@ Only the specified fields are replaced; all other fields are preserved.
 * Prefer **named argument construction**
 * Prefer **immutable updates** over reconstruction
 * Use nested structures for logically grouped data
-
-### Future Extensions
-
-Purefun may later introduce additional type categories, such as:
-
-* Tuples
-* Enums / sum types
-* Generics
-* Additional structural type forms
-
-These are not part of the current language definition.
