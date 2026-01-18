@@ -85,8 +85,12 @@ Inside function bodies, all variables and expressions are inferred.
 
 ```
 pure double(x int): int
-  y = x * 2     # y inferred as int
-  msg = 'hi!'   # msg inferred as string
+  # y inferred as int
+  y = x * 2
+
+  # msg inferred as string
+  msg = 'hi!'
+
   y
 ```
 
