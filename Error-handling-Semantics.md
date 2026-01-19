@@ -23,15 +23,15 @@ Purefun provides two core **choice types** for modeling failure:
 
 Error semantics in Purefun follow these rules:
 
-**1. No exceptions exist**
+1. No exceptions exist
 
-**2. Failure is modeled as data
+2. Failure is modeled as data
 
-**3. All failure is explicit
+3. All failure is explicit
 
-**4. Purity is never weakened
+4. Purity is never weakened
 
-**5. Undefined states are forbidden
+5. Undefined states are forbidden
 
 If a function can fail, that fact must appear in its return type.
 
