@@ -17,17 +17,17 @@ Both types encourage **explicit handling of absence and failure**, making progra
 
 ```
 choice Maybe<T>
-  Some(value T)
-  None
+  yes(value T)
+  No
 ```
 
-`Some` and `None` are the *only* possible shapes of a `Maybe` value.
+`yes` and `no` are the *only* possible shapes of a `Maybe` value.
 
 ### 1.1 Construction
 
 ```
-x = Some(42)
-y = None
+x = yes(42)
+y = no
 ```
 
 There is no implicit default, null, or undefined value.
@@ -40,8 +40,8 @@ The **only** way to access a `Maybe` value is through a pattern expression.
 
 ```
 pure describe(m Maybe<T>) : string
-  Some(v) -> 'Value: ' + v
-  None -> 'No value'
+  yes(v) -> 'Value: ' + v
+  no -> 'No value'
 ```
 
 Key properties:
@@ -59,13 +59,13 @@ Returning an optional result from a function:
 ```
 pure findIndex(list List<T>, target T) : Maybe<num>
   list
-    Empty -> None
+    Empty -> No
     Node(head, tail) ->
       head == target ->
-        Some(0)
+        yes(0)
       _ ->
         self(tail)
-          Some(i) -> Some(i + 1)
+          yes(i) -> yes(i + 1)
           None -> None
 ```
 
