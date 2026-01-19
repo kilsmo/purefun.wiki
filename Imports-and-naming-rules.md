@@ -128,6 +128,52 @@ Examples:
 
 ---
 
+## 3. Member Binding Forms
+
+Each entry inside a section binds one member from the referenced namespace.
+
+There are two binding forms:
+
+1. Direct binding
+
+```
+name
+```
+
+* Binds the remote member name
+
+* The local name is also name
+
+**Example imports**
+
+```
+fun:io
+  print
+  readFile
+```
+
+2. Renamed binding
+
+```
+localName.remoteName
+```
+
+* Binds the remote member remoteName
+
+* Introduces it locally under the name localName
+
+Only the local name is visible in the rest of the file.
+
+**Example imports**
+
+```
+fun:io
+  writer.Writer
+  reader.Reader
+```
+
+Use writer to access the remote Writer, and reader to access the remote Reader.
+
 ## 3. Import Lines
 
 Each indented line imports **one remote symbol** and binds it locally.
@@ -167,7 +213,7 @@ readFile("file.txt")
 * Local name = full dotted name
 * Remote name = last identifier only
 
-Example:
+Exempel:
 
 ```
 fun:io
@@ -181,28 +227,6 @@ Usage:
 w = writer.Writer()
 r = reader.Reader()
 ```
-
----
-
-### 3.3 Parsing Rules
-
-* If no dot is present:
-
-  * localName = line
-  * remoteName = line
-
-* If a dot is present:
-
-  * split on the **last dot**
-  * localName = full line
-  * remoteName = last segment
-
-Restrictions:
-
-* Remote names must be single identifiers
-* Dots are **not allowed** in remote symbol names
-
----
 
 ## 4. Naming Rules
 
