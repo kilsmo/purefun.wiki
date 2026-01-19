@@ -18,7 +18,7 @@ Both types encourage **explicit handling of absence and failure**, making progra
 ```
 choice Maybe<T>
   yes(value T)
-  No
+  no
 ```
 
 `yes` and `no` are the *only* possible shapes of a `Maybe` value.
@@ -159,8 +159,8 @@ These functions preserve failure while transforming successful values.
 
 ```
 pure fromMaybe(m Maybe<T>, default T) : T
-  Some(v) -> v
-  None -> default
+  yes(v) -> v
+  no -> default
 ```
 
 ---
@@ -169,8 +169,10 @@ pure fromMaybe(m Maybe<T>, default T) : T
 
 ```
 pure parseInt(text string) : Result<num>
-  text == '' -> Error('Empty string')
-  _ -> Ok(text.toNum())  # example future stdlib feature
+  text == '' -> error('Empty string')
+
+  # example future stdlib feature
+  _ -> ok(text.toNum())
 ```
 
 This illustrates:
