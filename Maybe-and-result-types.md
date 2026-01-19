@@ -41,7 +41,7 @@ The **only** way to access a `Maybe` value is through a pattern expression.
 ```
 pure describe(m Maybe<T>) : string
   yes(v) -> 'Value: ' + v
-  no()-> 'No value'
+  no() -> 'No value'
 ```
 
 Key properties:
