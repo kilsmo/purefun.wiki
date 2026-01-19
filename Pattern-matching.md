@@ -104,8 +104,8 @@ Example with `Maybe<T>`:
 
 ```
 m
-  Some(v) -> 'Got: ' + v
-  None -> 'Missing'
+  yes(v) -> 'Got: ' + v
+  no -> 'Missing'
 ```
 
 Constructor patterns:
@@ -162,11 +162,11 @@ A pattern branch may contain multiple expressions.
 
 ```
 p
-  Some(v) ->
+  yes(v) ->
     squared = v * v
     'Squared: ' + squared
 
-  None ->
+  no ->
     'No value'
 ```
 
@@ -201,11 +201,11 @@ Because pattern matching is expression-based, pattern expressions can be nested 
 
 ```
 result
-  Ok(v) ->
+  ok(v) ->
     v > 0 -> 'Positive'
     _ -> 'Zero or negative'
 
-  Error(msg) ->
+  error(msg) ->
     'Error: ' + msg
 ```
 
