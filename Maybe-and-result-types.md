@@ -66,7 +66,7 @@ pure findIndex(list List<T>, target T) : Maybe<num>
       _ ->
         self(tail)
           yes(i) -> yes(i + 1)
-          None -> None
+          no -> No
 ```
 
 This example demonstrates:
@@ -137,16 +137,16 @@ Because `Maybe` and `Result` are ordinary choices, they work naturally with high
 
 ```
 pure mapMaybe(m Maybe<T>, fn (T -> U)) : Maybe<U>
-  Some(v) -> Some(fn(v))
-  None -> None
+  yes(v) -> yes(fn(v))
+  No -> No
 ```
 
 ### 4.2 Mapping over `Result`
 
 ```
 pure mapResult(r Result<T>, fn (T -> U)) : Result<U>
-  Ok(v) -> Ok(fn(v))
-  Error(msg) -> Error(msg)
+  ok(v) -> ok(fn(v))
+  error(msg) -> (msg)
 ```
 
 These functions preserve failure while transforming successful values.
