@@ -17,7 +17,7 @@ Purefun’s type system has the following properties:
   Every named function declares parameter and return types.
 
 * **Lowercase primitive types**
-`int`, `num`, `bool`, `string
+`int`, `num`, `bool`, `string`
 
 * **PascalCase named types**
 `User`, `List<T>`, `Maybe<T>`
