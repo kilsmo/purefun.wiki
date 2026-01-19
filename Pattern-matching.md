@@ -148,8 +148,8 @@ Example (ADT-style list):
 
 ```
 lst
-  Empty -> 0
-  Node(head, tail) -> head + self(tail)
+  empty -> 0
+  node(head, tail) -> head + self(tail)
 ```
 
 Any alternative syntax (such as `[]` or `[h | t]`) is optional sugar and does not change the core model.
