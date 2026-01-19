@@ -174,60 +174,6 @@ fun:io
 
 Use writer to access the remote Writer, and reader to access the remote Reader.
 
-## 3. Import Lines
-
-Each indented line imports **one remote symbol** and binds it locally.
-
-### 3.1 Simple Import
-
-```
-<name>
-```
-
-Local name = `<name>`
-Remote name = `<name>`
-
-Example:
-
-```
-fun:io
-  print
-  readFile
-```
-
-Usage:
-
-```
-print("Hello")
-readFile("file.txt")
-```
-
----
-
-### 3.2 Namespaced / Prefixed Import
-
-```
-<prefix>.<remoteName>
-```
-
-* Local name = full dotted name
-* Remote name = last identifier only
-
-Exempel:
-
-```
-fun:io
-  writer.Writer
-  reader.Reader
-```
-
-Usage:
-
-```
-w = writer.Writer()
-r = reader.Reader()
-```
-
 ## 4. Naming Rules
 
 Purefun enforces consistent naming conventions:
