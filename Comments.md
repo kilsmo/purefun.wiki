@@ -21,7 +21,8 @@ Example:
 Inline comments are not allowed:
 
 ```
-x = 10 # invalid
+# invalid
+x = 10
 ```
 
 ## 2. Placement and Indentation
