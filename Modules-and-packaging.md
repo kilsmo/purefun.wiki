@@ -102,7 +102,7 @@ They are unrestricted **internally**, but:
 
 * This is enforced by the compiler
 
-** Package Modules**
+**Package Modules**
 
 Package modules are stricter:
 
