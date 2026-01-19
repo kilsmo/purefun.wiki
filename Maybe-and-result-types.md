@@ -18,7 +18,7 @@ Both types encourage **explicit handling of absence and failure**, making progra
 ```
 choice Maybe<T>
   yes(value T)
-  no
+  no()
 ```
 
 `yes` and `no` are the *only* possible shapes of a `Maybe` value.
@@ -27,7 +27,7 @@ choice Maybe<T>
 
 ```
 x = yes(42)
-y = no
+y = no()
 ```
 
 There is no implicit default, null, or undefined value.
@@ -41,7 +41,7 @@ The **only** way to access a `Maybe` value is through a pattern expression.
 ```
 pure describe(m Maybe<T>) : string
   yes(v) -> 'Value: ' + v
-  no -> 'No value'
+  no()-> 'No value'
 ```
 
 Key properties:
@@ -66,7 +66,7 @@ pure findIndex(list List<T>, target T) : Maybe<num>
       _ ->
         self(tail)
           yes(i) -> yes(i + 1)
-          no -> no
+          no() -> no()
 ```
 
 This example demonstrates:
@@ -138,7 +138,7 @@ Because `Maybe` and `Result` are ordinary choices, they work naturally with high
 ```
 pure mapMaybe(m Maybe<T>, fn (T -> U)) : Maybe<U>
   yes(v) -> yes(fn(v))
-  no -> no
+  no() -> no()
 ```
 
 ### 4.2 Mapping over `Result`
@@ -160,7 +160,7 @@ These functions preserve failure while transforming successful values.
 ```
 pure fromMaybe(m Maybe<T>, default T) : T
   yes(v) -> v
-  no -> default
+  no() -> default
 ```
 
 ---
