@@ -27,7 +27,9 @@ Rebinding is **not allowed**:
 
 ```
 x = 10
-x = 20   # Error
+
+# Error
+x = 20
 ```
 
 Purefun has **no assignments** and **no variables** in the imperative sense — only immutable bindings.
@@ -124,7 +126,9 @@ Purefun allows **lexical shadowing**, where an inner binding uses the same name 
 x = 10
 
 pure f() : num
-  x = 20   # shadows outer x
+  # shadows outer x
+  x = 20
+
   x + 1
 ```
 
