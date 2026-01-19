@@ -156,6 +156,7 @@ pure applyNTimes(f (num) : num, x num, n num) : num
 
 Usage with an Anonymous Function
 
+```
 # returns 6
 applyNTimes(
   (x num) : num
@@ -163,7 +164,7 @@ applyNTimes(
   0,
   3
 )
-
+```
 
 All functions involved remain:
 
