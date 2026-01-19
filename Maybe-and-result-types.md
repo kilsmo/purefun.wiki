@@ -83,8 +83,8 @@ This example demonstrates:
 
 ```
 choice Result<T>
-  Ok(value T)
-  Error(message string)
+  ok(value T)
+  error(message string)
 ```
 
 A `Result` always contains **either** a success value **or** an error value — never both.
@@ -94,8 +94,8 @@ A `Result` always contains **either** a success value **or** an error value — 
 ### 2.1 Construction
 
 ```
-success = Ok(10)
-failure = Error('Invalid input')
+success = ok(10)
+failure = error('Invalid input')
 ```
 
 There are no exceptions and no hidden control flow.
@@ -108,8 +108,8 @@ Results are handled using the same pattern-expression mechanism.
 
 ```
 pure format(result Result<num>) : string
-  Ok(v) -> 'Result: ' + v
-  Error(msg) -> 'Error: ' + msg
+  ok(v) -> 'Result: ' + v
+  error(msg) -> 'Error: ' + msg
 ```
 
 There is no implicit success path — failures must be handled explicitly.
