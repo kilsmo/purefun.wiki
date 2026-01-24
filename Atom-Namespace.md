@@ -58,8 +58,8 @@ atom:string
   pure eq(a string, b string) : bool
   pure neq(a string, b string) : bool
   pure lt(a string, b string) : bool
-  pure lteq(a string, b string) : bool
-  pure gteq(a string, b string) : bool
+  pure lte(a string, b string) : bool
+  pure gte(a string, b string) : bool
 
   pure length(s string) : int
   pure get(s string, i int) : Maybe<char>
