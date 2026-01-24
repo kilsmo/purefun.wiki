@@ -37,16 +37,20 @@ atom:num
   pure div(a num, b num) : Result<num, DivisionByZeroError>
   
 atom:bool
-  not(b bool) : bool
-  and(a bool, b bool) : bool
-  or(a bool, b bool) : bool
+  pure not(b bool) : bool
+  pure and(a bool, b bool) : bool
+  pure or(a bool, b bool) : bool
   xor(a bool, b bool) : bool
 
-  eq(a bool, b bool) : bool
-  lt(a bool, b bool) : bool
+  pure eq(a bool, b bool) : bool
+  pure neq(a bool, b bool) : bool
+  pure lt(a bool, b bool) : bool
+  pure lte(a bool, b bool) : bool
+  pure gt(a bool, b bool) : bool
+  pure gte(a bool, b bool) : bool
 
-  toString(b bool) : string
-  toInt(b bool) : int
+  pure toString(b bool) : string
+  pure toInt(b bool) : int
 
 atom:string
   pure toCharList(s string) : List<char>   # safe observation
