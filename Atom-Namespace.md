@@ -91,11 +91,11 @@ atom:side
 
   # File / storage (minimal)
   side readFile(path string) : Maybe<string>
-  writeFile(path string, content string)
+  side writeFile(path string, content string)
 
   # Error handling
-  fail(msg string)
+  side fail(msg string)
 
   # External command / process (optional, minimal)
-  runCommand(cmd string, args List<string>) : Side<string>
+  side runCommand(cmd string, args List<string>) : string
 ```
