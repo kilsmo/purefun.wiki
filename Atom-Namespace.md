@@ -54,11 +54,12 @@ atom:bool
 
 atom:string
   pure toCharList(s string) : List<char>   # safe observation
-  pure empty() : string                     # empty string
+  pure empty() : string                    # empty string
   pure eq(a string, b string) : bool
   pure neq(a string, b string) : bool
   pure lt(a string, b string) : bool
   pure lte(a string, b string) : bool
+  pure gt(a string, b string) : bool
   pure gte(a string, b string) : bool
 
   pure length(s string) : int
@@ -70,4 +71,9 @@ atom:string
 atom:char
   pure toString(c char) : string
   pure eq(a char, b char) : bool
+  pure neq(a char, b char) : bool
+  pure lt(a string, b string) : bool
+  pure lte(a string, b string) : bool
+  pure gt(a string, b string) : bool
+  pure gte(a string, b string) : bool
 ```
