@@ -40,7 +40,7 @@ atom:bool
   pure not(b bool) : bool
   pure and(a bool, b bool) : bool
   pure or(a bool, b bool) : bool
-  xor(a bool, b bool) : bool
+  pure xor(a bool, b bool) : bool
 
   pure eq(a bool, b bool) : bool
   pure neq(a bool, b bool) : bool
@@ -98,4 +98,13 @@ atom:side
 
   # External command / process (optional, minimal)
   side runCommand(cmd string, args List<string>) : string
+
+atom:choices
+  choice Result<T, E>
+    ok(val T)
+    err(err E)
+
+  choice Maybe<T>
+    yes(val T)
+    no()
 ```
