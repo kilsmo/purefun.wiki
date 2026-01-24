@@ -72,8 +72,8 @@ atom:char
   pure toString(c char) : string
   pure eq(a char, b char) : bool
   pure neq(a char, b char) : bool
-  pure lt(a string, b string) : bool
-  pure lte(a string, b string) : bool
-  pure gt(a string, b string) : bool
-  pure gte(a string, b string) : bool
+  pure lt(a char, b char) : bool
+  pure lte(a char, b char) : bool
+  pure gt(a char, b char) : bool
+  pure gte(a char, b char) : bool
 ```
