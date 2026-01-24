@@ -1,3 +1,4 @@
+```
 atom:int
 
 atom:num
@@ -23,3 +24,4 @@ atom:string
 atom:char
   pure toString(c char) : string
   pure equal(a char, b char) : bool
+```
