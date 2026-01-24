@@ -25,3 +25,4 @@
 * [Numeric-semantics](Numeric-semantics)
 * [Side-Blocks](Side-Blocks)
 * [Choice-Types](Choice-Types)
+* [Atom-Namespace](Atom-Namespace)
