@@ -1,7 +1,7 @@
 ```
 atom:int
   pure toString(i int) : string
-  pure toNum(s string) : num
+  pure toNum(i int) : num
 
   pure eq(a int, b int) : bool
   pure neq(a int, b int) : bool
