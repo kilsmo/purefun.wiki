@@ -14,7 +14,7 @@ atom:int
   pure add(a int, b int) : int
   pure sub(a int, b int) : int
   pure mul(a int, b int) : int
-  pure div(a num, b num) : Result<num, DivisionByZeroError>
+  pure div(a int, b int) : Result<num, DivisionByZeroError>
   pure idiv(a int, b int) : Result<int, DivisionByZeroError>
   pure mod(a int, b int) : Result<int, DivisionByZeroError>
 
