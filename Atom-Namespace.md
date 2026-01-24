@@ -91,7 +91,7 @@ atom:side
 
   # File / storage (minimal)
   side readFile(path string) : Maybe<string>
-  side writeFile(path string, content string) : Result<(), FileError>
+  side writeFile(path string, content string) : Maybe<int>
 
   # Error handling
   side fail(msg string)
