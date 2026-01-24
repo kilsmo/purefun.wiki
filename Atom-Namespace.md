@@ -82,7 +82,7 @@ atom:side
   side readLine() : string
 
   # Randomness
-  side randomInt(min int, max int) : num
+  side randomInt(min int, max int) : int
   side randomNum(min num, max num) : num
 
   # Time / sleep
