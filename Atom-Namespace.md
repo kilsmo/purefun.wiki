@@ -76,4 +76,26 @@ atom:char
   pure lte(a char, b char) : bool
   pure gt(a char, b char) : bool
   pure gte(a char, b char) : bool
+
+atom:side
+  side write(s string)
+  side readLine() : string
+
+  # Randomness
+  side randomInt(min int, max int) : num
+  side randomNum(min num, max num) : num
+
+  # Time / sleep
+  side now() : num             # timestamp as num
+  side sleep(ms int)
+
+  # File / storage (minimal)
+  side readFile(path string) : Maybe<string>
+  writeFile(path string, content string)
+
+  # Error handling
+  fail(msg string)
+
+  # External command / process (optional, minimal)
+  runCommand(cmd string, args List<string>) : Side<string>
 ```
