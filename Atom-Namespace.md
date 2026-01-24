@@ -68,6 +68,6 @@ atom:string
   pure remove(s string, start int, end int) : Maybe<string>
 
 atom:char
-  pure toString(c char) : Maybe
+  pure toString(c char) : string
   pure eq(a char, b char) : bool
 ```
